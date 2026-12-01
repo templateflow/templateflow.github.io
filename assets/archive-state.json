@@ -1,0 +1,128 @@
+{
+ "superdataset": {
+  "commit": "6356a117914d4846c6c59f43a3f796de972dfdde",
+  "date": "2026-12-01T22:41:21+01:00"
+ },
+ "templates": {
+  "tpl-Fischer344": {
+   "commit": "3c2188ec6fded1c13d2bf4e05f6ac6c430c9f82c",
+   "date": "2026-12-01T15:30:02+01:00"
+  },
+  "tpl-MNI152Lin": {
+   "commit": "4b3a69cd7df1d8b915c29280910866622d23a2eb",
+   "date": "2026-12-01T15:30:10+01:00"
+  },
+  "tpl-MNI152NLin2009aAsym": {
+   "commit": "28fa71fb402163be7ff790b40d9b279aa8c03db5",
+   "date": "2026-12-01T15:30:13+01:00"
+  },
+  "tpl-MNI152NLin2009aSym": {
+   "commit": "eded0c55e8fbaf41437701da356be81fbd5d3562",
+   "date": "2026-12-01T15:30:18+01:00"
+  },
+  "tpl-MNI152NLin2009bAsym": {
+   "commit": "08a1451f7fabe4f6132ac08e8edb166a414e0bc1",
+   "date": "2026-12-01T15:30:21+01:00"
+  },
+  "tpl-MNI152NLin2009bSym": {
+   "commit": "491dbb20de29d6a4f5069a06eb6319392ab2e287",
+   "date": "2026-12-01T15:30:25+01:00"
+  },
+  "tpl-MNI152NLin2009cAsym": {
+   "commit": "b58320ff13145bc8c9e9872075e42f00e8350684",
+   "date": "2026-12-01T15:30:28+01:00"
+  },
+  "tpl-MNI152NLin2009cSym": {
+   "commit": "fc02ec3c75361702da251c49a766b4c657db06f7",
+   "date": "2026-12-01T15:30:31+01:00"
+  },
+  "tpl-MNI152NLin6Asym": {
+   "commit": "f605f0f4cde38c46696f2389686c9b4c9a89efa3",
+   "date": "2026-12-01T15:30:34+01:00"
+  },
+  "tpl-MNI152NLin6Sym": {
+   "commit": "e72a967d3a52bf5c619ce829a0b3ba65f64566f0",
+   "date": "2026-12-01T15:30:36+01:00"
+  },
+  "tpl-MNI305": {
+   "commit": "967ca5621361ec0274f31f954bfd73fd8bca139a",
+   "date": "2026-12-01T15:30:40+01:00"
+  },
+  "tpl-MNIColin27": {
+   "commit": "740c7c4cf577e1b40959a77926eb42af6824f1e2",
+   "date": "2026-12-01T15:30:43+01:00"
+  },
+  "tpl-MNIInfant": {
+   "commit": "a17db9c971a519405e64a988f434d0508c68bcd8",
+   "date": "2026-12-01T15:30:46+01:00"
+  },
+  "tpl-MNIPediatricAsym": {
+   "commit": "1741f08f31263d3d401baaefcd93a65483382016",
+   "date": "2026-12-01T15:30:49+01:00"
+  },
+  "tpl-MouseIn": {
+   "commit": "0da3223544e3dde4e23e747cf74af830595b5bb6",
+   "date": "2026-12-01T15:30:53+01:00"
+  },
+  "tpl-NKI": {
+   "commit": "42d3b3c54ac97c4ed7328d0071b7e86b0bf68023",
+   "date": "2026-12-01T15:30:56+01:00"
+  },
+  "tpl-NMT31Sym": {
+   "commit": "aec59b07e6b439ec73875d9f075b6ed8a7eb81f4",
+   "date": "2026-12-01T15:31:00+01:00"
+  },
+  "tpl-OASIS30ANTs": {
+   "commit": "27ead300a2874196ce7c93f484ece5111ad2b928",
+   "date": "2026-12-01T15:31:03+01:00"
+  },
+  "tpl-PNC": {
+   "commit": "5292b392c8f827913a358ce87b6a4d1b0f3fdcb6",
+   "date": "2026-12-01T15:31:09+01:00"
+  },
+  "tpl-RESILIENT": {
+   "commit": "70a5b4d98dcb18a8cd9c62acae65fa9493f163de",
+   "date": "2026-12-01T15:31:12+01:00"
+  },
+  "tpl-SUIT": {
+   "commit": "1e5981af2418ae4afc489c69578a36e5b439521a",
+   "date": "2026-12-01T15:31:15+01:00"
+  },
+  "tpl-UNCInfant": {
+   "commit": "bfece072f4aa741ab603e2a08654a2a05bda2883",
+   "date": "2026-12-01T15:31:18+01:00"
+  },
+  "tpl-VALiDATe29": {
+   "commit": "c7eea742483fa9b3a23e3f8e1e4637098bf86aca",
+   "date": "2026-12-01T15:29:38+01:00"
+  },
+  "tpl-WHS": {
+   "commit": "f5a1ef1ae8f12748c69d4d79f2bfc02a356d6e2c",
+   "date": "2026-12-01T15:31:21+01:00"
+  },
+  "tpl-dhcpAsym": {
+   "commit": "6297bf96526f5281f382d8335cce19b0f9d4fff7",
+   "date": "2026-12-01T15:29:54+01:00"
+  },
+  "tpl-dhcpSym": {
+   "commit": "5567be690a9a2c18e62628694af666ecfc6a243f",
+   "date": "2026-12-01T15:29:56+01:00"
+  },
+  "tpl-dhcpVol": {
+   "commit": "af2074fbc3075390457b73f7532a15b4f9a651c0",
+   "date": "2026-12-01T15:29:59+01:00"
+  },
+  "tpl-fsLR": {
+   "commit": "15e3bc3b78bed321e40410c13176b4c0fa7152b7",
+   "date": "2026-12-01T15:30:08+01:00"
+  },
+  "tpl-fsaverage": {
+   "commit": "f553d399205bc0fee70a11b99beb9c5c2c99eb66",
+   "date": "2026-12-01T15:30:04+01:00"
+  },
+  "tpl-onavg": {
+   "commit": "f6e0c9b24c4f43a0c9f9d880514d3080b5d108fc",
+   "date": "2026-12-01T15:31:05+01:00"
+  }
+ }
+}
