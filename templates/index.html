@@ -1,0 +1,1365 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A standardized archive and client of neuroimaging templates">
+      
+      
+        <meta name="author" content="The NiPreps developers">
+      
+      
+        <link rel="canonical" href="https://www.templateflow.org/templates/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../usage/archive/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Templates - TemplateFlow</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../custom.css">
+    
+      <link rel="stylesheet" href="../tfgallery/tfgallery.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TemplateFlow
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Templates
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Follow the system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Follow the system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/templateflow/templateflow" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    templateflow/templateflow
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    TemplateFlow
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/templateflow/templateflow" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    templateflow/templateflow
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usage/archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TemplateFlow Archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usage/client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usage/citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cite TemplateFlow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/naming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming Conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submitting a new template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<div class="tfg tfg-gallery" data-tfg-gallery>
+  <h1>Templates</h1>
+<p class="tfg-intro">Every template in the TemplateFlow Archive, with its metadata, publications and license. Open a template to explore its images, atlases and surfaces in the viewer.</p>
+  <form class="tfg-filters" role="search" onsubmit="return false">
+    <input type="search" name="q" placeholder="Search templates, authors, atlases&hellip;" aria-label="Search templates" autocomplete="off">
+    <label>Species
+      <select name="species"><option value="">All</option>
+<option value="Human">Human</option><option value="Macaque">Macaque</option><option value="Mouse">Mouse</option><option value="Rat">Rat</option><option value="Squirrel monkey">Squirrel monkey</option>      </select>
+    </label>
+    <label>Modality
+      <select name="modality"><option value="">All</option>
+<option value="PD">PD</option><option value="Surface">Surface</option><option value="T1map">T1map</option><option value="T1w">T1w</option><option value="T2map">T2map</option><option value="T2star">T2star</option><option value="T2w">T2w</option>      </select>
+    </label>
+    <label>License
+      <select name="license"><option value="">All</option>
+<option value="public-domain">Public domain</option><option value="permissive">Permissive</option><option value="attribution">Attribution</option><option value="noncommercial">Noncommercial</option><option value="unreviewed">Unreviewed</option>      </select>
+    </label>
+    <label class="tfg-check"><input type="checkbox" name="atlases" value="1"> Has atlases</label>
+    <output class="tfg-count" aria-live="polite"></output>
+  </form>
+
+  <div class="tfg-cards">
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="Surface"
+             data-license="attribution"
+             data-atlases="0"
+             data-search="dhcpasym neonatal cortical surface atlas using multimodal surface matching in the developing human connectome project (2018) homo sapiens human bozek j makropoulos a schuh a fitzgibbon s wright r glasser mf coalson ts o&#39;muircheartaigh j hutter j price an cordero-grande l teixeira rpa hughes e tusor n baruteau kp rutherford ma edwards ad hajnal jv smith sm rueckert d jenkinson m robinson ec ">
+      <a class="tfg-card__link" href="dhcpAsym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/dhcpAsym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">dhcpAsym</strong>
+          <span class="tfg-card__name">Neonatal cortical surface atlas using Multimodal Surface Matching in the Developing Human Connectome Project (2018)</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+Surfaces          </span>
+          <span class="tfg-card__meta">
+No atlases &middot; 9 cohorts          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="Surface"
+             data-license="attribution"
+             data-atlases="0"
+             data-search="dhcpsym dhcpsym spatiotemporal cortical surface atlas homo sapiens human williams lzj fitzgibbon s bozek j winkler am dimitrova r poppe t schuh a makropoulos a cupitt j o&#39;muircheartaigh j duff ep cordero-grande l price an hajnal jv rueckert d smith sm edwards ad robinson ec ">
+      <a class="tfg-card__link" href="dhcpSym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/dhcpSym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">dhcpSym</strong>
+          <span class="tfg-card__name">dhcpSym spatiotemporal cortical surface atlas</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+Surfaces          </span>
+          <span class="tfg-card__meta">
+No atlases &middot; 17 cohorts          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w"
+             data-license="attribution"
+             data-atlases="0"
+             data-search="dhcpvol unbiased and temporally consistent morphological atlas of neonatal brain development homo sapiens human schuh a makropoulos a robinson ec cordero-grande l hughes e hutter j price an murgasova m teixeira rpa tusor n steinweg jk victor s rutherford ma hajnal jv edwards ad rueckert d ">
+      <a class="tfg-card__link" href="dhcpVol/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/dhcpVol.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">dhcpVol</strong>
+          <span class="tfg-card__name">Unbiased and temporally consistent morphological atlas of neonatal brain development</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w          </span>
+          <span class="tfg-card__meta">
+No atlases &middot; 9 cohorts          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC-BY 4.0">CC BY 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Rat"
+             data-modality="T2w"
+             data-license="noncommercial"
+             data-atlases="1"
+             data-search="fischer344 mri-derived neuroanatomical atlas of the fischer 344 rat brain rattus norvegicus rat goerzen, d fowler, c devenyi, ga germann, j madularu, d chakravarty, mm near, j v4">
+      <a class="tfg-card__link" href="Fischer344/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/Fischer344.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">Fischer344</strong>
+          <span class="tfg-card__name">MRI-Derived Neuroanatomical Atlas of the Fischer 344 Rat Brain</span>
+          <span class="tfg-card__meta">
+            Rat &middot;
+T2w          </span>
+          <span class="tfg-card__meta">
+1 atlas          </span>
+          <span class="tfg-lic tfg-lic--noncommercial" title="CC-by-nc-sa-4.0 International">CC BY-NC-SA 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w Surface"
+             data-license="unreviewed"
+             data-atlases="8"
+             data-search="fsaverage freesurfer&#39;s fsaverage template homo sapiens human  brainnetome desikan2006 destrieux2005 destrieux2009 lausanne2018 sabuncu2011 schaefer2018 yeo2011">
+      <a class="tfg-card__link" href="fsaverage/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/fsaverage.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">fsaverage</strong>
+          <span class="tfg-card__name">FreeSurfer&#39;s fsaverage template</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, Surfaces          </span>
+          <span class="tfg-card__meta">
+8 atlases          </span>
+          <span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="Surface"
+             data-license="unreviewed"
+             data-atlases="0"
+             data-search="fslr hcp pipelines&#39; fslr template homo sapiens human tim coalson matt glasser mike harms david van essen ">
+      <a class="tfg-card__link" href="fsLR/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/fsLR.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">fsLR</strong>
+          <span class="tfg-card__name">HCP Pipelines&#39; fsLR template</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+Surfaces          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w PD"
+             data-license="permissive"
+             data-atlases="0"
+             data-search="mni152lin linear icbm average brain (icbm152) stereotaxic registration model homo sapiens human evans ac fox pt lancaster j zilles k woods r paus t simpson g pike b holmes c collins dl thompson p macdonald d iacoboni m schormann t amunts k palomero-gallagher n geyer s parsons l narr k kabani n legoualher g boomsma d cannon t kawashima r mazoyer b ">
+      <a class="tfg-card__link" href="MNI152Lin/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNI152Lin.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNI152Lin</strong>
+          <span class="tfg-card__name">Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w, PD          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w"
+             data-license="permissive"
+             data-atlases="0"
+             data-search="mni152nlin2009aasym icbm 152 nonlinear asymmetrical template version 2009a homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl ">
+      <a class="tfg-card__link" href="MNI152NLin2009aAsym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNI152NLin2009aAsym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNI152NLin2009aAsym</strong>
+          <span class="tfg-card__name">ICBM 152 Nonlinear Asymmetrical template version 2009a</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w T2map"
+             data-license="permissive"
+             data-atlases="0"
+             data-search="mni152nlin2009asym icbm 152 nonlinear symmetrical template version 2009a homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl ">
+      <a class="tfg-card__link" href="MNI152NLin2009aSym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNI152NLin2009aSym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNI152NLin2009aSym</strong>
+          <span class="tfg-card__name">ICBM 152 Nonlinear Symmetrical template version 2009a</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w, T2map          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w"
+             data-license="permissive"
+             data-atlases="0"
+             data-search="mni152nlin2009basym icbm 152 nonlinear asymmetrical template version 2009b homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl ">
+      <a class="tfg-card__link" href="MNI152NLin2009bAsym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNI152NLin2009bAsym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNI152NLin2009bAsym</strong>
+          <span class="tfg-card__name">ICBM 152 Nonlinear Asymmetrical template version 2009b</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w"
+             data-license="permissive"
+             data-atlases="0"
+             data-search="mni152nlin2009bsym icbm 152 nonlinear symmetrical template version 2009b homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl ">
+      <a class="tfg-card__link" href="MNI152NLin2009bSym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNI152NLin2009bSym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNI152NLin2009bSym</strong>
+          <span class="tfg-card__name">ICBM 152 Nonlinear Symmetrical template version 2009b</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w PD"
+             data-license="permissive"
+             data-atlases="7"
+             data-search="mni152nlin2009casym icbm 152 nonlinear asymmetrical template version 2009c homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl difumo hocpa hocpal hospa massp20 mial67thalamicnuclei schaefer2018">
+      <a class="tfg-card__link" href="MNI152NLin2009cAsym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNI152NLin2009cAsym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNI152NLin2009cAsym</strong>
+          <span class="tfg-card__name">ICBM 152 Nonlinear Asymmetrical template version 2009c</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w, PD          </span>
+          <span class="tfg-card__meta">
+7 atlases          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w PD"
+             data-license="permissive"
+             data-atlases="2"
+             data-search="mni152nlin2009csym icbm 152 nonlinear symmetrical template version 2009c homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl cereba cerebra">
+      <a class="tfg-card__link" href="MNI152NLin2009cSym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNI152NLin2009cSym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNI152NLin2009cSym</strong>
+          <span class="tfg-card__name">ICBM 152 Nonlinear Symmetrical template version 2009c</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w, PD          </span>
+          <span class="tfg-card__meta">
+2 atlases          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w"
+             data-license="unreviewed"
+             data-atlases="8"
+             data-search="mni152nlin6asym fsl&#39;s mni icbm 152 non-linear 6th generation asymmetric average brain stereotaxic registration model homo sapiens human janke al buckner2011 diedrichsen2009 difumo hcp hocpa hocpal hospa schaefer2018">
+      <a class="tfg-card__link" href="MNI152NLin6Asym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNI152NLin6Asym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNI152NLin6Asym</strong>
+          <span class="tfg-card__name">FSL&#39;s MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain Stereotaxic Registration Model</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w          </span>
+          <span class="tfg-card__meta">
+8 atlases          </span>
+          <span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w"
+             data-license="permissive"
+             data-atlases="0"
+             data-search="mni152nlin6sym icbm 152 non-linear 6th generation symmetric average brain stereotaxic registration model homo sapiens human grabner g janke al budge mm smith d pruessner j collins dl ">
+      <a class="tfg-card__link" href="MNI152NLin6Sym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNI152NLin6Sym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNI152NLin6Sym</strong>
+          <span class="tfg-card__name">ICBM 152 non-linear 6th Generation Symmetric Average Brain Stereotaxic Registration Model</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w"
+             data-license="permissive"
+             data-atlases="0"
+             data-search="mni305 mni average brain (305 mri) stereotaxic registration model homo sapiens human collins dl neelin p peters tm evans ac ">
+      <a class="tfg-card__link" href="MNI305/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNI305.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNI305</strong>
+          <span class="tfg-card__name">MNI Average Brain (305 MRI) Stereotaxic Registration Model</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w"
+             data-license="permissive"
+             data-atlases="0"
+             data-search="mnicolin27 colin 27 average brain, stereotaxic registration model homo sapiens human holmes cj hoge r collins dl woods r toga aw evans ac ">
+      <a class="tfg-card__link" href="MNIColin27/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNIColin27.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNIColin27</strong>
+          <span class="tfg-card__name">Colin 27 Average Brain, Stereotaxic Registration Model</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w PD"
+             data-license="permissive"
+             data-atlases="0"
+             data-search="mniinfant mni unbiased nonlinear infant atlases 0-4.5yr. homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl ">
+      <a class="tfg-card__link" href="MNIInfant/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNIInfant.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNIInfant</strong>
+          <span class="tfg-card__name">MNI Unbiased nonlinear Infant Atlases 0-4.5yr.</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w, PD          </span>
+          <span class="tfg-card__meta">
+No atlases &middot; 11 cohorts          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w T2w PD"
+             data-license="permissive"
+             data-atlases="0"
+             data-search="mnipediatricasym mni&#39;s unbiased standard mri template for pediatric data from the 4.5 to 18.5y age range homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl ">
+      <a class="tfg-card__link" href="MNIPediatricAsym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MNIPediatricAsym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MNIPediatricAsym</strong>
+          <span class="tfg-card__name">MNI&#39;s unbiased standard MRI template for pediatric data from the 4.5 to 18.5y age range</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, T2w, PD          </span>
+          <span class="tfg-card__meta">
+No atlases &middot; 6 cohorts          </span>
+          <span class="tfg-lic tfg-lic--permissive" title="MIT-derived. See LICENSE file">MNI license</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Mouse"
+             data-modality="T1map"
+             data-license="noncommercial"
+             data-atlases="1"
+             data-search="mousein in vivo mp2rage templates of the c57bl6/j mouse brain mus musculus mouse kim, e macnicol, e cash, d ccfv3">
+      <a class="tfg-card__link" href="MouseIn/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/MouseIn.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">MouseIn</strong>
+          <span class="tfg-card__name">In Vivo MP2RAGE Templates of the C57Bl6/J Mouse Brain</span>
+          <span class="tfg-card__meta">
+            Mouse &middot;
+T1map          </span>
+          <span class="tfg-card__meta">
+1 atlas          </span>
+          <span class="tfg-lic tfg-lic--noncommercial" title="CC-by-nc-sa-4.0 International">CC BY-NC-SA 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w"
+             data-license="attribution"
+             data-atlases="0"
+             data-search="nki ants&#39; nki-1 template homo sapiens human avants bb tustison nj song g cook pa klein a gee jc ">
+      <a class="tfg-card__link" href="NKI/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/NKI.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">NKI</strong>
+          <span class="tfg-card__name">ANTs&#39; NKI-1 template</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Macaque"
+             data-modality="T1w Surface"
+             data-license="public-domain"
+             data-atlases="3"
+             data-search="nmt31sym the nimh macaque template v2 (nmt v2) macaca mulatta macaque jung, b. taylor, p.a. seidlitz, j. sponheim, c. perkins p. ungerleider, l.g. glen, d. messinger, a. charm d99 sarm">
+      <a class="tfg-card__link" href="NMT31Sym/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/NMT31Sym.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">NMT31Sym</strong>
+          <span class="tfg-card__name">The NIMH Macaque Template v2 (NMT v2)</span>
+          <span class="tfg-card__meta">
+            Macaque &middot;
+T1w, Surfaces          </span>
+          <span class="tfg-card__meta">
+3 atlases          </span>
+          <span class="tfg-lic tfg-lic--public-domain" title="Public Domain">CC0 1.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w"
+             data-license="attribution"
+             data-atlases="0"
+             data-search="oasis30ants oasis30 - generated with ants for miccai 2016 homo sapiens human avants bb tustison nj song g cook pa klein a gee jc ">
+      <a class="tfg-card__link" href="OASIS30ANTs/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/OASIS30ANTs.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">OASIS30ANTs</strong>
+          <span class="tfg-card__name">OASIS30 - Generated with ANTs for MICCAI 2016</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="Surface"
+             data-license="public-domain"
+             data-atlases="0"
+             data-search="onavg openneuro average (onavg) surface template homo sapiens human feilong m jiahui g gobbini mi haxby jv ">
+      <a class="tfg-card__link" href="onavg/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/onavg.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">onavg</strong>
+          <span class="tfg-card__name">OpenNeuro Average (onavg) surface template</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+Surfaces          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--public-domain" title="CC0">CC0 1.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w"
+             data-license="attribution"
+             data-atlases="0"
+             data-search="pnc philadelphia neurodevelopmental cohort template homo sapiens human satterthwaite td connolly jj ruparel k calkins me jackson c elliott ma roalf dr hopson r prabhakaran k behr m qiu h mentch fd chiavacci r sleiman pm gur rc hakonarson h gur re ">
+      <a class="tfg-card__link" href="PNC/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/PNC.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">PNC</strong>
+          <span class="tfg-card__name">Philadelphia Neurodevelopmental Cohort template</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w          </span>
+          <span class="tfg-card__meta">
+No atlases          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Rat"
+             data-modality="T1w"
+             data-license="attribution"
+             data-atlases="1"
+             data-search="resilient age-specific adult rat brain mri templates and tissue probability maps rattus norvegicus rat macnicol, e wright, p kim, e brusini, i esteban, o simmons, c turkheimer, fe cash, d whs">
+      <a class="tfg-card__link" href="RESILIENT/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/RESILIENT.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">RESILIENT</strong>
+          <span class="tfg-card__name">Age-specific adult rat brain MRI templates and tissue probability maps</span>
+          <span class="tfg-card__meta">
+            Rat &middot;
+T1w          </span>
+          <span class="tfg-card__meta">
+1 atlas &middot; 4 cohorts          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0 International">CC BY 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w Surface"
+             data-license="noncommercial"
+             data-atlases="2"
+             data-search="suit spatially unbiased infratentorial template (suit) homo sapiens human diedrichsen j buckner2011 diedrichsen2009">
+      <a class="tfg-card__link" href="SUIT/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/SUIT.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">SUIT</strong>
+          <span class="tfg-card__name">Spatially Unbiased Infratentorial Template (SUIT)</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w, Surfaces          </span>
+          <span class="tfg-card__meta">
+2 atlases          </span>
+          <span class="tfg-lic tfg-lic--noncommercial" title="See LICENSE file">CC BY-NC 3.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Human"
+             data-modality="T1w"
+             data-license="attribution"
+             data-atlases="1"
+             data-search="uncinfant unc infant 0-1-2 atlases homo sapiens human feng shi pew-thian yap guorong wu hongjun jia john h. gilmore weili lin dinggang shen aal">
+      <a class="tfg-card__link" href="UNCInfant/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/UNCInfant.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">UNCInfant</strong>
+          <span class="tfg-card__name">UNC Infant 0-1-2 Atlases</span>
+          <span class="tfg-card__meta">
+            Human &middot;
+T1w          </span>
+          <span class="tfg-card__meta">
+1 atlas &middot; 3 cohorts          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC-BY">CC BY 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Squirrel monkey"
+             data-modality="T1w T2w PD"
+             data-license="attribution"
+             data-atlases="1"
+             data-search="validate29 the validate29 mri based multi-channel atlas of the squirrel monkey brain saimiri sciureus, saimiri boliviensis squirrel monkey schilling k.g. gao y. stepniewska i. wu t.-l. wang f. landmann b.a. gore j.c. chen l.m. anderson a.w. validate">
+      <a class="tfg-card__link" href="VALiDATe29/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/VALiDATe29.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">VALiDATe29</strong>
+          <span class="tfg-card__name">The VALiDATe29 MRI Based Multi-Channel Atlas of the Squirrel Monkey Brain</span>
+          <span class="tfg-card__meta">
+            Squirrel monkey &middot;
+T1w, T2w, PD          </span>
+          <span class="tfg-card__meta">
+1 atlas          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC-BY">CC BY 4.0</span>
+        </span>
+      </a>
+    </article>
+    <article class="tfg-card"
+             data-species="Rat"
+             data-modality="T2star"
+             data-license="noncommercial"
+             data-atlases="1"
+             data-search="whs waxholm space atlas of the sprague dawley rat brain rattus norvegicus rat papp ea leergaard tb calabrese e johnson ga bjaalie jg v3">
+      <a class="tfg-card__link" href="WHS/">
+        <span class="tfg-card__thumb">
+<img src="_data/thumbs/WHS.webp" alt="" loading="lazy" width="200" height="200">        </span>
+        <span class="tfg-card__body">
+          <strong class="tfg-card__id">WHS</strong>
+          <span class="tfg-card__name">Waxholm Space atlas of the Sprague Dawley rat brain</span>
+          <span class="tfg-card__meta">
+            Rat &middot;
+T2star          </span>
+          <span class="tfg-card__meta">
+1 atlas          </span>
+          <span class="tfg-lic tfg-lic--noncommercial" title="CC-by-nc-sa-4.0 International">CC BY-NC-SA 4.0</span>
+        </span>
+      </a>
+    </article>
+  </div>
+  <p class="tfg-empty" hidden>No templates match these filters.</p>
+</div>
+<script type="module" src="../tfgallery/gallery.js"></script>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2020 - The NiPreps developers
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["tabs"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

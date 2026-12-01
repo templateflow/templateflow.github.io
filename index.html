@@ -16,7 +16,7 @@
       
       
       
-        <link rel="next" href="browse/">
+        <link rel="next" href="templates/">
       
       
         
@@ -31,30 +31,18 @@
       
     
     
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-	<link rel="stylesheet" href="./css/bstreeview.min.css">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    
       <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
       
 
 
     
-
-    
     
       
     
-	<script
-	  src="https://code.jquery.com/jquery-3.4.1.min.js"
-	  integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
-	  crossorigin="anonymous"></script>
-<!-- 	<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script> -->
-<!-- 	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script> -->
-	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
-    <script src="./js/bstreeview.min.js"></script>
-
     
       
         
@@ -67,6 +55,8 @@
     
       <link rel="stylesheet" href="custom.css">
     
+      <link rel="stylesheet" href="tfgallery/tfgallery.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -76,7 +66,14 @@
   </head>
   
   
-    <body dir="ltr">
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -127,6 +124,42 @@
         </div>
       </div>
     </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Follow the system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Follow the system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
     
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
@@ -322,14 +355,14 @@
   
   
     <li class="md-nav__item">
-      <a href="browse/" class="md-nav__link">
+      <a href="templates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Browser
+    Templates
   
 
     
@@ -680,19 +713,141 @@
 To that end, a multiplicity of brain templates with anatomical annotations (i.e. atlases) have been published (<a href="https://dx.doi.org/10.3389/fninf.2017.00001" title="Whole Brain Magnetic Resonance Image Atlases: A Systematic Review of Existing Atlases and Caveats for Use in Population Imaging">Dickie et al., 2017</a>).
 However, a centralized resource that allows programmatic access to templates is lacking.
 <em>TemplateFlow</em> is a modular, version-controlled resource that allows researchers to use templates "off-the-shelf" and share new ones.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;"><img alt="Figure1" src="assets/templateflow_fig-templates.png" /></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">The 7 templates highlighted in blue are constituents of the Montreal Neurological Institute (MNI) portfolio. The Waxholm space (<code>WHS</code>) and <code>Fischer344</code> templates provide references for rat neuroimaging. <code>fsaverage</code> and <code>fsLR</code> are surface templates; the remaining templates are volumetric. Each template is distributed with atlas labels, segmentations, and metadata files. The 15 templates displayed here are only a small fraction of those created as stereotaxic references for the neuroimaging community.</td>
-</tr>
-</tbody>
-</table>
-<p>Please head over to our <a href="browse/"><em>TemplateFlow Archive</em> browser</a>.</p>
+<figure class="tfg tfg-mosaic">
+  <div class="tfg-mosaic__grid">
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNI152Lin/" title="MNI152Lin: Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model" aria-label="MNI152Lin: Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model">
+      <span class="tfg-tile__label">152Lin</span>
+      <img src="templates/_data/thumbs/MNI152Lin.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNI152NLin2009aAsym/" title="MNI152NLin2009aAsym: ICBM 152 Nonlinear Asymmetrical template version 2009a" aria-label="MNI152NLin2009aAsym: ICBM 152 Nonlinear Asymmetrical template version 2009a">
+      <span class="tfg-tile__label">152NLin2009aAsym</span>
+      <img src="templates/_data/thumbs/MNI152NLin2009aAsym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNI152NLin2009aSym/" title="MNI152NLin2009aSym: ICBM 152 Nonlinear Symmetrical template version 2009a" aria-label="MNI152NLin2009aSym: ICBM 152 Nonlinear Symmetrical template version 2009a">
+      <span class="tfg-tile__label">152NLin2009aSym</span>
+      <img src="templates/_data/thumbs/MNI152NLin2009aSym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNI152NLin2009bAsym/" title="MNI152NLin2009bAsym: ICBM 152 Nonlinear Asymmetrical template version 2009b" aria-label="MNI152NLin2009bAsym: ICBM 152 Nonlinear Asymmetrical template version 2009b">
+      <span class="tfg-tile__label">152NLin2009bAsym</span>
+      <img src="templates/_data/thumbs/MNI152NLin2009bAsym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNI152NLin2009bSym/" title="MNI152NLin2009bSym: ICBM 152 Nonlinear Symmetrical template version 2009b" aria-label="MNI152NLin2009bSym: ICBM 152 Nonlinear Symmetrical template version 2009b">
+      <span class="tfg-tile__label">152NLin2009bSym</span>
+      <img src="templates/_data/thumbs/MNI152NLin2009bSym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNI152NLin2009cAsym/" title="MNI152NLin2009cAsym: ICBM 152 Nonlinear Asymmetrical template version 2009c" aria-label="MNI152NLin2009cAsym: ICBM 152 Nonlinear Asymmetrical template version 2009c">
+      <span class="tfg-tile__label">152NLin2009cAsym</span>
+      <img src="templates/_data/thumbs/MNI152NLin2009cAsym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNI152NLin2009cSym/" title="MNI152NLin2009cSym: ICBM 152 Nonlinear Symmetrical template version 2009c" aria-label="MNI152NLin2009cSym: ICBM 152 Nonlinear Symmetrical template version 2009c">
+      <span class="tfg-tile__label">152NLin2009cSym</span>
+      <img src="templates/_data/thumbs/MNI152NLin2009cSym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNI152NLin6Asym/" title="MNI152NLin6Asym: FSL&#39;s MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain Stereotaxic Registration Model" aria-label="MNI152NLin6Asym: FSL&#39;s MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain Stereotaxic Registration Model">
+      <span class="tfg-tile__label">152NLin6Asym</span>
+      <img src="templates/_data/thumbs/MNI152NLin6Asym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNI152NLin6Sym/" title="MNI152NLin6Sym: ICBM 152 non-linear 6th Generation Symmetric Average Brain Stereotaxic Registration Model" aria-label="MNI152NLin6Sym: ICBM 152 non-linear 6th Generation Symmetric Average Brain Stereotaxic Registration Model">
+      <span class="tfg-tile__label">152NLin6Sym</span>
+      <img src="templates/_data/thumbs/MNI152NLin6Sym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNI305/" title="MNI305: MNI Average Brain (305 MRI) Stereotaxic Registration Model" aria-label="MNI305: MNI Average Brain (305 MRI) Stereotaxic Registration Model">
+      <span class="tfg-tile__label">MNI305</span>
+      <img src="templates/_data/thumbs/MNI305.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNIColin27/" title="MNIColin27: Colin 27 Average Brain, Stereotaxic Registration Model" aria-label="MNIColin27: Colin 27 Average Brain, Stereotaxic Registration Model">
+      <span class="tfg-tile__label">Colin27</span>
+      <img src="templates/_data/thumbs/MNIColin27.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNIInfant/" title="MNIInfant: MNI Unbiased nonlinear Infant Atlases 0-4.5yr." aria-label="MNIInfant: MNI Unbiased nonlinear Infant Atlases 0-4.5yr.">
+      <span class="tfg-tile__label">Infant</span>
+      <img src="templates/_data/thumbs/MNIInfant.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--mni" href="templates/MNIPediatricAsym/" title="MNIPediatricAsym: MNI&#39;s unbiased standard MRI template for pediatric data from the 4.5 to 18.5y age range" aria-label="MNIPediatricAsym: MNI&#39;s unbiased standard MRI template for pediatric data from the 4.5 to 18.5y age range">
+      <span class="tfg-tile__label">PediatricAsym</span>
+      <img src="templates/_data/thumbs/MNIPediatricAsym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/dhcpAsym/" title="dhcpAsym: Neonatal cortical surface atlas using Multimodal Surface Matching in the Developing Human Connectome Project (2018)" aria-label="dhcpAsym: Neonatal cortical surface atlas using Multimodal Surface Matching in the Developing Human Connectome Project (2018)">
+      <span class="tfg-tile__label">dhcpAsym</span>
+      <img src="templates/_data/thumbs/dhcpAsym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/dhcpSym/" title="dhcpSym: dhcpSym spatiotemporal cortical surface atlas" aria-label="dhcpSym: dhcpSym spatiotemporal cortical surface atlas">
+      <span class="tfg-tile__label">dhcpSym</span>
+      <img src="templates/_data/thumbs/dhcpSym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/dhcpVol/" title="dhcpVol: Unbiased and temporally consistent morphological atlas of neonatal brain development" aria-label="dhcpVol: Unbiased and temporally consistent morphological atlas of neonatal brain development">
+      <span class="tfg-tile__label">dhcpVol</span>
+      <img src="templates/_data/thumbs/dhcpVol.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/Fischer344/" title="Fischer344: MRI-Derived Neuroanatomical Atlas of the Fischer 344 Rat Brain" aria-label="Fischer344: MRI-Derived Neuroanatomical Atlas of the Fischer 344 Rat Brain">
+      <span class="tfg-tile__label">Fischer344</span>
+      <img src="templates/_data/thumbs/Fischer344.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/fsaverage/" title="fsaverage: FreeSurfer&#39;s fsaverage template" aria-label="fsaverage: FreeSurfer&#39;s fsaverage template">
+      <span class="tfg-tile__label">fsaverage</span>
+      <img src="templates/_data/thumbs/fsaverage.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/fsLR/" title="fsLR: HCP Pipelines&#39; fsLR template" aria-label="fsLR: HCP Pipelines&#39; fsLR template">
+      <span class="tfg-tile__label">fsLR</span>
+      <img src="templates/_data/thumbs/fsLR.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/MouseIn/" title="MouseIn: In Vivo MP2RAGE Templates of the C57Bl6/J Mouse Brain" aria-label="MouseIn: In Vivo MP2RAGE Templates of the C57Bl6/J Mouse Brain">
+      <span class="tfg-tile__label">MouseIn</span>
+      <img src="templates/_data/thumbs/MouseIn.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/NKI/" title="NKI: ANTs&#39; NKI-1 template" aria-label="NKI: ANTs&#39; NKI-1 template">
+      <span class="tfg-tile__label">NKI</span>
+      <img src="templates/_data/thumbs/NKI.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/NMT31Sym/" title="NMT31Sym: The NIMH Macaque Template v2 (NMT v2)" aria-label="NMT31Sym: The NIMH Macaque Template v2 (NMT v2)">
+      <span class="tfg-tile__label">NMT31Sym</span>
+      <img src="templates/_data/thumbs/NMT31Sym.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/OASIS30ANTs/" title="OASIS30ANTs: OASIS30 - Generated with ANTs for MICCAI 2016" aria-label="OASIS30ANTs: OASIS30 - Generated with ANTs for MICCAI 2016">
+      <span class="tfg-tile__label">OASIS30ANTs</span>
+      <img src="templates/_data/thumbs/OASIS30ANTs.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/onavg/" title="onavg: OpenNeuro Average (onavg) surface template" aria-label="onavg: OpenNeuro Average (onavg) surface template">
+      <span class="tfg-tile__label">onavg</span>
+      <img src="templates/_data/thumbs/onavg.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/PNC/" title="PNC: Philadelphia Neurodevelopmental Cohort template" aria-label="PNC: Philadelphia Neurodevelopmental Cohort template">
+      <span class="tfg-tile__label">PNC</span>
+      <img src="templates/_data/thumbs/PNC.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/RESILIENT/" title="RESILIENT: Age-specific adult rat brain MRI templates and tissue probability maps" aria-label="RESILIENT: Age-specific adult rat brain MRI templates and tissue probability maps">
+      <span class="tfg-tile__label">RESILIENT</span>
+      <img src="templates/_data/thumbs/RESILIENT.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/SUIT/" title="SUIT: Spatially Unbiased Infratentorial Template (SUIT)" aria-label="SUIT: Spatially Unbiased Infratentorial Template (SUIT)">
+      <span class="tfg-tile__label">SUIT</span>
+      <img src="templates/_data/thumbs/SUIT.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/UNCInfant/" title="UNCInfant: UNC Infant 0-1-2 Atlases" aria-label="UNCInfant: UNC Infant 0-1-2 Atlases">
+      <span class="tfg-tile__label">UNCInfant</span>
+      <img src="templates/_data/thumbs/UNCInfant.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/VALiDATe29/" title="VALiDATe29: The VALiDATe29 MRI Based Multi-Channel Atlas of the Squirrel Monkey Brain" aria-label="VALiDATe29: The VALiDATe29 MRI Based Multi-Channel Atlas of the Squirrel Monkey Brain">
+      <span class="tfg-tile__label">VALiDATe29</span>
+      <img src="templates/_data/thumbs/VALiDATe29.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+    <a class="tfg-tile tfg-tile--other" href="templates/WHS/" title="WHS: Waxholm Space atlas of the Sprague Dawley rat brain" aria-label="WHS: Waxholm Space atlas of the Sprague Dawley rat brain">
+      <span class="tfg-tile__label">WHS</span>
+      <img src="templates/_data/thumbs/WHS.webp" alt="" loading="lazy" width="160" height="160">
+    </a>
+  </div>
+  <figcaption>
+    <span class="tfg-legend tfg-legend--mni">MNI portfolio</span>
+    <span class="tfg-legend tfg-legend--other">Other templates</span>
+    Click a template to open its profile.
+Download the figure as <a href="assets/templateflow_fig-templates.png" download>PNG</a> or <a href="assets/templateflow_fig-templates.svg" download>SVG</a>.  </figcaption>
+</figure>
+
+<p>The templates highlighted in blue are constituents of the Montreal Neurological Institute (MNI) portfolio.
+The archive also holds templates of other human populations (pediatric and infant cohorts included) and of other species (rat, mouse, macaque, squirrel monkey), as well as surface templates such as <code>fsaverage</code> and <code>fsLR</code>.
+Each template is distributed with atlas labels, segmentations, and metadata files.
+This figure is regenerated from the archive every time a template changes.</p>
+<p>Head over to the <a href="templates/">templates</a> to explore each one: its metadata, publications, license, and an interactive viewer of its images, atlases and surfaces.</p>
 <h2 id="birds-view-over-templateflow">Bird's view over <em>TemplateFlow</em><a class="headerlink" href="#birds-view-over-templateflow" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

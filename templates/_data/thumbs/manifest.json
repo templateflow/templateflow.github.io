@@ -1,0 +1,122 @@
+{
+ "Fischer344": {
+  "etag": "b0d610a483a3ff29bbcc5d975c3d16a8",
+  "source": "tpl-Fischer344_T2w.nii.gz"
+ },
+ "MNI152Lin": {
+  "etag": "76928d4fddbb642b60a156c0e458e9a2",
+  "source": "tpl-MNI152Lin_res-02_T1w.nii.gz"
+ },
+ "MNI152NLin2009aAsym": {
+  "etag": "02bfecca3487d8d3a610620d0deff30a",
+  "source": "tpl-MNI152NLin2009aAsym_res-1_T1w.nii.gz"
+ },
+ "MNI152NLin2009aSym": {
+  "etag": "13579fbd259953cecd32ff6a2f0bf981",
+  "source": "tpl-MNI152NLin2009aSym_res-1_T1w.nii.gz"
+ },
+ "MNI152NLin2009bAsym": {
+  "etag": "9c452c7aa302475707f71401f1275d15",
+  "source": "tpl-MNI152NLin2009bAsym_res-1_T1w.nii.gz"
+ },
+ "MNI152NLin2009bSym": {
+  "etag": "6f4edcc5ea83c01513e11faf1528cbb7",
+  "source": "tpl-MNI152NLin2009bSym_res-1_T1w.nii.gz"
+ },
+ "MNI152NLin2009cAsym": {
+  "etag": "04e6e6eae189c060ba17478e097c6a24",
+  "source": "tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz"
+ },
+ "MNI152NLin2009cSym": {
+  "etag": "c5cc2a133f89810e5e9aac4213b667c0",
+  "source": "tpl-MNI152NLin2009cSym_res-1_T1w.nii.gz"
+ },
+ "MNI152NLin6Asym": {
+  "etag": "b28139dd120e83da003d717b5ef51f42",
+  "source": "tpl-MNI152NLin6Asym_res-02_T1w.nii.gz"
+ },
+ "MNI152NLin6Sym": {
+  "etag": "aae222cdd9d7e7a098f0463266ad3a19",
+  "source": "tpl-MNI152NLin6Sym_res-01_T1w.nii.gz"
+ },
+ "MNI305": {
+  "etag": "f590a905bdefb1bf18617d65907b2492",
+  "source": "tpl-MNI305_T1w.nii.gz"
+ },
+ "MNIColin27": {
+  "etag": "48da1321b2b1a0c867ae4d7956261198",
+  "source": "tpl-MNIColin27_T1w.nii.gz"
+ },
+ "MNIInfant": {
+  "etag": "c869290801b244bda91bf61e54cda699",
+  "source": "cohort-11/tpl-MNIInfant_cohort-11_res-2_T1w.nii.gz"
+ },
+ "MNIPediatricAsym": {
+  "etag": "b1c431bd57a7ba32c1a378a4c259cc3f",
+  "source": "cohort-6/tpl-MNIPediatricAsym_cohort-6_res-2_T1w.nii.gz"
+ },
+ "MouseIn": {
+  "etag": "fb21be7809c090850870f9810c6eb252",
+  "source": "tpl-MouseIn_res-1_T1map.nii.gz"
+ },
+ "NKI": {
+  "etag": "123a3182be83428b3457003f4d71edee",
+  "source": "tpl-NKI_res-01_T1w.nii.gz"
+ },
+ "NMT31Sym": {
+  "etag": "4c41cd6a25e9ba0c5e58842fe575b3f7",
+  "source": "tpl-NMT31Sym_res-2_T1w.nii.gz"
+ },
+ "OASIS30ANTs": {
+  "etag": "1a37ceb81f1aed0001fffb2769fc9942",
+  "source": "tpl-OASIS30ANTs_res-01_T1w.nii.gz"
+ },
+ "PNC": {
+  "etag": "15b78864c268a8b2c157e6249ddc84a4",
+  "source": "tpl-PNC_res-01_T1w.nii.gz"
+ },
+ "RESILIENT": {
+  "etag": "b2cfb8c8f54751f5b44e862a10c90e3e",
+  "source": "cohort-4/tpl-RESILIENT_cohort-4_T1w.nii.gz"
+ },
+ "SUIT": {
+  "etag": "b5d02f6ea8533953ee7d8eeafcb3e795",
+  "source": "tpl-SUIT_T1w.nii.gz"
+ },
+ "UNCInfant": {
+  "etag": "bd4f0cb972fd8c5927294ddf490ea5da",
+  "source": "cohort-3/tpl-UNCInfant_cohort-3_T1w.nii.gz"
+ },
+ "VALiDATe29": {
+  "etag": "4705e545170253b627a6a007f3320801",
+  "source": "tpl-VALiDATe29_desc-brain_T1w.nii.gz"
+ },
+ "WHS": {
+  "etag": "88f7faafccacbf5d306aaaf3660c8770",
+  "source": "tpl-WHS_res-2_T2star.nii.gz"
+ },
+ "dhcpAsym": {
+  "etag": "83fd341b255cb22d471428d220ee822d",
+  "source": "cohort-44/tpl-dhcpAsym_cohort-44_hemi-L_den-32k_pial.surf.gii"
+ },
+ "dhcpSym": {
+  "etag": "3cf231d66519abee30f4e275945d4b78",
+  "source": "cohort-44/tpl-dhcpSym_cohort-44_hemi-L_den-32k_pial.surf.gii"
+ },
+ "dhcpVol": {
+  "etag": "fdf0de260eaa033e78abd5905e1ba5ed",
+  "source": "cohort-44/tpl-dhcpVol_cohort-44_T1w.nii.gz"
+ },
+ "fsLR": {
+  "etag": "aff7c1769cf4594fa36c115497c5fd39",
+  "source": "tpl-fsLR_den-32k_hemi-L_midthickness.surf.gii"
+ },
+ "fsaverage": {
+  "etag": "1d29e40e5183c82349b665505bcc398c",
+  "source": "tpl-fsaverage_hemi-L_den-41k_pial.surf.gii"
+ },
+ "onavg": {
+  "etag": "447dc7d9d50eaa17aa30fff28ed587be",
+  "source": "tpl-onavg_hemi-L_den-41k_sphere.surf.gii"
+ }
+}
