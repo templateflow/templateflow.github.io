@@ -177,6 +177,22 @@
 .tfg-lic--share-alike { background: #6a1b9a; }
 .tfg-lic--noncommercial { background: #bf360c; }
 .tfg-lic--unreviewed { background: #757575; }
+/* Files in view carry a different license than the template */
+.tfg-lic--mixed { background: #9a6700; }
+.tfg-head__license[data-mode="unrecorded"] .tfg-lic-button,
+.tfg-head__license[data-mode="mixed"] .tfg-lic-button { border-color: #9a6700; }
+.md-typeset .tfg ul.tfg-lic-assets {
+  list-style: none;
+  margin: 0.4em 0 0;
+  padding: 0;
+  font-size: 0.7rem;
+}
+.md-typeset .tfg ul.tfg-lic-assets > li { margin: 0.1em 0; }
+.tfg-lic-assets .is-unrecorded { color: #9a6700; }
+[data-md-color-scheme="slate"] .tfg-lic-assets .is-unrecorded { color: #e3b341; }
+.tfg-perms .is-unknown { color: var(--tfg-muted); }
+.md-typeset .tfg-lic-scope { font-size: 0.7rem; margin: 0.4em 0 0; }
+.tfg-lic-inview { border-left: 3px solid #9a6700; padding-left: 0.6em; margin-bottom: 0.8em; }
 .tfg-lic-button {
   display: inline-flex;
   align-items: center;
@@ -300,6 +316,20 @@
   box-shadow: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.4);
 }
 .tfg-stage__tip[hidden] { display: none; }
+.tfg-stage__notice {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  margin: 0;
+  padding: 0.45em 0.7em;
+  border-radius: 0.3rem;
+  background: rgba(20, 20, 20, 0.88);
+  color: #fff;
+  font-size: 0.72rem;
+  box-shadow: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.4);
+}
+.tfg-stage__notice[hidden] { display: none; }
 .tfg-stage__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0; }
 .tfg-stage__msg .tfg-btn:not(.tfg-btn--primary) { color: #eee; border-color: rgba(255, 255, 255, 0.4); }
 .tfg-only-touch { display: none; }
@@ -389,6 +419,23 @@
 }
 .tfg-file[draggable="true"] { cursor: grab; }
 .tfg-file:hover { background: var(--md-default-fg-color--lightest); }
+/* Compared with the image shown: dimmed rows change what you see, disabled ones cannot be added */
+/* Dimmed rows can still be added: muted colour (still >= 4.5:1), not opacity */
+.tfg-file.is-dim .tfg-file__name { color: var(--tfg-muted); font-style: italic; }
+.tfg-file.is-dim .tfg-icon--add { color: var(--tfg-muted); }
+.tfg-file.is-off { opacity: 0.45; }
+.tfg-file.is-off, .tfg-file.is-off[draggable] { cursor: not-allowed; }
+.tfg-file__why {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tfg-files__ref { margin: 0.4em 0 0 !important; }
+.tfg-legend-dim { font-weight: 700; }
+.tfg-legend-off { font-weight: 700; }
 .tfg-file.is-missing .tfg-file__name { color: var(--tfg-muted); text-decoration: line-through; }
 .tfg-file.is-missing .tfg-file__size { color: #c62828; }
 .tfg-file.is-loaded .tfg-file__name { color: var(--md-typeset-a-color); font-weight: 700; }

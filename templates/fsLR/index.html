@@ -639,12 +639,14 @@
       <h1 class="tfg-head__id">fsLR</h1>
       <p class="tfg-head__name">HCP Pipelines&#39; fsLR template</p>
     </div>
-    <div class="tfg-head__license">
+    <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
-        <span class="tfg-lic-button__k">License</span>
-        <span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span>
+        <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span></span>
       </button>
-      
+      <div data-tfg-license-perms></div>
+      <ul class="tfg-lic-assets" data-tfg-license-assets hidden></ul>
+      <p class="tfg-offscreen" aria-live="polite" data-tfg-license-live></p>
     </div>
   </header>
 
@@ -673,6 +675,7 @@ surfaces    </li>
         <div class="tfg-stage__msg" role="status" hidden></div>
         <div class="tfg-stage__drop" aria-hidden="true">Drop to add as a layer</div>
         <div class="tfg-stage__tip" aria-hidden="true" hidden></div>
+        <p class="tfg-stage__notice" role="status" hidden></p>
         <noscript><p class="tfg-stage__msg">The viewer needs JavaScript.</p></noscript>
       </div>
       <div class="tfg-readout">
@@ -692,6 +695,7 @@ surfaces    </li>
       <div class="tfg-files__head">
         <h2 class="tfg-h3">Files <small>33 &middot; 28.5 MB</small></h2>
         <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+        <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
       </div>
       <div class="tfg-files__list"><p class="tfg-hint">Loading the file list&hellip;</p></div>
     </aside>
@@ -710,6 +714,8 @@ surfaces    </li>
       <dd>
         <span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span>
 <br><span class="tfg-note">template_description.json says &#34;See LICENSE file&#34;, but the template has no LICENSE file.</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
+none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Homo sapiens</em></dd>    </dl>
 
@@ -785,7 +791,8 @@ datalad get tpl-fsLR/tpl-fsLR_den-32k_hemi-L_inflated.surf.gii</code></pre></div
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
-    <p class="tfg-dialog__title" id="tfg-license-title">License of fsLR</p>
+    <p class="tfg-dialog__title" id="tfg-license-title">License of the fsLR template</p>
+    <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
     <p><span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span> </p>
 <p class="tfg-note">template_description.json says &#34;See LICENSE file&#34;, but the template has no LICENSE file.</p><p class="tfg-muted">This template has no LICENSE file. Its metadata states: &ldquo;See LICENSE file&rdquo;.</p>  </dialog>
 

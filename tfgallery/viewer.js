@@ -9,7 +9,7 @@ const VIEWS = {
   sag: 'sliceTypeSagittal',
   '3d': 'sliceTypeRender',
 };
-const MESH_PREFERENCE = ['midthickness', 'inflated', 'veryinflated', 'pial', 'white', 'sphere'];
+export const MESH_PREFERENCE = ['midthickness', 'inflated', 'veryinflated', 'pial', 'white', 'sphere'];
 export const COLORMAPS = ['gray', 'bone', 'hot', 'warm', 'cool', 'plasma', 'viridis', 'inferno',
   'red', 'green', 'blue', 'winter'];
 
@@ -30,7 +30,19 @@ function volumeStyle(file, isBase) {
 }
 
 /** Surface data and geometry belong together when hemi, den, cohort and space agree. */
-function meshKey(file) {
+/**
+ * The surface a surface-data file is shown on: same hemi/den/cohort/space, preferring
+ * anatomical shapes (MESH_PREFERENCE) and plain files over desc- variants.
+ */
+export function pickGeometry(files, file) {
+  const key = meshKey(file);
+  return files
+    .filter((f) => f.kind === 'mesh' && !f.missing && meshKey(f) === key && MESH_PREFERENCE.includes(f.suffix))
+    .sort((a, b) => MESH_PREFERENCE.indexOf(a.suffix) - MESH_PREFERENCE.indexOf(b.suffix)
+      || Boolean(a.entities?.desc) - Boolean(b.entities?.desc))[0] || null;
+}
+
+export function meshKey(file) {
   const e = file.entities || {};
   return [e.hemi, e.den, e.cohort, e.space].join('|');
 }
@@ -273,10 +285,7 @@ export class Viewer {
     const key = meshKey(file);
     let parent = this.layers.find((l) => l.kind === 'mesh' && l.file && meshKey(l.file) === key);
     if (!parent) {
-      const geometry = this.data.files
-        .filter((f) => f.kind === 'mesh' && !f.missing && meshKey(f) === key)
-        .sort((a, b) => MESH_PREFERENCE.indexOf(a.suffix) - MESH_PREFERENCE.indexOf(b.suffix))
-        .filter((f) => MESH_PREFERENCE.includes(f.suffix))[0];
+      const geometry = pickGeometry(this.data.files, file);
       if (!geometry) throw new Error(`No surface in this template matches ${file.name}`);
       parent = await this.addMesh(geometry);
     }

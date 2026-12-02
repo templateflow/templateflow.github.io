@@ -639,16 +639,18 @@
       <h1 class="tfg-head__id">VALiDATe29</h1>
       <p class="tfg-head__name">The VALiDATe29 MRI Based Multi-Channel Atlas of the Squirrel Monkey Brain</p>
     </div>
-    <div class="tfg-head__license">
+    <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
-        <span class="tfg-lic-button__k">License</span>
-        <span class="tfg-lic tfg-lic--attribution" title="CC-BY">CC BY 4.0</span>
+        <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--attribution" title="CC-BY">CC BY 4.0</span></span>
       </button>
-      <ul class="tfg-perms" aria-label="What the license allows">
+      <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
   <li class="is-yes">✓ Commercial use</li>
 <li class="is-req">Attribution required</li></ul>
-
+</div>
+      <ul class="tfg-lic-assets" data-tfg-license-assets hidden></ul>
+      <p class="tfg-offscreen" aria-live="polite" data-tfg-license-live></p>
     </div>
   </header>
 
@@ -677,6 +679,7 @@ T1w, T2w, PD    </li>
         <div class="tfg-stage__msg" role="status" hidden></div>
         <div class="tfg-stage__drop" aria-hidden="true">Drop to add as a layer</div>
         <div class="tfg-stage__tip" aria-hidden="true" hidden></div>
+        <p class="tfg-stage__notice" role="status" hidden></p>
         <noscript><p class="tfg-stage__msg">The viewer needs JavaScript.</p></noscript>
       </div>
       <div class="tfg-readout">
@@ -696,6 +699,7 @@ T1w, T2w, PD    </li>
       <div class="tfg-files__head">
         <h2 class="tfg-h3">Files <small>14 &middot; 6.6 MB</small></h2>
         <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+        <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
       </div>
       <div class="tfg-files__list"><p class="tfg-hint">Loading the file list&hellip;</p></div>
     </aside>
@@ -714,6 +718,8 @@ T1w, T2w, PD    </li>
       <dd>
         <span class="tfg-lic tfg-lic--attribution" title="CC-BY">CC BY 4.0</span>
 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-BY&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
+none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Saimiri sciureus, Saimiri boliviensis</em></dd><dt>RRID</dt><dd><a href="https://scicrunch.org/resolver/RRID:SCR_015542" rel="noopener">RRID:SCR_015542</a></dd><dt>Funding</dt><dd>NINDS: R01NS058639, R01NS069909, R01NS078680; NIH: S10RR17789</dd>      <dt>Atlases</dt>
       <dd><button type="button" class="tfg-chip" data-focus-family="VALiDATe">VALiDATe <small>1</small></button> </dd>
@@ -787,7 +793,8 @@ datalad get tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_T1w.nii.gz</code></pre></di
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
-    <p class="tfg-dialog__title" id="tfg-license-title">License of VALiDATe29</p>
+    <p class="tfg-dialog__title" id="tfg-license-title">License of the VALiDATe29 template</p>
+    <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
     <p><span class="tfg-lic tfg-lic--attribution" title="CC-BY">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
 <pre class="tfg-pre">Attribution 4.0 International
 

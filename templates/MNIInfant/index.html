@@ -639,16 +639,18 @@
       <h1 class="tfg-head__id">MNIInfant</h1>
       <p class="tfg-head__name">MNI Unbiased nonlinear Infant Atlases 0-4.5yr.</p>
     </div>
-    <div class="tfg-head__license">
+    <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
-        <span class="tfg-lic-button__k">License</span>
-        <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+        <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span></span>
       </button>
-      <ul class="tfg-perms" aria-label="What the license allows">
+      <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
   <li class="is-yes">✓ Commercial use</li>
 <li class="is-req">Attribution required</li></ul>
-
+</div>
+      <ul class="tfg-lic-assets" data-tfg-license-assets hidden></ul>
+      <p class="tfg-offscreen" aria-live="polite" data-tfg-license-live></p>
     </div>
   </header>
 
@@ -677,6 +679,7 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
         <div class="tfg-stage__msg" role="status" hidden></div>
         <div class="tfg-stage__drop" aria-hidden="true">Drop to add as a layer</div>
         <div class="tfg-stage__tip" aria-hidden="true" hidden></div>
+        <p class="tfg-stage__notice" role="status" hidden></p>
         <noscript><p class="tfg-stage__msg">The viewer needs JavaScript.</p></noscript>
       </div>
       <div class="tfg-readout">
@@ -696,6 +699,7 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
       <div class="tfg-files__head">
         <h2 class="tfg-h3">Files <small>103 &middot; 2.0 GB</small></h2>
         <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+        <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
       </div>
       <div class="tfg-files__list"><p class="tfg-hint">Loading the file list&hellip;</p></div>
     </aside>
@@ -714,6 +718,8 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
       <dd>
         <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
 <br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
+none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Homo sapiens</em></dd><dt>RRID</dt><dd><a href="https://scicrunch.org/resolver/RRID:SCR_008796" rel="noopener">RRID:SCR_008796</a></dd>    </dl>
 
@@ -834,7 +840,8 @@ datalad get tpl-MNIInfant/cohort-1/tpl-MNIInfant_cohort-1_res-1_T1w.nii.gz</code
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
-    <p class="tfg-dialog__title" id="tfg-license-title">License of MNIInfant</p>
+    <p class="tfg-dialog__title" id="tfg-license-title">License of the MNIInfant template</p>
+    <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
     <p><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span> </p>
 <pre class="tfg-pre">Copyright (C) 1993–2004 Vladimir S. Fonov, Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make no representations about the suitability of this software for any purpose. It is provided “as is” without express or implied warranty. The authors are not responsible for any data loss, equipment damage, property loss, or injury to subjects or patients resulting from the use or misuse of this software package.
 </pre>

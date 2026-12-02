@@ -639,16 +639,18 @@
       <h1 class="tfg-head__id">WHS</h1>
       <p class="tfg-head__name">Waxholm Space atlas of the Sprague Dawley rat brain</p>
     </div>
-    <div class="tfg-head__license">
+    <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
-        <span class="tfg-lic-button__k">License</span>
-        <span class="tfg-lic tfg-lic--noncommercial" title="CC-by-nc-sa-4.0 International">CC BY-NC-SA 4.0</span>
+        <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--noncommercial" title="CC-by-nc-sa-4.0 International">CC BY-NC-SA 4.0</span></span>
       </button>
-      <ul class="tfg-perms" aria-label="What the license allows">
+      <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
   <li class="is-no">✗ Commercial use</li>
 <li class="is-req">Attribution required</li><li class="is-req">Share-alike</li></ul>
-
+</div>
+      <ul class="tfg-lic-assets" data-tfg-license-assets hidden></ul>
+      <p class="tfg-offscreen" aria-live="polite" data-tfg-license-live></p>
     </div>
   </header>
 
@@ -677,6 +679,7 @@ T2star<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
         <div class="tfg-stage__msg" role="status" hidden></div>
         <div class="tfg-stage__drop" aria-hidden="true">Drop to add as a layer</div>
         <div class="tfg-stage__tip" aria-hidden="true" hidden></div>
+        <p class="tfg-stage__notice" role="status" hidden></p>
         <noscript><p class="tfg-stage__msg">The viewer needs JavaScript.</p></noscript>
       </div>
       <div class="tfg-readout">
@@ -696,6 +699,7 @@ T2star<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
       <div class="tfg-files__head">
         <h2 class="tfg-h3">Files <small>18 &middot; 511.8 MB</small></h2>
         <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+        <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
       </div>
       <div class="tfg-files__list"><p class="tfg-hint">Loading the file list&hellip;</p></div>
     </aside>
@@ -714,6 +718,8 @@ T2star<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
       <dd>
         <span class="tfg-lic tfg-lic--noncommercial" title="CC-by-nc-sa-4.0 International">CC BY-NC-SA 4.0</span>
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC-BY-NC-SA-4.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-by-nc-sa-4.0 International&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
+none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Rattus norvegicus</em></dd>      <dt>Atlases</dt>
       <dd><button type="button" class="tfg-chip" data-focus-family="v3">v3 <small>8</small></button> </dd>
@@ -807,7 +813,8 @@ datalad get tpl-WHS/tpl-WHS_res-1_T2star.nii.gz</code></pre></div>
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
-    <p class="tfg-dialog__title" id="tfg-license-title">License of WHS</p>
+    <p class="tfg-dialog__title" id="tfg-license-title">License of the WHS template</p>
+    <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
     <p><span class="tfg-lic tfg-lic--noncommercial" title="CC-by-nc-sa-4.0 International">CC BY-NC-SA 4.0</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">https://creativecommons.org/licenses/by-nc-sa/4.0/</a></p>
 <pre class="tfg-pre">Attribution-NonCommercial-ShareAlike 4.0 International
 

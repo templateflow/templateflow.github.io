@@ -1,6 +1,6 @@
 // Template profile page: file panel, niivue viewer, layers, readout, shareable state.
 import { confirmDialog, copyText, el, filesize, fileUrl, shortName, wireButtons } from './util.js';
-import { COLORMAPS, Viewer } from './viewer.js';
+import { COLORMAPS, meshKey, pickGeometry, Viewer } from './viewer.js';
 
 const MIME = 'application/x-tfgallery-file';
 const VIEWABLE = new Set(['volume', 'mesh', 'meshdata']);
@@ -101,8 +101,14 @@ async function addFromPanel(path) {
   const file = state.files.get(path);
   if (!file || file.missing || !VIEWABLE.has(file.kind)) return;
   if (state.viewer.has(path)) return;
+  const fit = compat(file, reference());
+  if (fit.state === 'off') {
+    notice(fit.reason);
+    return;
+  }
   if (!(await allowed([file]))) return;
   await show([file]);
+  if (fit.state === 'dim') notice(fit.notice || fit.reason);
 }
 
 // --- Default view and variants --------------------------------------------------------
@@ -205,6 +211,8 @@ function onViewerEvent(type, payload) {
     renderLayers();
     markLoaded();
     syncVariantSelects();
+    refreshCompat();
+    updateLicense();
   }
   if (type === 'location') renderReadout(payload);
   if (type === 'state') syncToolbar();
@@ -425,6 +433,7 @@ async function restore(saved) {
     for (const spec of saved.layers) {
       const file = state.files.get(spec.path);
       if (!file || !VIEWABLE.has(file.kind) || state.viewer.has(file.path)) continue;
+      if (compat(file, reference()).state === 'off') continue;
       if (!(await allowed([file]))) continue;
       const options = {};
       if (Number.isFinite(spec.opacity)) options.opacity = spec.opacity;
@@ -523,6 +532,205 @@ async function addLocalFiles(files) {
   }
 }
 
+// --- What can be added to the current view --------------------------------------------
+// Files are compared with the image shown (the background volume, else the surfaces):
+// "dim" files can be added but change what you see (another resolution, a registration
+// sphere, an extra surface); "off" files cannot be overlaid (another cohort, no surface).
+
+const ALIGNED_SURFACES = new Set(['midthickness', 'pial', 'white']);
+
+function reference() {
+  const layers = state.viewer ? state.viewer.layers.filter((l) => l.file) : [];
+  const base = layers.find((l) => l.kind === 'volume');
+  if (base) return { kind: 'volume', res: base.file.entities?.res, cohort: base.file.entities?.cohort };
+  const mesh = layers.find((l) => l.kind === 'mesh');
+  if (mesh) return { kind: 'mesh', res: null, cohort: mesh.file.entities?.cohort };
+  if (state.viewer?.layers.length) return null; // only local files: nothing to compare with
+  // Nothing loaded yet: compare with what the default view is going to show
+  const view = state.data.default;
+  const first = view && state.files.get(view.layers[0]);
+  if (!first) return null;
+  return { kind: view.kind, res: first.entities?.res, cohort: first.entities?.cohort };
+}
+
+const sameValue = (a, b) => (/^\d+$/.test(a) && /^\d+$/.test(b) ? Number(a) === Number(b) : a === b);
+
+function compat(file, ref) {
+  if (!VIEWABLE.has(file.kind) || file.missing) return { state: 'ok' };
+  const e = file.entities || {};
+  if (ref?.cohort && e.cohort && !sameValue(e.cohort, ref.cohort)) {
+    return { state: 'off', reason: `Belongs to cohort-${e.cohort}, a different anatomy from the one shown (cohort-${ref.cohort}). Switch the cohort above to view it.` };
+  }
+  if (file.kind === 'meshdata') {
+    const key = meshKey(file);
+    if (state.viewer?.layers.some((l) => l.kind === 'mesh' && l.file && meshKey(l.file) === key)) {
+      return { state: 'ok' };
+    }
+    const geometry = pickGeometry(state.data.files, file);
+    if (!geometry) {
+      return { state: 'off', reason: 'No surface of this template matches it (hemisphere, density): it cannot be shown.' };
+    }
+    return { state: 'dim', reason: `Also loads the surface it belongs to (${displayName(geometry)}).` };
+  }
+  if (e.space) {
+    return { state: 'dim', reason: `Registered to ${e.space}: it does not overlay this template's anatomy.` };
+  }
+  if (file.kind === 'mesh' && ref?.kind === 'volume' && file.suffix && !ALIGNED_SURFACES.has(file.suffix)) {
+    return { state: 'dim', reason: `An ${file.suffix} surface: it does not align with the volume shown.` };
+  }
+  if (file.kind === 'volume' && ref?.kind === 'volume' && ref.res && e.res && !sameValue(e.res, ref.res)) {
+    const twin = state.data.files.find((f) => f.kind === 'volume' && !f.missing && f.suffix === file.suffix
+      && f.ext === file.ext && sameValue(f.entities?.res, ref.res)
+      && Object.keys({ ...e, ...f.entities }).every((k) => k === 'res' || e[k] === f.entities?.[k]));
+    return {
+      state: 'dim',
+      reason: `res-${e.res}, while the image shown is res-${ref.res}: it is resampled onto it.${
+        twin ? ` Its res-${ref.res} version is ${displayName(twin)}.` : ''}`,
+      notice: `${displayName(file)} (res-${e.res}) is shown resampled onto the res-${ref.res} image.${
+        twin ? ` For a matching overlay, use ${displayName(twin)}.` : ''}`,
+    };
+  }
+  return { state: 'ok' };
+}
+
+function applyCompat(row, file, ref) {
+  const fit = compat(file, ref);
+  row.classList.toggle('is-dim', fit.state === 'dim');
+  row.classList.toggle('is-off', fit.state === 'off');
+  if (fit.state === 'off') row.setAttribute('aria-disabled', 'true');
+  else row.removeAttribute('aria-disabled');
+  row.title = fit.reason ? `${file.path}\n${fit.reason}` : file.path;
+  row.setAttribute('draggable', fit.state === 'off' ? 'false' : 'true');
+  const add = row.querySelector('[data-add]');
+  if (add) add.disabled = fit.state === 'off';
+  const why = row.querySelector('.tfg-file__why');
+  if (why) why.textContent = fit.reason || '';
+}
+
+function refreshCompat() {
+  const ref = reference();
+  for (const row of listRoot.querySelectorAll('.tfg-file:not(.is-missing)')) {
+    const file = state.files.get(row.dataset.path);
+    if (file && VIEWABLE.has(file.kind)) applyCompat(row, file, ref);
+  }
+  const line = root.querySelector('[data-tfg-ref]');
+  const counts = { dim: 0, off: 0 };
+  for (const file of state.data.files) {
+    const fit = compat(file, ref);
+    if (fit.state !== 'ok') counts[fit.state] += 1;
+  }
+  const shown = ref ? [ref.res && `res-${ref.res}`, ref.cohort && `cohort-${ref.cohort}`].filter(Boolean) : [];
+  if (!counts.dim && !counts.off) {
+    line.hidden = true;
+    return;
+  }
+  line.hidden = false;
+  // el() drops null children (replaceChildren would print "null")
+  line.replaceChildren(el('span', {},
+    shown.length ? `Compared with the image shown (${shown.join(', ')}): ` : 'Compared with the view: ',
+    counts.dim ? el('span', { class: 'tfg-legend-dim' }, `${counts.dim} dimmed`) : null,
+    counts.dim && counts.off ? ', ' : null,
+    counts.off ? el('span', { class: 'tfg-legend-off' }, `${counts.off} cannot be overlaid`) : null,
+    '. Point at a file to see why.'));
+}
+
+let noticeTimer = null;
+
+/** A short message over the viewer (e.g. why a file was resampled or refused). */
+function notice(text) {
+  const box = root.querySelector('.tfg-stage__notice');
+  box.textContent = text;
+  box.hidden = false;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { box.hidden = true; }, 7000);
+}
+
+// --- License of what is shown --------------------------------------------------------
+// The badge is the template's license. When files in view carry a different license
+// (recorded in their metadata, or curated), it becomes "Licenses in view"; when an atlas
+// in view has no recorded license, an amber note says so.
+
+let licenseOriginal = null;
+let licenseState = '';
+
+function permissionList(entries) {
+  const values = (key) => entries.map((e) => e[key]);
+  const all = (key) => (values(key).some((v) => v === false) ? false
+    : values(key).some((v) => v === null || v === undefined) ? null : true);
+  const item = (ok, text) => el('li', { class: ok === true ? 'is-yes' : ok === false ? 'is-no' : 'is-unknown' },
+    `${ok === true ? '✓' : ok === false ? '✗' : '?'} ${text}`);
+  return el('ul', { class: 'tfg-perms', 'aria-label': 'What the licenses in view allow' },
+    item(all('derivatives'), 'Modify & share'),
+    item(all('commercial'), 'Commercial use'),
+    values('attribution').some(Boolean) ? el('li', { class: 'is-req' }, 'Attribution required') : null,
+    values('share_alike').some(Boolean) ? el('li', { class: 'is-req' }, 'Share-alike') : null);
+}
+
+function updateLicense() {
+  const box = root.querySelector('[data-tfg-license]');
+  const badge = box.querySelector('[data-tfg-license-badge]');
+  const perms = box.querySelector('[data-tfg-license-perms]');
+  const list = box.querySelector('[data-tfg-license-assets]');
+  const inview = document.querySelector('[data-tfg-license-inview]');
+  if (!licenseOriginal) {
+    licenseOriginal = { badge: [...badge.childNodes].map((n) => n.cloneNode(true)),
+      perms: [...perms.childNodes].map((n) => n.cloneNode(true)) };
+  }
+  const assets = new Map();
+  for (const layer of state.viewer.layers) {
+    const found = layer.file?.asset_license;
+    if (!found || found.status === 'same') continue;
+    const name = layer.file.family || found.scope || displayName(layer.file);
+    if (!assets.has(name)) assets.set(name, found);
+  }
+  const different = [...assets].filter(([, a]) => a.status === 'different');
+  const unrecorded = [...assets].filter(([, a]) => a.status === 'unrecorded');
+  const mode = different.length ? 'mixed' : unrecorded.length ? 'unrecorded' : 'template';
+  const key = `${mode}|${[...assets.keys()].join('|')}`;
+  if (key === licenseState) return;
+  licenseState = key;
+
+  const tpl = state.data.license;
+  const restore = (target, nodes) => target.replaceChildren(...nodes.map((n) => n.cloneNode(true)));
+  box.dataset.mode = mode;
+  box.querySelector('[data-tfg-license-k]').textContent = mode === 'mixed' ? 'Licenses in view' : 'Template license';
+  if (mode === 'mixed') {
+    badge.replaceChildren(el('span', { class: 'tfg-lic tfg-lic--mixed' }, 'Mixed licenses'));
+    perms.replaceChildren(permissionList([tpl, ...different.map(([, a]) => a),
+      ...unrecorded.map(() => ({ commercial: null, derivatives: null }))]));
+  } else {
+    restore(badge, licenseOriginal.badge);
+    restore(perms, licenseOriginal.perms);
+  }
+  const rows = [];
+  if (mode !== 'template') {
+    rows.push(el('li', {}, el('span', { class: 'tfg-k' }, 'Template'), ' ', tpl.label));
+    for (const [name, a] of different) {
+      rows.push(el('li', {}, el('b', {}, name), ': ',
+        a.url ? el('a', { href: a.url, rel: 'noopener' }, a.label) : a.label,
+        a.source === 'curated' ? ' (curated)' : ''));
+    }
+    for (const [name] of unrecorded) {
+      rows.push(el('li', { class: 'is-unrecorded' }, el('b', {}, name), ': license not recorded in TemplateFlow'));
+    }
+  }
+  list.replaceChildren(...rows);
+  list.hidden = !rows.length;
+  if (inview) {
+    inview.hidden = mode === 'template';
+    inview.replaceChildren(
+      el('p', {}, el('b', {}, 'Files in view with their own license')),
+      el('ul', {}, ...different.map(([name, a]) => el('li', {}, el('b', {}, name), `: ${a.label}`,
+        a.raw && a.raw !== a.label ? el('div', { class: 'tfg-pre' }, a.raw) : null)),
+      ...unrecorded.map(([name]) => el('li', {}, el('b', {}, name), ': license not recorded in TemplateFlow; check its publications.'))),
+      el('p', { class: 'tfg-muted' }, 'The text below is the template’s license.'));
+  }
+  box.querySelector('[data-tfg-license-live]').textContent = mode === 'template'
+    ? `Template license: ${tpl.label}.`
+    : `Licenses in view: ${tpl.label} (template)${different.map(([n, a]) => `, ${a.label} (${n})`).join('')}${
+      unrecorded.length ? `; not recorded for ${unrecorded.map(([n]) => n).join(', ')}` : ''}.`;
+}
+
 // --- File panel ----------------------------------------------------------------------
 
 function displayName(file) {
@@ -544,7 +752,7 @@ function fileRow(file) {
   if (PREVIEWABLE.has(file.kind)) previews.push(['view', file.path]);
   if (file.tsv) previews.push(['tsv', file.tsv]);
   if (file.json) previews.push(['json', file.json]);
-  return el('li', {
+  const row = el('li', {
     class: `tfg-file tfg-file--${file.kind}${state.viewer?.has(file.path) ? ' is-loaded' : ''}`,
     draggable: viewable ? 'true' : null, title: file.path, dataset: { path: file.path },
   },
@@ -555,7 +763,10 @@ function fileRow(file) {
       'aria-label': `Add ${displayName(file)} to the viewer`, dataset: { add: file.path } }, '+') : null,
     previews.map(([label, path]) => el('button', { type: 'button', class: 'tfg-tag',
       title: `Preview ${path}`, 'aria-label': `Preview ${path}`, dataset: { preview: path } }, label)),
-    snippetButton(file)));
+    snippetButton(file)),
+  viewable ? el('span', { class: 'tfg-file__why' }) : null);
+  if (viewable) applyCompat(row, file, reference());
+  return row;
 }
 
 function snippetButton(file) {
