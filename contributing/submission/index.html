@@ -692,6 +692,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#moving-a-submission-from-osf-to-gin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving a submission from OSF to GIN
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -798,6 +809,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#moving-a-submission-from-osf-to-gin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving a submission from OSF to GIN
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -835,7 +857,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">To contribute a new template to <em>TemplateFlow</em>, members of the community first organise template resources to conform to the BIDS-like <em>TemplateFlow</em> structure. Next, the <em>TemplateFlow Manager</em> tool (<code>tfmgr</code>) synchronises the resources to OSF cloud storage and opens a new pull request proposing the addition of the new template. A subsequent peer-review process ensures that all data are conformant with the <em>TemplateFlow</em> standard. Finally, <em>TemplateFlow</em> curators conclude the peer-review process with the merge of the pull request, thereby adding the template into the <em>TemplateFlow Archive</em>.</td>
+<td style="text-align: center;">To contribute a new template to <em>TemplateFlow</em>, members of the community first organise template resources to conform to the BIDS-like <em>TemplateFlow</em> structure. Next, the <em>TemplateFlow Manager</em> tool (<code>tfmgr</code>) uploads the data to <a href="https://gin.g-node.org">GIN</a> (the G-Node Infrastructure), publishes the template's DataLad dataset on GitHub, and opens a new pull request proposing the addition of the new template. A subsequent peer-review process ensures that all data are conformant with the <em>TemplateFlow</em> standard. Finally, <em>TemplateFlow</em> curators conclude the peer-review process with the merge of the pull request, thereby adding the template into the <em>TemplateFlow Archive</em>.</td>
 </tr>
 </tbody>
 </table>
@@ -856,8 +878,12 @@ TF<span class="w"> </span>Archive<span class="w"> </span>manager<span class="w">
 </code></pre></div>
 
 <h2 id="step-3-prepare-your-credentials-for-authentication">Step 3: Prepare your credentials for authentication<a class="headerlink" href="#step-3-prepare-your-credentials-for-authentication" title="Permanent link">&para;</a></h2>
-<p><strong>On OSF.io</strong>: First, generate a personal authentication token (PAT) to authenticate your username and be able to upload data to OSF.
-Good guidelines <a href="https://mjaquiery.github.io/jspsych-born-open-data/osf-pat/index.html">on how to create your PAT on OSF are given here</a>.</p>
+<p><strong>On GIN</strong>: The data of your template are stored on <a href="https://gin.g-node.org">GIN</a>, a free research data platform, from which TemplateFlow's reviewers and tools retrieve them.</p>
+<ol>
+<li><a href="https://gin.g-node.org/user/sign_up">Create a GIN account</a>, if you do not have one.</li>
+<li>Add your SSH public key in <a href="https://gin.g-node.org/user/settings/ssh"><em>Settings &gt; SSH Keys</em></a>: <code>tfmgr</code> uploads the data over SSH.</li>
+<li>Create an access token in <a href="https://gin.g-node.org/user/settings/applications"><em>Settings &gt; Applications</em></a>: <code>tfmgr</code> uses it to create the repository holding your template.</li>
+</ol>
 <p><strong>On GitHub</strong>: Then, you also want to generate a PAT to authenticate against GitHub.
 If you are unsure of how to properly create one, please follow the <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">official guidelines</a>, in particular, it is likely easier to avoid permissions problems if you take the <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic">classic tokens route</a>.
 The permissions summary before finally creating the PAT should look as follows:</p>
@@ -877,7 +903,7 @@ The permissions summary before finally creating the PAT should look as follows:<
 <p class="admonition-title">Make sure you store both tokens safely and that you will be able to retrieve them later</p>
 </div>
 <p><strong>At this point, you can set up your credentials</strong></p>
-<div class="codehilite"><pre><span></span><code>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">OSF_TOKEN</span><span class="o">=</span><span class="s1">'&lt;copy and paste your OSF PAT here&gt;'</span>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">GIN_TOKEN</span><span class="o">=</span><span class="s1">'&lt;copy and paste your GIN access token here&gt;'</span>
 $<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">GITHUB_USER</span><span class="o">=</span><span class="s1">'&lt;your GitHub handle&gt;'</span><span class="w">  </span><span class="c1"># For instance, 'oesteban'</span>
 $<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">GITHUB_TOKEN</span><span class="o">=</span><span class="s1">'&lt;copy and paste your GitHub PAT here&gt;'</span>
 </code></pre></div>
@@ -890,7 +916,23 @@ $<span class="w"> </span>tfmgr<span class="w"> </span>add<span class="w"> </span
 <h2 id="finished-the-peer-review-process-is-now-initiated">Finished: The peer-review process is now initiated<a class="headerlink" href="#finished-the-peer-review-process-is-now-initiated" title="Permanent link">&para;</a></h2>
 <p>Once <code>tfmgr add</code> has concluded successfully, you'll be provided with a URL that points to a newly created PR against the templateflow superdataset.
 That means your PR will now be listed at the <a href="https://github.com/templateflow/templateflow/pulls"><code>templateflow/templateflow</code> repo</a>.
+Shortly after, a preview of your template (its images, atlases, metadata and license, in the same pages as the <a href="../../templates/">template gallery</a>) appears among the <a href="https://www.templateflow.org/intake-previews/">templates under review</a>, and is linked from your pull request together with any file that could not be retrieved.
 Now, the <a href="https://github.com/orgs/templateflow/teams/maintainers"><em>TemplateFlow</em> maintainers</a> will carry out <em>editorial management</em> of your proposed template and have it peer-reviewed before it is finally <em>merged</em> into <em>TemplateFlow</em>.</p>
+<h2 id="moving-a-submission-from-osf-to-gin">Moving a submission from OSF to GIN<a class="headerlink" href="#moving-a-submission-from-osf-to-gin" title="Permanent link">&para;</a></h2>
+<p>Until 2026, <code>tfmgr</code> stored the data of new templates on OSF, which no longer accepts uploads: TemplateFlow now reads submissions from GIN only.
+If your submission's data are on OSF, please move them to GIN with <a href="https://www.datalad.org">DataLad</a> (with a GIN account, SSH key and access token as in <a href="#step-3-prepare-your-credentials-for-authentication">Step 3</a>):</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>datalad-osf<span class="w">  </span><span class="c1"># only needed to retrieve the data from OSF</span>
+$<span class="w"> </span>datalad<span class="w"> </span>clone<span class="w"> </span>https://github.com/&lt;your<span class="w"> </span>GitHub<span class="w"> </span>handle&gt;/tpl-&lt;ID&gt;
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>tpl-&lt;ID&gt;
+$<span class="w"> </span>datalad<span class="w"> </span>get<span class="w"> </span>.<span class="w">  </span><span class="c1"># retrieve the data</span>
+$<span class="w"> </span>datalad<span class="w"> </span>create-sibling-gin<span class="w"> </span>tpl-&lt;ID&gt;<span class="w"> </span>-s<span class="w"> </span>gin<span class="w"> </span>--access-protocol<span class="w"> </span>https-ssh
+$<span class="w"> </span>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>gin<span class="w">  </span><span class="c1"># upload the data to GIN</span>
+$<span class="w"> </span>datalad<span class="w"> </span>siblings<span class="w"> </span>configure<span class="w"> </span>-s<span class="w"> </span>gin<span class="w"> </span>--as-common-datasrc<span class="w"> </span>gin-src
+$<span class="w"> </span>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>gin
+$<span class="w"> </span>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin<span class="w">  </span><span class="c1"># record GIN in the dataset on GitHub</span>
+</code></pre></div>
+
+<p>The preview linked from your pull request is updated once the data are found on GIN.</p>
 <!-- The screencast is outdated
 ## Wrapping up
 
