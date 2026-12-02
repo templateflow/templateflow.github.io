@@ -636,7 +636,13 @@
   <header class="tfg-head">
     <div class="tfg-head__titles">
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
-      <h1 class="tfg-head__id">MNIInfant</h1>
+      <div class="tfg-head__idrow">
+        <h1 class="tfg-head__id">MNIInfant</h1>
+        <label class="tfg-cohort"><span class="tfg-k">Cohort</span>
+          <select data-scope="cohort" disabled>
+<option value="1">cohort-1 · 0 to 2 months</option><option value="2">cohort-2 · 2 to 5 months</option><option value="3">cohort-3 · 5 to 8 months</option><option value="4">cohort-4 · 8 to 11 months</option><option value="5">cohort-5 · 11 to 14 months</option><option value="6">cohort-6 · 14 to 17 months</option><option value="7">cohort-7 · 17 to 21 months</option><option value="8">cohort-8 · 21 to 27 months</option><option value="9">cohort-9 · 27 to 33 months</option><option value="10">cohort-10 · 33 to 44 months</option><option value="11">cohort-11 · 44 to 60 months</option>          </select>
+        </label>
+      </div>
       <p class="tfg-head__name">MNI Unbiased nonlinear Infant Atlases 0-4.5yr.</p>
     </div>
     <div class="tfg-head__license" data-tfg-license>
@@ -663,16 +669,20 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
       <div class="tfg-toolbar">
-        <div class="tfg-seg" role="group" aria-label="View">
-          <button type="button" data-view="mpr" aria-pressed="true">Multiplanar</button>
-          <button type="button" data-view="ax" aria-pressed="false">Axial</button>
-          <button type="button" data-view="cor" aria-pressed="false">Coronal</button>
-          <button type="button" data-view="sag" aria-pressed="false">Sagittal</button>
-          <button type="button" data-view="3d" aria-pressed="false">3D</button>
-        </div>
-        <label class="tfg-variant" hidden>Resolution <select data-variant="res"></select></label>
-        <label class="tfg-variant" hidden>Cohort <select data-variant="cohort"></select></label>
-        <button type="button" class="tfg-btn" data-action="share" title="Copy a link that reopens this view">Share view</button>
+        <label class="tfg-tool">View
+          <select data-view-select>
+            <option value="mpr">Multiplanar</option>
+            <option value="ax">Axial</option>
+            <option value="cor">Coronal</option>
+            <option value="sag">Sagittal</option>
+            <option value="3d">3D</option>
+          </select>
+        </label>
+        <span class="tfg-toolbar__end">
+          <label class="tfg-tool" hidden>Resolution <select data-scope="res"></select></label>
+          <label class="tfg-tool" hidden>Density <select data-scope="den"></select></label>
+          <button type="button" class="tfg-btn" data-action="share" title="Copy a link that reopens this view">Share view</button>
+        </span>
       </div>
       <div class="tfg-stage" data-dropzone>
         <canvas class="tfg-canvas"></canvas>
@@ -696,12 +706,14 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
     </section>
 
     <aside class="tfg-files" aria-label="Files">
-      <div class="tfg-files__head">
-        <h2 class="tfg-h3">Files <small>103 &middot; 2.0 GB</small></h2>
-        <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
-        <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
+      <div class="tfg-pane tfg-pane--files">
+        <div class="tfg-files__head">
+<h2 class="tfg-h3">Files <small>103 &middot; 2.0 GB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+          <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
+          <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
+        </div>
+        <div class="tfg-files__list"><p class="tfg-hint">Loading the file list&hellip;</p></div>
       </div>
-      <div class="tfg-files__list"><p class="tfg-hint">Loading the file list&hellip;</p></div>
     </aside>
   </div>
 
@@ -843,7 +855,7 @@ datalad get tpl-MNIInfant/cohort-1/tpl-MNIInfant_cohort-1_res-1_T1w.nii.gz</code
     <p class="tfg-dialog__title" id="tfg-license-title">License of the MNIInfant template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
     <p><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span> </p>
-<pre class="tfg-pre">Copyright (C) 1993–2004 Vladimir S. Fonov, Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make no representations about the suitability of this software for any purpose. It is provided “as is” without express or implied warranty. The authors are not responsible for any data loss, equipment damage, property loss, or injury to subjects or patients resulting from the use or misuse of this software package.
+<pre class="tfg-pre" tabindex="0">Copyright (C) 1993–2004 Vladimir S. Fonov, Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make no representations about the suitability of this software for any purpose. It is provided “as is” without express or implied warranty. The authors are not responsible for any data loss, equipment damage, property loss, or injury to subjects or patients resulting from the use or misuse of this software package.
 </pre>
   </dialog>
 

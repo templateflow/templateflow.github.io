@@ -636,7 +636,9 @@
   <header class="tfg-head">
     <div class="tfg-head__titles">
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
-      <h1 class="tfg-head__id">MNI152Lin</h1>
+      <div class="tfg-head__idrow">
+        <h1 class="tfg-head__id">MNI152Lin</h1>
+      </div>
       <p class="tfg-head__name">Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model</p>
     </div>
     <div class="tfg-head__license" data-tfg-license>
@@ -663,16 +665,20 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
       <div class="tfg-toolbar">
-        <div class="tfg-seg" role="group" aria-label="View">
-          <button type="button" data-view="mpr" aria-pressed="true">Multiplanar</button>
-          <button type="button" data-view="ax" aria-pressed="false">Axial</button>
-          <button type="button" data-view="cor" aria-pressed="false">Coronal</button>
-          <button type="button" data-view="sag" aria-pressed="false">Sagittal</button>
-          <button type="button" data-view="3d" aria-pressed="false">3D</button>
-        </div>
-        <label class="tfg-variant" hidden>Resolution <select data-variant="res"></select></label>
-        <label class="tfg-variant" hidden>Cohort <select data-variant="cohort"></select></label>
-        <button type="button" class="tfg-btn" data-action="share" title="Copy a link that reopens this view">Share view</button>
+        <label class="tfg-tool">View
+          <select data-view-select>
+            <option value="mpr">Multiplanar</option>
+            <option value="ax">Axial</option>
+            <option value="cor">Coronal</option>
+            <option value="sag">Sagittal</option>
+            <option value="3d">3D</option>
+          </select>
+        </label>
+        <span class="tfg-toolbar__end">
+          <label class="tfg-tool" hidden>Resolution <select data-scope="res"></select></label>
+          <label class="tfg-tool" hidden>Density <select data-scope="den"></select></label>
+          <button type="button" class="tfg-btn" data-action="share" title="Copy a link that reopens this view">Share view</button>
+        </span>
       </div>
       <div class="tfg-stage" data-dropzone>
         <canvas class="tfg-canvas"></canvas>
@@ -696,12 +702,14 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
     </section>
 
     <aside class="tfg-files" aria-label="Files">
-      <div class="tfg-files__head">
-        <h2 class="tfg-h3">Files <small>22 &middot; 36.6 MB</small></h2>
-        <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
-        <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
+      <div class="tfg-pane tfg-pane--files">
+        <div class="tfg-files__head">
+<h2 class="tfg-h3">Files <small>22 &middot; 36.6 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+          <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
+          <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
+        </div>
+        <div class="tfg-files__list"><p class="tfg-hint">Loading the file list&hellip;</p></div>
       </div>
-      <div class="tfg-files__list"><p class="tfg-hint">Loading the file list&hellip;</p></div>
     </aside>
   </div>
 
@@ -745,7 +753,7 @@ TemplateFlow records
 
     <details class="tfg-details">
       <summary>Changes</summary>
-      <pre class="tfg-pre">1.1.0 2022-03-24
+      <pre class="tfg-pre" tabindex="0">1.1.0 2022-03-24
 
   - Added SPM12 templates
 
@@ -830,7 +838,7 @@ datalad get tpl-MNI152Lin/tpl-MNI152Lin_res-01_T1w.nii.gz</code></pre></div>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the MNI152Lin template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
     <p><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span> </p>
-<pre class="tfg-pre">Base License (in case no specifics apply)
+<pre class="tfg-pre" tabindex="0">Base License (in case no specifics apply)
 -----------------------------------------
 Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
 Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is

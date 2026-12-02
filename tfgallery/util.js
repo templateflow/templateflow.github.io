@@ -104,3 +104,80 @@ export function shortName(name, id) {
   const prefix = `tpl-${id}_`;
   return name.startsWith(prefix) ? name.slice(prefix.length) : name;
 }
+
+/**
+ * Shape and in-memory size of a NIfTI image, read from its header with a ranged request
+ * (a compressed 27 MB file may hold 5 GB of 4D data). Null when it cannot be read.
+ */
+export async function niftiInfo(url, timeout = 6000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await fetch(url, { headers: { Range: 'bytes=0-16383' }, signal: controller.signal });
+    if (response.status !== 206) {
+      // The server ignored the range: do not download the whole file to read its header
+      response.body?.cancel().catch(() => {});
+      return null;
+    }
+    let bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes[0] === 0x1f && bytes[1] === 0x8b) bytes = await gunzipStart(bytes, 544);
+    return parseNiftiHeader(bytes);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** The first ``wanted`` bytes of a (truncated) gzip stream. */
+async function gunzipStart(bytes, wanted) {
+  if (typeof DecompressionStream === 'undefined') return new Uint8Array(0);
+  const stream = new DecompressionStream('gzip');
+  const writer = stream.writable.getWriter();
+  writer.write(bytes).catch(() => {});
+  writer.close().catch(() => {});
+  const reader = stream.readable.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (total < wanted) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      total += value.length;
+    }
+  } catch {
+    // The input is truncated on purpose: keep what was decoded
+  }
+  reader.cancel().catch(() => {});
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return out;
+}
+
+function parseNiftiHeader(bytes) {
+  if (bytes.length < 348) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  for (const little of [true, false]) {
+    const size = view.getInt32(0, little);
+    let dims;
+    let bitpix;
+    if (size === 348) {
+      dims = Array.from({ length: 8 }, (_, i) => view.getInt16(40 + 2 * i, little));
+      bitpix = view.getInt16(72, little);
+    } else if (size === 540 && bytes.length >= 540) {
+      dims = Array.from({ length: 8 }, (_, i) => Number(view.getBigInt64(16 + 8 * i, little)));
+      bitpix = view.getInt16(14, little);
+    } else {
+      continue;
+    }
+    const shape = dims.slice(1, Math.min(Math.max(dims[0], 1), 7) + 1).map((d) => Math.max(1, d));
+    const voxels = shape.reduce((a, b) => a * b, 1);
+    return { shape, frames: shape.slice(3).reduce((a, b) => a * b, 1), bytes: voxels * Math.max(1, bitpix / 8) };
+  }
+  return null;
+}

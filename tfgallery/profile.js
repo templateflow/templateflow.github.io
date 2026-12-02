@@ -1,6 +1,6 @@
 // Template profile page: file panel, niivue viewer, layers, readout, shareable state.
-import { confirmDialog, copyText, el, filesize, fileUrl, shortName, wireButtons } from './util.js';
-import { COLORMAPS, meshKey, pickGeometry, Viewer } from './viewer.js';
+import { confirmDialog, copyText, el, filesize, fileUrl, niftiInfo, shortName, wireButtons } from './util.js';
+import { COLORMAPS, MESH_PREFERENCE, meshKey, pickGeometry, Viewer } from './viewer.js';
 
 const MIME = 'application/x-tfgallery-file';
 const VIEWABLE = new Set(['volume', 'mesh', 'meshdata']);
@@ -12,7 +12,12 @@ const stage = root.querySelector('.tfg-stage');
 const stageMsg = root.querySelector('.tfg-stage__msg');
 const listRoot = root.querySelector('.tfg-files__list');
 const dataUrl = new URL(root.dataset.tfgData, window.location.href);
-const state = { data: null, files: new Map(), viewer: null, restoring: false, containers: [] };
+const state = {
+  data: null, files: new Map(), viewer: null, restoring: false, busy: false, containers: [],
+  // What the page shows: one cohort, one resolution and one density (null when not applicable)
+  scope: { cohort: null, res: null, den: null, all: false },
+  atlasCards: new Map(),
+};
 // Exposed for debugging and automated tests
 window.tfg = state;
 
@@ -30,7 +35,12 @@ async function main() {
     return;
   }
   state.files = new Map(state.data.files.map((f) => [f.path, f]));
+  const saved = parseHash();
+  initScope(saved);
+  renderScopeControls();
   buildFilePanel();
+  buildAtlasPanel();
+  wireTabs();
   wireFilePanel();
   wireOverview();
 
@@ -51,13 +61,30 @@ async function main() {
   }
   viewer.on(onViewerEvent);
   wireToolbar();
+  wireScope();
+  wireAtlasPanel();
   wireDropzone();
   wireLayers();
   wireHover();
 
-  const saved = parseHash();
   if (saved && saved.layers.length) await restore(saved);
   else await loadDefault();
+}
+
+/** Run page-level changes (scope switches, atlas loads) one after another. */
+let chain = Promise.resolve();
+
+function serial(task) {
+  const run = chain.then(async () => {
+    state.busy = true;
+    try {
+      return await task();
+    } finally {
+      state.busy = false;
+    }
+  });
+  chain = run.catch((error) => console.error(error));
+  return run;
 }
 
 // --- Messages and the size guard ------------------------------------------------------
@@ -73,14 +100,33 @@ function clearMessage() {
   stageMsg.replaceChildren();
 }
 
+const headers = new Map();
+
+/** Shape and in-memory size of a volume (cached; null when its header cannot be read). */
+function volumeInfo(file) {
+  if (file.kind !== 'volume' || !/\.nii(\.gz)?$/.test(file.path)) return Promise.resolve(null);
+  if (!headers.has(file.path)) headers.set(file.path, niftiInfo(fileUrl(state.data.base, file.path)));
+  return headers.get(file.path);
+}
+
+/**
+ * Ask before loading files that are large to download, or large once decompressed (4D
+ * maps such as DiFuMo's are small to download but take gigabytes of memory).
+ */
 async function allowed(files) {
+  if (!files.length) return true;
   const size = files.reduce((sum, f) => sum + (f.size || 0), 0);
-  if (size <= state.data.guard) return true;
-  const names = files.map((f) => f.name).join(', ');
-  return confirmDialog(
-    document.getElementById('tfg-confirm'),
-    `${names} is ${filesize(size)}. Loading it may take a while and use a lot of memory.`,
-  );
+  const infos = await Promise.all(files.map(volumeInfo));
+  const memory = infos.reduce((sum, info) => sum + (info?.bytes || 0), 0);
+  const frames = Math.max(1, ...infos.map((info) => info?.frames || 1));
+  const heavy = memory > (state.data.memory_guard ?? Infinity);
+  if (size <= state.data.guard && !heavy) return true;
+  const names = files.map((f) => shortName(f.name, state.data.id)).join(', ');
+  const what = heavy
+    ? `${names} is a ${filesize(size)} download, but takes about ${filesize(memory)} of memory once decompressed${
+      frames > 1 ? ` (${frames} volumes)` : ''}. Loading it may make this page slow, unresponsive or crash it.`
+    : `${names} is ${filesize(size)}. Loading it may take a while and use a lot of memory.`;
+  return confirmDialog(document.getElementById('tfg-confirm'), what);
 }
 
 async function show(files, options = {}) {
@@ -111,36 +157,324 @@ async function addFromPanel(path) {
   if (fit.state === 'dim') notice(fit.notice || fit.reason);
 }
 
-// --- Default view and variants --------------------------------------------------------
+// --- Scope: cohort, resolution and density --------------------------------------------
+// The cohort (next to the template name), the resolution and the density (on the right of
+// the toolbar) select what the viewer shows and which files the panel lists. Changing one
+// swaps the layers shown for their version in the new scope.
+
+const sameValue = (a, b) => (a === undefined || a === null || b === undefined || b === null ? false
+  : /^\d+$/.test(String(a)) && /^\d+$/.test(String(b)) ? Number(a) === Number(b) : String(a) === String(b));
+const collator = new Intl.Collator(undefined, { numeric: true });
+
+function unique(values) {
+  const out = [];
+  for (const v of values) {
+    if (v !== undefined && v !== null && !out.some((o) => sameValue(o, v))) out.push(v);
+  }
+  return out;
+}
+
+/** Vertices per hemisphere of a ``den`` value (e.g. 32k), for sorting. */
+function densityValue(den) {
+  const match = /^(\d+(?:\.\d+)?)([km])?$/i.exec(String(den));
+  if (!match) return Infinity;
+  return Number(match[1]) * ({ k: 1e3, m: 1e6 }[match[2]?.toLowerCase()] || 1);
+}
+
+function resolution(res) {
+  return (state.data.resolutions || []).find((r) => sameValue(r.id, res)) || null;
+}
+
+/** Voxel volume (mm^3) of a ``res`` value, when the metadata give its voxel size. */
+function resVoxel(res) {
+  const zooms = resolution(res)?.zooms;
+  return zooms?.length ? zooms.slice(0, 3).reduce((a, b) => a * b, 1) : null;
+}
+
+function resLabel(res) {
+  const label = resolution(res)?.label;
+  return label && !label.startsWith('res-') ? `${label} (res-${res})` : `res-${res}`;
+}
+
+function cohortLabel(cohort) {
+  return (state.data.cohorts || []).find((c) => sameValue(c.id, cohort))?.label || `cohort-${cohort}`;
+}
+
+const inCohort = (file, cohort = state.scope.cohort) => !cohort || !file.entities?.cohort
+  || sameValue(file.entities.cohort, cohort);
+
+/** The default image and its versions at other resolutions and cohorts. */
+function backgroundVariants() {
+  const view = state.data.default;
+  if (!view || view.kind !== 'volume') return [];
+  if (view.variants?.length) return view.variants;
+  const file = state.files.get(view.layers[0]);
+  return file ? [{ path: file.path, res: file.entities?.res ?? null, cohort: file.entities?.cohort ?? null }] : [];
+}
+
+/** The cohorts, resolutions and densities to choose from (within ``cohort``). */
+function scopeOptions(cohort = state.scope.cohort) {
+  const files = state.data.files.filter((f) => !f.missing);
+  const cohorts = unique(files.map((f) => f.entities?.cohort)).sort(collator.compare);
+  const res = unique(backgroundVariants()
+    .filter((v) => !cohort || v.cohort === null || v.cohort === undefined || sameValue(v.cohort, cohort))
+    .map((v) => v.res))
+    .sort((a, b) => (resVoxel(a) ?? Infinity) - (resVoxel(b) ?? Infinity) || collator.compare(a, b));
+  const den = unique(files.filter((f) => f.kind === 'mesh' && inCohort(f, cohort)).map((f) => f.entities?.den))
+    .sort((a, b) => densityValue(a) - densityValue(b));
+  return { cohorts, res: res.length > 1 ? res : [], den: den.length > 1 ? den : [] };
+}
+
+/** The resolution in ``options`` closest to ``res`` (by voxel size). */
+function closestRes(options, res) {
+  const exact = options.find((r) => sameValue(r, res));
+  if (exact !== undefined) return exact;
+  const target = resVoxel(res);
+  if (target === null) return options[0];
+  return options.slice().sort((a, b) => Math.abs(Math.log((resVoxel(a) ?? 1e9) / target))
+    - Math.abs(Math.log((resVoxel(b) ?? 1e9) / target)))[0];
+}
+
+function initScope(saved) {
+  const scope = state.scope;
+  const view = state.data.default;
+  const first = view && state.files.get(view.layers[0]);
+  const e = first?.entities || {};
+  const pick = (list, ...wanted) => wanted.map((w) => list.find((v) => sameValue(v, w))).find((v) => v !== undefined);
+  // Shared links name the scope; older ones only their layers, which imply it
+  const linked = (saved?.layers || []).map((l) => state.files.get(l.path)).filter(Boolean);
+  const fromLinked = (key, kind) => linked.find((f) => (!kind || f.kind === kind) && f.entities?.[key])?.entities[key];
+  const { cohorts } = scopeOptions(null);
+  if (cohorts.length) scope.cohort = pick(cohorts, saved?.cohort, fromLinked('cohort'), e.cohort) ?? cohorts[0];
+  const options = scopeOptions(scope.cohort);
+  if (options.res.length) {
+    scope.res = pick(options.res, saved?.res, fromLinked('res', 'volume'), e.res) ?? options.res[0];
+  }
+  if (options.den.length) {
+    // Surface templates open at the density of their default surfaces; the others at the
+    // finest one (where surface atlases usually are)
+    scope.den = pick(options.den, saved?.den, fromLinked('den', 'mesh'), view?.kind === 'mesh' ? e.den : null)
+      ?? options.den.at(-1);
+  }
+}
+
+function renderScopeControls() {
+  const options = scopeOptions();
+  const cohortSelect = root.querySelector('select[data-scope="cohort"]');
+  if (cohortSelect) {
+    for (const option of cohortSelect.options) {
+      option.disabled = !options.cohorts.some((c) => sameValue(c, option.value));
+      if (sameValue(option.value, state.scope.cohort)) option.selected = true;
+    }
+    cohortSelect.disabled = false;
+  }
+  const fill = (key, values, label) => {
+    const select = root.querySelector(`select[data-scope="${key}"]`);
+    select.closest('label').hidden = !values.length;
+    select.replaceChildren(...values.map((v) => el('option', { value: v, selected: sameValue(v, state.scope[key]) }, label(v))));
+  };
+  fill('res', options.res, resLabel);
+  fill('den', options.den, (d) => `den-${d}`);
+}
+
+function wireScope() {
+  for (const select of root.querySelectorAll('select[data-scope]')) {
+    select.addEventListener('change', () => changeScope({ [select.dataset.scope]: select.value }));
+  }
+}
+
+/** Two files are versions of each other when only ``changes`` tell them apart. */
+function findTwin(file, changes) {
+  const target = { ...(file.entities || {}) };
+  for (const [key, value] of Object.entries(changes)) {
+    if (value !== undefined && value !== null) target[key] = value;
+  }
+  const keys = Object.keys(target);
+  return state.data.files.find((f) => {
+    const e = f.entities || {};
+    if (f === file || f.missing || f.kind !== file.kind || f.suffix !== file.suffix || f.ext !== file.ext) return false;
+    if (Object.keys(e).length !== keys.length) return false;
+    return keys.every((k) => sameValue(e[k], target[k]));
+  }) || null;
+}
+
+function changeScope(changes) {
+  return serial(() => applyScope(changes));
+}
+
+/** Update the scope and swap the layers shown. Returns false when the user cancelled. */
+async function applyScope(changes) {
+  const scope = state.scope;
+  const before = { ...scope };
+  if ('cohort' in changes) {
+    scope.cohort = scopeOptions(null).cohorts.find((c) => sameValue(c, changes.cohort)) ?? scope.cohort;
+    // The new cohort may not have the same resolutions or densities: keep the closest
+    const options = scopeOptions(scope.cohort);
+    scope.res = options.res.length ? closestRes(options.res, scope.res) : null;
+    scope.den = options.den.length ? (options.den.find((d) => sameValue(d, scope.den)) ?? options.den.at(-1)) : null;
+  }
+  if ('res' in changes) scope.res = scopeOptions().res.find((r) => sameValue(r, changes.res)) ?? scope.res;
+  if ('den' in changes) scope.den = scopeOptions().den.find((d) => sameValue(d, changes.den)) ?? scope.den;
+  const ok = await reconcile(before);
+  if (!ok) Object.assign(scope, before);
+  renderScopeControls();
+  buildFilePanel();
+  buildAtlasPanel();
+  refreshCompat();
+  scheduleHash();
+  return ok;
+}
+
+/** Replace the layers shown by their version in the current scope. */
+async function reconcile(before) {
+  const viewer = state.viewer;
+  if (!viewer) return true; // no viewer (e.g. no WebGL): only the panel follows the scope
+  const scope = state.scope;
+  const swaps = [];
+  const dropped = [];
+  const resampled = [];
+  for (const layer of viewer.layers) {
+    if (!layer.file || layer.kind === 'meshdata') continue;
+    const e = layer.file.entities || {};
+    const want = {};
+    if (scope.cohort && e.cohort && !sameValue(e.cohort, scope.cohort)) want.cohort = scope.cohort;
+    if (layer.kind === 'volume' && scope.res && e.res && !sameValue(e.res, scope.res)
+      && sameValue(e.res, before.res)) want.res = scope.res;
+    if (layer.kind === 'mesh' && scope.den && e.den && !sameValue(e.den, scope.den)) want.den = scope.den;
+    if (!Object.keys(want).length) continue;
+    let twin = findTwin(layer.file, want);
+    if (!twin && want.res && want.cohort) twin = findTwin(layer.file, { cohort: want.cohort });
+    // Not every surface exists at every density (e.g. fsaverage's midthickness): use another
+    if (!twin && layer.kind === 'mesh' && MESH_PREFERENCE.includes(layer.file.suffix)) twin = similarMesh(layer.file);
+    if (twin && viewer.layers.some((l) => l !== layer && l.file?.path === twin.path)) twin = null;
+    if (twin) swaps.push({ layer, twin, children: [] });
+    else if (want.cohort || want.den) dropped.push({ layer, want });
+    else resampled.push(layer);
+  }
+  // Surface data move with their surface
+  for (const layer of viewer.layers) {
+    if (layer.kind !== 'meshdata' || !layer.file) continue;
+    const swap = swaps.find((s) => s.layer === layer.parent);
+    if (!swap) continue;
+    const want = {};
+    for (const key of ['cohort', 'den']) {
+      const value = swap.twin.entities?.[key];
+      if (value !== undefined && !sameValue(value, layer.file.entities?.[key])) want[key] = value;
+    }
+    const twin = findTwin(layer.file, want);
+    if (twin) swap.children.push(twin);
+    else dropped.push({ layer, want });
+  }
+  const loads = swaps.flatMap((s) => [s.twin, ...s.children]).filter((f) => !viewer.has(f.path));
+  if (!(await allowed(loads))) return false;
+  if (loads.length) message(`Loading ${loads.map((f) => shortName(f.name, state.data.id)).join(', ')}…`);
+  try {
+    for (const { layer, twin, children } of swaps) {
+      if (!viewer.layers.includes(layer)) continue;
+      if (viewer.has(twin.path)) await viewer.remove(layer);
+      else if (layer.kind === 'volume') await viewer.replace(layer, twin);
+      else {
+        const { opacity } = layer;
+        await viewer.remove(layer);
+        await viewer.add(twin, { opacity });
+        for (const child of children) await viewer.add(child);
+      }
+    }
+    for (const { layer } of dropped) {
+      if (viewer.layers.includes(layer)) await viewer.remove(layer);
+    }
+    clearMessage();
+  } catch (error) {
+    console.error(error);
+    message(`Could not load ${loads.map((f) => f.name).join(', ')}: ${error.message || error}`);
+  }
+  if (!viewer.layers.length) await loadDefault();
+  const parts = [];
+  if (dropped.length) {
+    parts.push(`Removed ${dropped.map(({ layer, want }) => `${displayName(layer.file)} (no ${
+      Object.entries(want).map(([k, v]) => `${k}-${v}`).join(', ')} version)`).join('; ')}.`);
+  }
+  if (resampled.length) {
+    parts.push(`${resampled.map((l) => displayName(l.file)).join(', ')} ${resampled.length === 1 ? 'has' : 'have'
+    } no res-${scope.res} version: shown resampled.`);
+  }
+  if (parts.length) notice(parts.join(' '));
+  return true;
+}
+
+/** When the background changes resolution (e.g. after a removal), the scope follows it. */
+function syncScopeFromLayers() {
+  if (state.busy || state.restoring || !state.scope.res) return;
+  const base = state.viewer.layers.find((l) => l.kind === 'volume' && l.file);
+  const res = base?.file.entities?.res;
+  if (!res || sameValue(res, state.scope.res)) return;
+  const option = scopeOptions().res.find((r) => sameValue(r, res));
+  if (option === undefined) return;
+  state.scope.res = option;
+  renderScopeControls();
+  buildFilePanel();
+  buildAtlasPanel();
+}
+
+// --- Default view ------------------------------------------------------------------------
+
+/** The default image (or surfaces), in the current scope. */
+function defaultFiles() {
+  const view = state.data.default;
+  if (!view) return [];
+  const scope = state.scope;
+  return view.layers.map((path) => state.files.get(path)).filter(Boolean).map((file) => {
+    const e = file.entities || {};
+    const want = {};
+    if (scope.cohort && e.cohort && !sameValue(e.cohort, scope.cohort)) want.cohort = scope.cohort;
+    if (file.kind === 'volume' && scope.res && e.res && !sameValue(e.res, scope.res)) want.res = scope.res;
+    if (file.kind === 'mesh' && scope.den && e.den && !sameValue(e.den, scope.den)) want.den = scope.den;
+    if (!Object.keys(want).length) return file;
+    return findTwin(file, want)
+      || (want.res && want.cohort ? findTwin(file, { cohort: want.cohort }) : null)
+      || (file.kind === 'mesh' ? similarMesh(file) : null);
+  }).filter(Boolean);
+}
+
+/** A surface of the same hemisphere in the current scope, when ``file`` has no twin there. */
+function similarMesh(file) {
+  const scope = state.scope;
+  const order = ['veryinflated', 'inflated'].includes(file.suffix)
+    ? ['veryinflated', 'inflated', ...MESH_PREFERENCE] : MESH_PREFERENCE;
+  const hemi = file.entities?.hemi;
+  const rank = (f) => [f.suffix === file.suffix ? 0 : 1, order.indexOf(f.suffix), f.entities?.desc ? 1 : 0];
+  return state.data.files.filter((f) => f.kind === 'mesh' && !f.missing && inCohort(f)
+    && (hemi ? sameValue(f.entities?.hemi, hemi) : !f.entities?.hemi)
+    && (!scope.den || sameValue(f.entities?.den, scope.den)) && order.includes(f.suffix))
+    .sort((a, b) => {
+      const [ra, rb] = [rank(a), rank(b)];
+      return ra[0] - rb[0] || ra[1] - rb[1] || ra[2] - rb[2];
+    })[0] || null;
+}
 
 async function loadDefault() {
-  const view = state.data.default;
-  if (!view) {
+  const files = defaultFiles();
+  if (!files.length) {
     message('This template has no default image. Add files from the panel.');
     return;
   }
-  const files = view.layers.map((p) => state.files.get(p)).filter(Boolean);
-  setupVariants(view);
   const size = files.reduce((sum, f) => sum + (f.size || 0), 0);
   if (size > state.data.guard) {
-    const label = (f, bytes) => `${shortName(f.name, state.data.id)} (${filesize(bytes)})`;
+    const label = (f) => `${shortName(f.name, state.data.id)} (${filesize(f.size)})`;
     const actions = el('p', { class: 'tfg-stage__actions' });
-    // The largest variant (i.e. the finest resolution) that fits under the size guard
-    const lighter = (view.variants || [])
+    // The largest version (i.e. the finest resolution) that fits under the size guard
+    const lighter = backgroundVariants()
       .map((v) => state.files.get(v.path))
-      .filter((f) => f && !f.missing && f.size && f.size <= state.data.guard
-        && f.entities?.cohort === files[0].entities?.cohort)
+      .filter((f) => f && !f.missing && f.size && f.size <= state.data.guard && inCohort(f))
       .sort((a, b) => b.size - a.size)[0];
     if (lighter) {
-      const quick = el('button', { type: 'button', class: 'tfg-btn tfg-btn--primary' }, `Load ${label(lighter, lighter.size)}`);
-      quick.addEventListener('click', async () => {
-        await show([lighter]);
-        selectVariant(lighter);
-      });
+      const quick = el('button', { type: 'button', class: 'tfg-btn tfg-btn--primary' }, `Load ${label(lighter)}`);
+      quick.addEventListener('click', () => (state.scope.res && lighter.entities?.res
+        ? changeScope({ res: lighter.entities.res }) : show([lighter])));
       actions.append(quick, ' ');
     }
     const full = el('button', { type: 'button', class: `tfg-btn${lighter ? '' : ' tfg-btn--primary'}` },
-      `Load ${files.map((f) => label(f, f.size)).join(' + ')}`);
+      `Load ${files.map(label).join(' + ')}`);
     full.addEventListener('click', () => show(files));
     actions.append(full);
     message(`The finest image of ${state.data.id} is ${filesize(size)}.`, actions);
@@ -149,69 +483,15 @@ async function loadDefault() {
   await show(files);
 }
 
-/** Keep the selectors on the variant shown (unless a newer switch is still pending). */
-function syncVariantSelects() {
-  const variants = new Set((state.data.default?.variants || []).map((v) => v.path));
-  const shown = state.viewer.layers.find((l) => l.file && variants.has(l.file.path));
-  const wanted = state.viewer.wantedVariant;
-  if (shown && (!wanted || wanted === shown.file.path)) selectVariant(shown.file);
-}
-
-/** Reflect a loaded variant in the resolution/cohort selectors. */
-function selectVariant(file) {
-  for (const key of ['res', 'cohort']) {
-    const select = root.querySelector(`select[data-variant="${key}"]`);
-    const value = file.entities?.[key];
-    if (select && value !== undefined) select.value = value;
-  }
-}
-
-function setupVariants(view) {
-  const variants = view.variants || [];
-  if (variants.length < 2 || state.variantsReady) return;
-  state.variantsReady = true;
-  const base = variants.find((v) => v.path === view.layers[0]) || variants[0];
-  for (const key of ['res', 'cohort']) {
-    const values = [...new Set(variants.map((v) => v[key]).filter((v) => v !== null))];
-    if (values.length < 2) continue;
-    const select = root.querySelector(`select[data-variant="${key}"]`);
-    select.replaceChildren(...values.map((v) => el('option', { value: v, selected: v === base[key] },
-      key === 'res' ? `res-${v}` : `cohort-${v}`)));
-    select.closest('label').hidden = false;
-    select.addEventListener('change', () => switchVariant());
-  }
-}
-
-async function switchVariant() {
-  const pick = (key) => root.querySelector(`select[data-variant="${key}"]`);
-  const res = pick('res').closest('label').hidden ? null : pick('res').value;
-  const cohort = pick('cohort').closest('label').hidden ? null : pick('cohort').value;
-  const variants = state.data.default.variants;
-  const target = variants.find((v) => (res === null || v.res === res) && (cohort === null || v.cohort === cohort))
-    || variants.find((v) => cohort === null || v.cohort === cohort);
-  if (!target) return;
-  const paths = new Set(variants.map((v) => v.path));
-  const file = state.files.get(target.path);
-  if (!file || file.missing) return;
-  if (!(await allowed([file]))) return;
-  message(`Loading ${shortName(file.name, state.data.id)}…`);
-  try {
-    // Decided inside the viewer's queue: quick successive changes cannot interleave
-    await state.viewer.showVariant(paths, file);
-    if (state.viewer.wantedVariant === file.path) clearMessage();
-  } catch (error) {
-    message(`Could not load ${file.name}: ${error.message || error}`);
-  }
-}
-
 // --- Viewer events: layers, readout, URL --------------------------------------------
 
 function onViewerEvent(type, payload) {
   if (type === 'layers') {
     renderLayers();
     markLoaded();
-    syncVariantSelects();
+    syncScopeFromLayers();
     refreshCompat();
+    refreshAtlasCards();
     updateLicense();
   }
   if (type === 'location') renderReadout(payload);
@@ -220,15 +500,14 @@ function onViewerEvent(type, payload) {
 }
 
 function syncToolbar() {
-  for (const button of root.querySelectorAll('[data-view]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.view === state.viewer.view));
-  }
+  root.querySelector('[data-view-select]').value = state.viewer.view;
 }
 
 function wireToolbar() {
+  root.querySelector('[data-view-select]').addEventListener('change', (event) => {
+    state.viewer.setView(event.target.value);
+  });
   root.querySelector('.tfg-toolbar').addEventListener('click', (event) => {
-    const viewButton = event.target.closest('[data-view]');
-    if (viewButton) state.viewer.setView(viewButton.dataset.view);
     const share = event.target.closest('[data-action="share"]');
     if (share) {
       writeHash();
@@ -396,6 +675,9 @@ function writeHash() {
     return parts.join('~').replace(/~+$/, '');
   });
   const params = new URLSearchParams();
+  for (const key of ['cohort', 'res', 'den']) {
+    if (state.scope[key]) params.set(key, state.scope[key]);
+  }
   params.set('view', viewer.view);
   const mm = viewer.location?.mm;
   if (mm && viewer.nv.volumes.length) {
@@ -423,12 +705,14 @@ function parseHash() {
       colormap: colormap || undefined, frame: frame ? Number(frame) : 0 }];
   });
   const xyz = params.get('xyz')?.split(',').map(Number);
-  return { view: params.get('view'), xyz: xyz && xyz.length === 3 && xyz.every(Number.isFinite) ? xyz : null, layers };
+  return {
+    view: params.get('view'), xyz: xyz && xyz.length === 3 && xyz.every(Number.isFinite) ? xyz : null, layers,
+    cohort: params.get('cohort'), res: params.get('res'), den: params.get('den'),
+  };
 }
 
 async function restore(saved) {
   state.restoring = true;
-  if (state.data.default) setupVariants(state.data.default);
   try {
     for (const spec of saved.layers) {
       const file = state.files.get(spec.path);
@@ -444,12 +728,11 @@ async function restore(saved) {
     }
     if (saved.view) state.viewer.setView(saved.view);
     if (saved.xyz) state.viewer.setCrosshair(saved.xyz);
-    const variants = new Set((state.data.default?.variants || []).map((v) => v.path));
-    const shown = state.viewer.layers.find((l) => l.file && variants.has(l.file.path));
-    if (shown) selectVariant(shown.file);
   } finally {
     state.restoring = false;
   }
+  // Links from before the scope was saved: follow the background's resolution
+  syncScopeFromLayers();
   if (!state.viewer.layers.length) await loadDefault();
 }
 
@@ -534,32 +817,37 @@ async function addLocalFiles(files) {
 
 // --- What can be added to the current view --------------------------------------------
 // Files are compared with the image shown (the background volume, else the surfaces):
-// "dim" files can be added but change what you see (another resolution, a registration
-// sphere, an extra surface); "off" files cannot be overlaid (another cohort, no surface).
+// "dim" files can be added but change what you see (another resolution or density, a
+// registration sphere, an extra surface); "off" files cannot be overlaid (another cohort,
+// no surface to show them on).
 
 const ALIGNED_SURFACES = new Set(['midthickness', 'pial', 'white']);
 
 function reference() {
+  const scope = state.scope;
   const layers = state.viewer ? state.viewer.layers.filter((l) => l.file) : [];
   const base = layers.find((l) => l.kind === 'volume');
-  if (base) return { kind: 'volume', res: base.file.entities?.res, cohort: base.file.entities?.cohort };
-  const mesh = layers.find((l) => l.kind === 'mesh');
-  if (mesh) return { kind: 'mesh', res: null, cohort: mesh.file.entities?.cohort };
+  const mesh = layers.find((l) => l.kind === 'mesh' && l.file.entities?.den);
+  const den = mesh?.file.entities?.den ?? scope.den;
+  if (base) return { kind: 'volume', res: base.file.entities?.res ?? scope.res, den };
+  if (mesh || layers.some((l) => l.kind === 'mesh')) return { kind: 'mesh', res: null, den };
   if (state.viewer?.layers.length) return null; // only local files: nothing to compare with
   // Nothing loaded yet: compare with what the default view is going to show
-  const view = state.data.default;
-  const first = view && state.files.get(view.layers[0]);
-  if (!first) return null;
-  return { kind: view.kind, res: first.entities?.res, cohort: first.entities?.cohort };
+  const first = defaultFiles()[0];
+  if (!first) return { kind: null, res: scope.res, den: scope.den };
+  return { kind: first.kind, res: first.entities?.res ?? scope.res, den: first.entities?.den ?? scope.den };
 }
-
-const sameValue = (a, b) => (/^\d+$/.test(a) && /^\d+$/.test(b) ? Number(a) === Number(b) : a === b);
 
 function compat(file, ref) {
   if (!VIEWABLE.has(file.kind) || file.missing) return { state: 'ok' };
   const e = file.entities || {};
-  if (ref?.cohort && e.cohort && !sameValue(e.cohort, ref.cohort)) {
-    return { state: 'off', reason: `Belongs to cohort-${e.cohort}, a different anatomy from the one shown (cohort-${ref.cohort}). Switch the cohort above to view it.` };
+  const cohort = state.scope.cohort;
+  if (cohort && e.cohort && !sameValue(e.cohort, cohort)) {
+    return { state: 'off', reason: `Belongs to cohort-${e.cohort}, a different anatomy from the one shown (cohort-${cohort}). Choose that cohort next to the template name to view it.` };
+  }
+  if ((file.kind === 'mesh' || file.kind === 'meshdata') && ref?.den && e.den && !sameValue(e.den, ref.den)) {
+    return { state: 'dim', reason: `den-${e.den}, while the density shown is den-${ref.den}: it ${
+      file.kind === 'mesh' ? 'is a separate surface' : 'loads its own surface'}.` };
   }
   if (file.kind === 'meshdata') {
     const key = meshKey(file);
@@ -579,9 +867,7 @@ function compat(file, ref) {
     return { state: 'dim', reason: `An ${file.suffix} surface: it does not align with the volume shown.` };
   }
   if (file.kind === 'volume' && ref?.kind === 'volume' && ref.res && e.res && !sameValue(e.res, ref.res)) {
-    const twin = state.data.files.find((f) => f.kind === 'volume' && !f.missing && f.suffix === file.suffix
-      && f.ext === file.ext && sameValue(f.entities?.res, ref.res)
-      && Object.keys({ ...e, ...f.entities }).every((k) => k === 'res' || e[k] === f.entities?.[k]));
+    const twin = findTwin(file, { res: ref.res });
     return {
       state: 'dim',
       reason: `res-${e.res}, while the image shown is res-${ref.res}: it is resampled onto it.${
@@ -615,11 +901,12 @@ function refreshCompat() {
   }
   const line = root.querySelector('[data-tfg-ref]');
   const counts = { dim: 0, off: 0 };
+  // Only the files listed in the scope (other cohorts are folded away)
   for (const file of state.data.files) {
+    if (placement(file) !== 'main') continue;
     const fit = compat(file, ref);
     if (fit.state !== 'ok') counts[fit.state] += 1;
   }
-  const shown = ref ? [ref.res && `res-${ref.res}`, ref.cohort && `cohort-${ref.cohort}`].filter(Boolean) : [];
   if (!counts.dim && !counts.off) {
     line.hidden = true;
     return;
@@ -627,11 +914,10 @@ function refreshCompat() {
   line.hidden = false;
   // el() drops null children (replaceChildren would print "null")
   line.replaceChildren(el('span', {},
-    shown.length ? `Compared with the image shown (${shown.join(', ')}): ` : 'Compared with the view: ',
     counts.dim ? el('span', { class: 'tfg-legend-dim' }, `${counts.dim} dimmed`) : null,
     counts.dim && counts.off ? ', ' : null,
     counts.off ? el('span', { class: 'tfg-legend-off' }, `${counts.off} cannot be overlaid`) : null,
-    '. Point at a file to see why.'));
+    ' on the image shown. Point at a file to see why.'));
 }
 
 let noticeTimer = null;
@@ -793,15 +1079,47 @@ function container(details, files, ul) {
   return box;
 }
 
+/** Where the Files tab lists a file: in the scope, under "Other cohorts", or not at all. */
+function placement(file) {
+  const e = file.entities || {};
+  const scope = state.scope;
+  if (scope.cohort && e.cohort && !sameValue(e.cohort, scope.cohort)) return 'other';
+  if (!scope.all && scope.res && e.res && !sameValue(e.res, scope.res)) return 'hidden';
+  if (!scope.all && scope.den && e.den && file.kind !== 'volume' && !sameValue(e.den, scope.den)) return 'hidden';
+  return 'main';
+}
+
 function buildFilePanel() {
   const { data } = state;
+  // Keep the sections the user opened or closed across rebuilds (scope changes)
+  const remembered = new Map([...listRoot.querySelectorAll('details[data-key]')]
+    .map((d) => [d.dataset.key, d.open]));
+  const isOpen = (key, fallback) => (remembered.has(key) ? remembered.get(key) : fallback);
+  state.containers = [];
+  const main = [];
+  const others = new Map();
+  let hidden = 0;
+  for (const file of data.files) {
+    const where = placement(file);
+    if (where === 'main') main.push(file);
+    else if (where === 'hidden') hidden += 1;
+    else {
+      const cohort = file.entities.cohort;
+      const key = [...others.keys()].find((c) => sameValue(c, cohort)) ?? cohort;
+      if (!others.has(key)) others.set(key, []);
+      others.get(key).push(file);
+    }
+  }
+  const hasAtlasTab = Boolean(root.querySelector('.tfg-ptabs'));
   const sections = new Map(Object.keys(data.sections).map((k) => [k, []]));
-  for (const file of data.files) (sections.get(file.section) || sections.get('other')).push(file);
+  for (const file of main) (sections.get(file.section) || sections.get('other')).push(file);
   const nodes = [];
   for (const [key, files] of sections) {
     if (!files.length) continue;
-    const details = el('details', { class: `tfg-sec tfg-sec--${key}`, dataset: { section: key },
-      open: key === 'atlases' || files.length <= 40 },
+    // With an Atlases tab, the atlas files here are the complete list: folded by default
+    const open = key === 'atlases' ? !hasAtlasTab : files.length <= 40;
+    const details = el('details', { class: `tfg-sec tfg-sec--${key}`, dataset: { section: key, key: `sec/${key}` },
+      open: isOpen(`sec/${key}`, open) },
     el('summary', {}, data.sections[key], ' ', el('small', {}, String(files.length))));
     if (key === 'atlases') {
       const byFamily = new Map();
@@ -814,11 +1132,12 @@ function buildFilePanel() {
       for (const [family, members] of byFamily) {
         const info = meta.get(family);
         const ul = el('ul', { class: 'tfg-file-list' });
-        const fam = el('details', { class: 'tfg-family', dataset: { family } },
-          el('summary', {}, el('b', {}, family), ' ', el('small', {},
-            `${members.length} file${members.length === 1 ? '' : 's'}`),
-          info?.Name && info.Name !== family ? el('span', { class: 'tfg-family__name' }, info.Name) : null),
-          familyMeta(info), ul);
+        const fam = el('details', { class: 'tfg-family', dataset: { family, key: `fam/${family}` },
+          open: isOpen(`fam/${family}`, !hasAtlasTab) },
+        el('summary', {}, el('b', {}, family), ' ', el('small', {},
+          `${members.length} file${members.length === 1 ? '' : 's'}`),
+        info?.Name && info.Name !== family ? el('span', { class: 'tfg-family__name' }, info.Name) : null),
+        hasAtlasTab ? null : familyMeta(info), ul);
         details.append(fam);
         container(fam, members, ul);
       }
@@ -829,7 +1148,45 @@ function buildFilePanel() {
     }
     nodes.push(details);
   }
+  if (others.size) {
+    const count = [...others.values()].reduce((n, files) => n + files.length, 0);
+    const group = el('details', { class: 'tfg-sec tfg-sec--others', dataset: { key: 'others' },
+      open: isOpen('others', false) },
+    el('summary', {}, 'Other cohorts ', el('small', {}, String(count))));
+    for (const [cohort, files] of [...others].sort(([a], [b]) => collator.compare(a, b))) {
+      const ul = el('ul', { class: 'tfg-file-list' });
+      const sub = el('details', { class: 'tfg-family', dataset: { key: `others/${cohort}` },
+        open: isOpen(`others/${cohort}`, false) },
+      el('summary', {}, cohortLabel(cohort), ' ', el('small', {}, String(files.length))), ul);
+      group.append(sub);
+      container(sub, files, ul);
+    }
+    nodes.push(group);
+  }
+  if (!nodes.length) nodes.push(el('p', { class: 'tfg-hint' }, 'No files in this scope.'));
   listRoot.replaceChildren(...nodes);
+  renderScopeLine(hidden);
+  const query = root.querySelector('.tfg-files__filter').value;
+  if (query.trim()) applyFilter(query);
+}
+
+/** "res-01 only: 120 files at other resolutions are hidden. Show them" */
+function renderScopeLine(hidden) {
+  const line = root.querySelector('[data-tfg-scope]');
+  const scope = state.scope;
+  const parts = [scope.res && resLabel(scope.res), scope.den && `den-${scope.den}`].filter(Boolean);
+  const what = [scope.res && 'resolutions', scope.den && 'densities'].filter(Boolean).join(' or ');
+  if (!parts.length || (!hidden && !scope.all)) {
+    line.hidden = true;
+    return;
+  }
+  line.hidden = false;
+  const toggle = el('button', { type: 'button', class: 'tfg-link', dataset: { scopeAll: '' } },
+    scope.all ? `Only ${parts.join(', ')}` : 'Show them');
+  line.replaceChildren(el('span', {}, scope.all
+    ? `Listing every ${what.replace('resolutions', 'resolution').replace('densities', 'density')}. `
+    : `Listing ${parts.join(', ')}: ${hidden} file${hidden === 1 ? '' : 's'} at other ${what} ${hidden === 1 ? 'is' : 'are'} hidden. `),
+  toggle);
 }
 
 function familyMeta(info) {
@@ -844,6 +1201,7 @@ function familyMeta(info) {
       return i ? [', ', node] : [node];
     })));
   }
+  if (info.Authors) parts.push(el('p', {}, `Authors: ${[].concat(info.Authors).join(', ')}`));
   if (info.License) parts.push(el('p', {}, `License: ${info.License}`));
   return parts.length ? el('div', { class: 'tfg-family__meta' }, parts) : null;
 }
@@ -865,14 +1223,22 @@ function applyFilter(query) {
       box.render(rows);
     }
   }
-  for (const section of listRoot.querySelectorAll('.tfg-sec--atlases')) {
-    section.hidden = q && !section.querySelector('.tfg-family:not([hidden])');
+  // Sections made of groups (atlas families, other cohorts) follow their groups
+  for (const section of listRoot.querySelectorAll('.tfg-sec--atlases, .tfg-sec--others')) {
+    section.hidden = Boolean(q) && !section.querySelector('.tfg-family:not([hidden])');
     if (q && !section.hidden) section.open = true;
   }
 }
 
 function wireFilePanel() {
   root.querySelector('.tfg-files__filter').addEventListener('input', (event) => applyFilter(event.target.value));
+  root.querySelector('[data-tfg-scope]').addEventListener('click', (event) => {
+    if (!event.target.closest('[data-scope-all]')) return;
+    state.scope.all = !state.scope.all;
+    buildFilePanel();
+    refreshCompat();
+    root.querySelector('[data-tfg-scope] [data-scope-all]')?.focus();
+  });
   listRoot.addEventListener('click', (event) => {
     const add = event.target.closest('[data-add]');
     if (add) addFromPanel(add.dataset.add);
@@ -880,11 +1246,11 @@ function wireFilePanel() {
     if (preview) openPreview(preview.dataset.preview);
   });
   listRoot.addEventListener('dblclick', (event) => {
-    const row = event.target.closest('.tfg-file[draggable]');
+    const row = event.target.closest('.tfg-file[draggable="true"]');
     if (row && !event.target.closest('button')) addFromPanel(row.dataset.path);
   });
   listRoot.addEventListener('dragstart', (event) => {
-    const row = event.target.closest('.tfg-file[draggable]');
+    const row = event.target.closest('.tfg-file[draggable="true"]');
     if (!row) return;
     const file = state.files.get(row.dataset.path);
     event.dataTransfer.setData(MIME, file.path);
@@ -900,20 +1266,295 @@ function markLoaded() {
   }
 }
 
+// --- Panel tabs -----------------------------------------------------------------------
+
+function wireTabs() {
+  const tabs = [...root.querySelectorAll('.tfg-ptabs [role="tab"]')];
+  if (!tabs.length) return;
+  const select = (tab, focus) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      const index = tabs.indexOf(tab);
+      const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(tabs[(next + tabs.length) % tabs.length], true);
+    });
+  }
+  state.selectTab = (name) => {
+    const tab = tabs.find((t) => t.id === `tfg-tab-${name}`);
+    if (tab) select(tab);
+  };
+}
+
+// --- Atlases tab ----------------------------------------------------------------------
+// One card per atlas family: pick a variant (desc, scale, dseg/probseg...) and load it.
+// Variants follow the scope: the cohort shown, the closest resolution, both hemispheres
+// of surface atlases. One variant per family is shown at a time.
+
+const VARIANT_FIXED = new Set(['tpl', 'atlas', 'res', 'den', 'hemi', 'cohort']);
+const VARIANT_CLASSES = { volume: 'Volumes', surface: 'Surfaces', region: 'Region surfaces' };
+
+/** The variants of an atlas family in the current cohort, labelled by what tells them apart. */
+function atlasGroups(family) {
+  const groups = new Map();
+  for (const file of state.data.files) {
+    if (file.family !== family || !VIEWABLE.has(file.kind) || file.missing || !inCohort(file)) continue;
+    // In file-name order (e.g. seg before scale), for the labels
+    const rest = Object.entries(file.entities || {}).filter(([k]) => !VARIANT_FIXED.has(k));
+    const cls = file.kind === 'volume' ? 'volume' : file.kind === 'mesh' ? 'region' : 'surface';
+    const key = JSON.stringify([cls, file.suffix || '', rest.slice().sort(([a], [b]) => a.localeCompare(b))]);
+    if (!groups.has(key)) groups.set(key, { key, cls, suffix: file.suffix, rest: Object.fromEntries(rest), files: [] });
+    groups.get(key).files.push(file);
+  }
+  const list = [...groups.values()];
+  const keys = [...new Set(list.flatMap((g) => Object.keys(g.rest)))]
+    .filter((k) => new Set(list.map((g) => g.rest[k] ?? '')).size > 1);
+  const suffixVaries = new Set(list.map((g) => g.suffix)).size > 1;
+  for (const group of list) {
+    const parts = keys.filter((k) => group.rest[k] !== undefined)
+      .map((k) => (k === 'desc' ? group.rest[k] : `${k}-${group.rest[k]}`));
+    if (suffixVaries || !parts.length) parts.push(group.suffix || group.cls);
+    group.label = parts.join(' · ');
+  }
+  // Discrete parcellations first (the card opens on one), then probabilistic maps, masks...
+  const order = Object.keys(VARIANT_CLASSES);
+  const suffixes = ['dseg', 'probseg', 'mask'];
+  const rank = (g) => (suffixes.includes(g.suffix) ? suffixes.indexOf(g.suffix) : suffixes.length);
+  return list.sort((a, b) => order.indexOf(a.cls) - order.indexOf(b.cls) || rank(a) - rank(b)
+    || collator.compare(a.label, b.label));
+}
+
+/** The files a variant loads in the current view, and how they differ from it. */
+function pickFiles(group) {
+  const ref = reference();
+  let files = group.files;
+  if (group.cls === 'volume') {
+    const wanted = ref?.res ?? state.scope.res;
+    if (files.some((f) => f.entities?.res)) {
+      const exact = wanted ? files.filter((f) => sameValue(f.entities?.res, wanted)) : [];
+      if (exact.length) return { files: exact.slice(0, 1) };
+      const res = closestRes(unique(files.map((f) => f.entities?.res)), wanted);
+      return { files: files.filter((f) => sameValue(f.entities?.res, res)).slice(0, 1), res, resampled: Boolean(wanted) };
+    }
+    return { files: files.slice(0, 1) };
+  }
+  if (group.cls === 'surface') {
+    const densities = unique(files.map((f) => f.entities?.den)).sort((a, b) => densityValue(b) - densityValue(a));
+    if (densities.length) {
+      const wanted = ref?.den ?? state.scope.den;
+      const den = densities.find((d) => sameValue(d, wanted)) ?? densities[0];
+      files = files.filter((f) => sameValue(f.entities?.den, den));
+      return { files, den, switchDen: Boolean(wanted) && !sameValue(den, wanted) };
+    }
+    return { files };
+  }
+  return { files: files.slice(0, 1) };
+}
+
+function familyLicense(family) {
+  const found = state.data.files.find((f) => f.family === family && f.asset_license)?.asset_license;
+  if (found?.status === 'different') {
+    return el('span', { class: `tfg-lic tfg-lic--${found.family || 'unreviewed'}`, title: found.raw || found.label }, found.label);
+  }
+  if (found?.status === 'unrecorded') {
+    return el('span', { class: 'tfg-atlas__lic is-unrecorded', title: 'TemplateFlow does not record a license for this atlas: check its publications.' },
+      'License not recorded');
+  }
+  return el('span', { class: 'tfg-atlas__lic' }, 'Template license');
+}
+
+function buildAtlasPanel() {
+  const list = root.querySelector('.tfg-atlases');
+  if (!list) return;
+  const selected = new Map([...state.atlasCards].map(([family, c]) => [family, c.select?.value]));
+  state.atlasCards = new Map();
+  list.replaceChildren(...state.data.atlases.map((atlas) => atlasCard(atlas, selected.get(atlas.family))));
+  const scope = state.scope;
+  const where = [scope.cohort && `cohort-${scope.cohort}`, scope.res && resLabel(scope.res), scope.den && `den-${scope.den}`]
+    .filter(Boolean);
+  root.querySelector('[data-tfg-atlas-scope]').textContent = where.length
+    ? `Variants for ${where.join(', ')}. One variant of each atlas is shown at a time.`
+    : 'One variant of each atlas is shown at a time.';
+}
+
+function atlasCard(atlas, previous) {
+  const { family } = atlas;
+  const meta = atlas.meta || {};
+  const groups = atlasGroups(family);
+  const card = el('li', { class: 'tfg-atlas', dataset: { family } },
+    el('div', { class: 'tfg-atlas__head' },
+      el('b', { class: 'tfg-atlas__id' }, family),
+      el('small', {}, `${groups.length} variant${groups.length === 1 ? '' : 's'}`),
+      familyLicense(family)),
+    meta.Name && meta.Name !== family ? el('p', { class: 'tfg-atlas__name' }, String(meta.Name)) : null);
+  const about = familyMeta(meta);
+  if (!groups.length) {
+    card.classList.add('is-off');
+    card.append(el('p', { class: 'tfg-hint' }, state.scope.cohort
+      ? `Not available for cohort-${state.scope.cohort}.` : 'None of its files can be shown in the viewer.'));
+  } else {
+    const classes = new Set(groups.map((g) => g.cls));
+    const option = (g) => el('option', { value: g.key }, g.label);
+    const options = classes.size > 1
+      ? Object.entries(VARIANT_CLASSES).filter(([cls]) => classes.has(cls)).map(([cls, label]) =>
+        el('optgroup', { label }, groups.filter((g) => g.cls === cls).map(option)))
+      : groups.map(option);
+    const select = el('select', { class: 'tfg-atlas__select', 'aria-label': `Variant of ${family}` }, options);
+    if (previous && groups.some((g) => g.key === previous)) select.value = previous;
+    else {
+      // Open on a variant that matches the view (not resampled, same density) when there is one
+      const fits = groups.find((g) => {
+        const pick = pickFiles(g);
+        return !pick.resampled && !pick.switchDen;
+      });
+      if (fits) select.value = fits.key;
+    }
+    const load = el('button', { type: 'button', class: 'tfg-btn tfg-btn--primary tfg-atlas__load',
+      dataset: { atlasLoad: family } }, 'Load');
+    const tools = el('span', { class: 'tfg-atlas__tools' });
+    card.append(el('div', { class: 'tfg-atlas__pick' }, select, load), tools,
+      el('p', { class: 'tfg-atlas__note', hidden: true }));
+    state.atlasCards.set(family, { card, groups, select, load, tools });
+  }
+  if (about) card.append(el('details', { class: 'tfg-atlas__about' }, el('summary', {}, 'About'), about));
+  if (groups.length) updateAtlasCard(family);
+  return card;
+}
+
+function atlasLayers(family) {
+  return state.viewer ? state.viewer.layers.filter((l) => l.file?.family === family) : [];
+}
+
+function updateAtlasCard(family) {
+  const card = state.atlasCards.get(family);
+  if (!card) return;
+  const loaded = atlasLayers(family);
+  const shown = loaded.length
+    ? card.groups.find((g) => g.files.some((f) => loaded.some((l) => l.file.path === f.path))) : null;
+  if (shown && !state.busy) card.select.value = shown.key;
+  card.card.classList.toggle('is-loaded', Boolean(loaded.length));
+  card.load.textContent = loaded.length ? 'Remove' : 'Load';
+  card.load.classList.toggle('tfg-btn--primary', !loaded.length);
+  card.load.setAttribute('aria-label', `${loaded.length ? 'Remove' : 'Load'} ${family}`);
+  card.load.disabled = !state.viewer;
+  const group = card.groups.find((g) => g.key === card.select.value) || card.groups[0];
+  const pick = pickFiles(group);
+  const size = pick.files.reduce((sum, f) => sum + (f.size || 0), 0);
+  const single = pick.files.length === 1 ? pick.files[0] : null;
+  card.tools.replaceChildren(...[
+    el('span', { class: 'tfg-file__size' }, `${pick.files.length > 1 ? `${pick.files.length} files, ` : ''}${filesize(size)}`),
+    single?.tsv ? el('button', { type: 'button', class: 'tfg-tag', title: `Preview ${single.tsv}`,
+      'aria-label': `Preview the labels of ${family}`, dataset: { preview: single.tsv } }, 'labels') : null,
+    single?.json ? el('button', { type: 'button', class: 'tfg-tag', title: `Preview ${single.json}`,
+      'aria-label': `Preview the metadata of ${family}`, dataset: { preview: single.json } }, 'json') : null,
+    single ? snippetButton(single) : null].filter(Boolean));
+  const note = card.card.querySelector('.tfg-atlas__note');
+  const ref = reference();
+  const text = pick.resampled
+    ? `Not available at ${resLabel(ref?.res ?? state.scope.res)}: the ${resLabel(pick.res)} version is shown resampled.`
+    : pick.switchDen ? `Only at den-${pick.den}: loading it switches the density to den-${pick.den}.` : '';
+  note.textContent = text;
+  note.hidden = !text;
+}
+
+function refreshAtlasCards() {
+  for (const family of state.atlasCards.keys()) updateAtlasCard(family);
+}
+
+function wireAtlasPanel() {
+  const list = root.querySelector('.tfg-atlases');
+  if (!list) return;
+  refreshAtlasCards(); // the viewer is ready: enable the buttons
+  list.addEventListener('click', (event) => {
+    const load = event.target.closest('[data-atlas-load]');
+    if (load) {
+      const family = load.dataset.atlasLoad;
+      if (atlasLayers(family).length) removeAtlas(family);
+      else loadAtlas(family);
+    }
+    const preview = event.target.closest('[data-preview]');
+    if (preview) openPreview(preview.dataset.preview);
+  });
+  list.addEventListener('change', (event) => {
+    const card = event.target.closest('.tfg-atlas');
+    if (!card || !event.target.matches('.tfg-atlas__select')) return;
+    const { family } = card.dataset;
+    // Once an atlas is shown, its variant selector switches what is shown
+    if (atlasLayers(family).length) loadAtlas(family);
+    else updateAtlasCard(family);
+  });
+}
+
+function loadAtlas(family) {
+  return serial(async () => {
+    const viewer = state.viewer;
+    let card = state.atlasCards.get(family);
+    if (!viewer || !card) return;
+    const key = card.select.value;
+    let pick = pickFiles(card.groups.find((g) => g.key === key) || card.groups[0]);
+    if (pick.switchDen) {
+      // Surface atlases are drawn on surfaces of their own density: switch to it
+      if (!(await applyScope({ den: pick.den }))) return;
+      card = state.atlasCards.get(family);
+      card.select.value = key;
+      pick = pickFiles(card.groups.find((g) => g.key === key) || card.groups[0]);
+    }
+    const paths = new Set(pick.files.map((f) => f.path));
+    const previous = atlasLayers(family).filter((l) => !paths.has(l.file.path));
+    const files = pick.files.filter((f) => !viewer.has(f.path));
+    if (!(await allowed(files))) {
+      updateAtlasCard(family);
+      return;
+    }
+    for (const layer of previous) {
+      if (viewer.layers.includes(layer)) await viewer.remove(layer);
+    }
+    await show(files);
+    if (pick.resampled) {
+      notice(`${family} is not available at ${resLabel(reference()?.res ?? state.scope.res)}: its ${resLabel(pick.res)} version is shown resampled.`);
+    }
+  });
+}
+
+function removeAtlas(family) {
+  return serial(async () => {
+    for (const layer of atlasLayers(family)) {
+      if (state.viewer.layers.includes(layer)) await state.viewer.remove(layer);
+    }
+  });
+}
+
 function wireOverview() {
   root.addEventListener('click', (event) => {
     const chip = event.target.closest('[data-focus-family]');
     if (!chip) return;
     const family = chip.dataset.focusFamily;
-    applyFilter('');
-    root.querySelector('.tfg-files__filter').value = '';
-    const section = listRoot.querySelector('.tfg-sec--atlases');
-    const node = [...listRoot.querySelectorAll('.tfg-family')].find((d) => d.dataset.family === family);
-    if (!section || !node) return;
-    section.open = true;
-    node.open = true;
-    node.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const card = root.querySelector(`.tfg-atlas[data-family="${CSS.escape(family)}"]`);
+    let node = card;
+    if (card && state.selectTab) {
+      state.selectTab('atlases');
+    } else {
+      applyFilter('');
+      root.querySelector('.tfg-files__filter').value = '';
+      const section = listRoot.querySelector('.tfg-sec--atlases');
+      node = [...listRoot.querySelectorAll('.tfg-family')].find((d) => d.dataset.family === family);
+      if (!section || !node) return;
+      section.open = true;
+      node.open = true;
+    }
+    if (!node) return;
     root.querySelector('.tfg-files').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    node.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     node.classList.add('is-flash');
     setTimeout(() => node.classList.remove('is-flash'), 1600);
   });

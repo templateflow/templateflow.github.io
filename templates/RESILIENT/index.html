@@ -636,7 +636,13 @@
   <header class="tfg-head">
     <div class="tfg-head__titles">
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
-      <h1 class="tfg-head__id">RESILIENT</h1>
+      <div class="tfg-head__idrow">
+        <h1 class="tfg-head__id">RESILIENT</h1>
+        <label class="tfg-cohort"><span class="tfg-k">Cohort</span>
+          <select data-scope="cohort" disabled>
+<option value="1">cohort-1 · 3 months (11.86 to 14.43 weeks)</option><option value="2">cohort-2 · 5 months (21.86 to 24.43 weeks)</option><option value="3">cohort-3 · 11 months (48.86 to 51.43 weeks)</option><option value="4">cohort-4 · 17 months (71.86 to 74.14 weeks)</option>          </select>
+        </label>
+      </div>
       <p class="tfg-head__name">Age-specific adult rat brain MRI templates and tissue probability maps</p>
     </div>
     <div class="tfg-head__license" data-tfg-license>
@@ -663,16 +669,20 @@ T1w<span class="tfg-sep">&middot;</span>0.19 mm    </li>
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
       <div class="tfg-toolbar">
-        <div class="tfg-seg" role="group" aria-label="View">
-          <button type="button" data-view="mpr" aria-pressed="true">Multiplanar</button>
-          <button type="button" data-view="ax" aria-pressed="false">Axial</button>
-          <button type="button" data-view="cor" aria-pressed="false">Coronal</button>
-          <button type="button" data-view="sag" aria-pressed="false">Sagittal</button>
-          <button type="button" data-view="3d" aria-pressed="false">3D</button>
-        </div>
-        <label class="tfg-variant" hidden>Resolution <select data-variant="res"></select></label>
-        <label class="tfg-variant" hidden>Cohort <select data-variant="cohort"></select></label>
-        <button type="button" class="tfg-btn" data-action="share" title="Copy a link that reopens this view">Share view</button>
+        <label class="tfg-tool">View
+          <select data-view-select>
+            <option value="mpr">Multiplanar</option>
+            <option value="ax">Axial</option>
+            <option value="cor">Coronal</option>
+            <option value="sag">Sagittal</option>
+            <option value="3d">3D</option>
+          </select>
+        </label>
+        <span class="tfg-toolbar__end">
+          <label class="tfg-tool" hidden>Resolution <select data-scope="res"></select></label>
+          <label class="tfg-tool" hidden>Density <select data-scope="den"></select></label>
+          <button type="button" class="tfg-btn" data-action="share" title="Copy a link that reopens this view">Share view</button>
+        </span>
       </div>
       <div class="tfg-stage" data-dropzone>
         <canvas class="tfg-canvas"></canvas>
@@ -690,18 +700,29 @@ T1w<span class="tfg-sep">&middot;</span>0.19 mm    </li>
       <div class="tfg-layers">
         <h2 class="tfg-h3">Layers</h2>
         <ol class="tfg-layers__list"></ol>
-        <p class="tfg-hint tfg-only-pointer">Drag files from the panel into the viewer, or use their <b>+</b> button. You can also drop files from your computer.</p>
-        <p class="tfg-hint tfg-only-touch">Use the <b>+</b> button of a file in the panel to add it to the viewer.</p>
+        <p class="tfg-hint tfg-only-pointer">Load atlases from the <b>Atlases</b> tab. Drag files from the panel into the viewer, or use their <b>+</b> button. You can also drop files from your computer.</p>
+        <p class="tfg-hint tfg-only-touch">Load atlases from the <b>Atlases</b> tab. Use the <b>+</b> button of a file in the panel to add it to the viewer.</p>
       </div>
     </section>
 
-    <aside class="tfg-files" aria-label="Files">
-      <div class="tfg-files__head">
-        <h2 class="tfg-h3">Files <small>30 &middot; 43.2 MB</small></h2>
-        <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
-        <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
+    <aside class="tfg-files" aria-label="Atlases and files">
+      <div class="tfg-ptabs" role="tablist" aria-label="Panel">
+        <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>1</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>30</small></button>
       </div>
-      <div class="tfg-files__list"><p class="tfg-hint">Loading the file list&hellip;</p></div>
+      <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
+        <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
+        <ul class="tfg-atlases"><li class="tfg-hint">Loading the atlases&hellip;</li></ul>
+      </div>
+      <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
+        <div class="tfg-files__head">
+<p class="tfg-hint tfg-files__total">30 files &middot; 43.2 MB</p>
+          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+          <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
+          <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
+        </div>
+        <div class="tfg-files__list"><p class="tfg-hint">Loading the file list&hellip;</p></div>
+      </div>
     </aside>
   </div>
 
@@ -820,7 +841,7 @@ datalad get tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_T1w.nii.gz</code></pre
     <p class="tfg-dialog__title" id="tfg-license-title">License of the RESILIENT template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
     <p><span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0 International">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
-<pre class="tfg-pre">Attribution 4.0 International
+<pre class="tfg-pre" tabindex="0">Attribution 4.0 International
 
 =======================================================================
 
