@@ -645,7 +645,7 @@
 <p>The TemplateFlow Archive is organized in a <a href="https://bids-specification.readthedocs.io/en/derivatives/">BIDS-like structure</a>.
 However, it deviates from the standard at times (e.g., the <code>tpl</code> key replaces <code>sub</code>).
 Here we outline the most common names that are found in TemplateFlow.</p>
-<p>Common key names using in TemplateFlow:</p>
+<p>Common key names used in TemplateFlow, in the order they appear in file names:</p>
 <table>
 <thead>
 <tr>
@@ -661,14 +661,19 @@ Here we outline the most common names that are found in TemplateFlow.</p>
 <td>A unique name of the template, matching those of BIDS.</td>
 </tr>
 <tr>
-<td><code>res</code></td>
-<td style="text-align: center;">Resolution</td>
-<td>See <code>template_description.json</code> within each template for more information about what the index specifies.</td>
-</tr>
-<tr>
 <td><code>atlas</code></td>
 <td style="text-align: center;">Atlas</td>
 <td>Name of an atlas.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td style="text-align: center;">Scale</td>
+<td>Level of regional detail of an atlas, often the number of regions.</td>
+</tr>
+<tr>
+<td><code>res</code></td>
+<td style="text-align: center;">Resolution</td>
+<td>See <code>template_description.json</code> within each template for more information about what the index specifies.</td>
 </tr>
 <tr>
 <td><code>desc</code></td>
@@ -691,8 +696,8 @@ Here we outline the most common names that are found in TemplateFlow.</p>
 <td>discrete segmentation</td>
 </tr>
 <tr>
-<td><code>pseg</code></td>
-<td>probability segmentation</td>
+<td><code>probseg</code></td>
+<td>probabilistic segmentation</td>
 </tr>
 <tr>
 <td><code>mask</code></td>
@@ -740,11 +745,14 @@ Here we outline the most common names that are found in TemplateFlow.</p>
 </tbody>
 </table>
 <p>Thus a template with the following name:
-<code>tpl-test_res-high_atlas-myatlas_desc-200nodes_dseg.nii.gz</code> would be a
-NIfTI image containing the discrete segmentation of <code>myatlas</code> that
-contains <code>200nodes</code>. The template identifier is <code>test</code>.
-The resolution information will be found in the <code>template_description.json</code>
-file under the entry <code>high</code>.</p>
+<code>tpl-Test_atlas-MyAtlas_scale-200_res-1_dseg.nii.gz</code> would be a
+NIfTI image containing the discrete segmentation of <code>MyAtlas</code> into
+200 regions (<code>scale-200</code>). The template identifier is <code>Test</code>.
+The <code>res</code> value is an integer index: the resolution information will be
+found in the <code>template_description.json</code> file under the entry <code>res</code> → <code>1</code>.
+Index values (<code>res</code>, <code>cohort</code>, <code>scale</code>) are written without zero padding: <code>res-1</code>, not <code>res-01</code>.
+Templates that still use <code>res-01</code> are renamed in TemplateFlow 2.0; the Python client selects either name with <code>resolution=1</code>.
+Entities follow the order of the BIDS specification (<code>atlas</code> and <code>scale</code> come before <code>res</code>, and <code>desc</code> comes last).</p>
 
 
 
