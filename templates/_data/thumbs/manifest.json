@@ -40,7 +40,7 @@
   "source": "tpl-MNI152NLin6Sym_res-01_T1w.nii.gz"
  },
  "MNI305": {
-  "etag": "f590a905bdefb1bf18617d65907b2492",
+  "etag": "d3c69071bbd88ad94d17f4b2b492927e",
   "source": "tpl-MNI305_T1w.nii.gz"
  },
  "MNIColin27": {

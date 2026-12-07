@@ -660,7 +660,7 @@
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
 T1w    </li>
-<li><span class="tfg-k">Updated</span> <time datetime="2026-12-01T15:30:40+01:00">2026-12-01</time></li>  </ul>
+<li><span class="tfg-k">Updated</span> <time datetime="2026-12-07T17:05:55+01:00">2026-12-07</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -704,7 +704,7 @@ T1w    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>7 &middot; 3.0 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>8 &middot; 5.3 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -736,6 +736,13 @@ none is recorded for this template's files.        The viewer shows when the fil
     <details class="tfg-details">
       <summary>Changes</summary>
       <pre class="tfg-pre" tabindex="0">
+## Mon Dec  7 00:00:00 2026 - T1w intensities
+tpl-MNI305_T1w.nii.gz is written again from the float values of the MNI&#39;s file
+(average305_t1_tal_lin.nii of mni305_lin_nifti.zip), as int16 with scl_slope max / 32767
+and scl_inter 0 (scripts/rescale_t1w.py): it reads as the MNI&#39;s values, 0 to 110.818, within
+0.0017. The previous copy had truncated them to whole numbers before rescaling them, which
+left 111 distinct intensities.
+
 ## Tue Jan  4 00:00:00 2022 - TemplateFlow Manager Upload
 Populated contents after NIfTI sanitizing by the TF Manager.
 
