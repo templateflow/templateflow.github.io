@@ -28,7 +28,7 @@
   "source": "tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz"
  },
  "MNI152NLin2009cSym": {
-  "etag": "c5cc2a133f89810e5e9aac4213b667c0",
+  "etag": "3e77a3f0e48abba00b40b36499752b7d",
   "source": "tpl-MNI152NLin2009cSym_res-1_T1w.nii.gz"
  },
  "MNI152NLin6Asym": {
