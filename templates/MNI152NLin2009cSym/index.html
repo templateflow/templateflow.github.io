@@ -644,7 +644,7 @@
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span></span>
       </button>
       <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
@@ -660,7 +660,7 @@
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
 T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 4 mm    </li>
-<li><a href="https://scicrunch.org/resolver/RRID:SCR_008796" rel="noopener">RRID:SCR_008796</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-01T15:30:31+01:00">2026-12-01</time></li>  </ul>
+<li><a href="https://scicrunch.org/resolver/RRID:SCR_008796" rel="noopener">RRID:SCR_008796</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-07T07:08:19+01:00">2026-12-07</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -704,7 +704,7 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 4 mm    </li>
     <aside class="tfg-files" aria-label="Atlases and files">
       <div class="tfg-ptabs" role="tablist" aria-label="Panel">
         <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>2</small></button>
-        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>15</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>19</small></button>
       </div>
       <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
         <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
@@ -712,7 +712,7 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 4 mm    </li>
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">15 files &middot; 29.8 MB</p>
+<p class="tfg-hint tfg-files__total">19 files &middot; 30.4 MB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -733,8 +733,8 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 4 mm    </li>
     <dl class="tfg-dl">
 <dt>Authors</dt><dd>Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL</dd><dt>Curators</dt><dd>Fonov V, Esteban O</dd>      <dt>License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
-<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
+<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;LicenseRef-HPND-MNI&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -751,7 +751,7 @@ none is recorded for this template's files.        The viewer shows when the fil
               <td>1.0 × 1.0 × 1.0</td>
               <td>193 × 229 × 193</td>
               <td>-96.0, -132.0, -78.0</td></tr>
-          <tr><td><code>res-iso4mm</code></td>
+          <tr><td><code>res-4</code></td>
               <td>4.0 × 4.0 × 4.0</td>
               <td>46 × 32 × 59</td>
               <td>-93.2, 14.926, -167.088</td></tr>
@@ -760,6 +760,22 @@ none is recorded for this template's files.        The viewer shows when the fil
     </div>
 
 
+    <details class="tfg-details">
+      <summary>Changes</summary>
+      <pre class="tfg-pre" tabindex="0">2.0.0 2026-12-07
+  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 3 files renamed. .renames.tsv
+    lists the former names, which the TemplateFlow client serves, with a warning,
+    until its version 27.0.
+  - template_description.json: RRID with its prefix; res blocks follow the file names
+    and the image headers; BIDSVersion 1.11.0, TemplateFlowVersion 2.0.0.
+  - Licenses: License LicenseRef-HPND-MNI (was &#39;See LICENSE file&#39;); LICENSE starts
+    with its SPDX-License-Identifier line; docs/licenses/ has the text of CC0-1.0.
+  - Atlases: tpl-MNI152NLin2009cSym_atlases.tsv describes the atlases (each row
+    generates its atlas-&lt;label&gt;_description.json).
+  - New files: README.md, docs/atlases/CerebrA.md,
+    tpl-MNI152NLin2009cSym_atlas-CerebrA_dseg.json.
+</pre>
+    </details>
   </section>
 
   <section id="publications" class="tfg-section">
@@ -830,8 +846,10 @@ datalad get tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_res-1_T1w.nii.gz</code
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the MNI152NLin2009cSym template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span> </p>
-<pre class="tfg-pre" tabindex="0">Copyright (C) 1993-2004 Louis Collins, McConnell Brain
+    <p><span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span> </p>
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: LicenseRef-HPND-MNI
+
+Copyright (C) 1993-2004 Louis Collins, McConnell Brain
 Imaging Centre, Montreal Neurological Institute, McGill University.
 Permission to use, copy, modify, and distribute this software and
 its documentation for any purpose and without fee is hereby granted,
