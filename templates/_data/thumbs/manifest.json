@@ -8,19 +8,19 @@
   "source": "tpl-MNI152Lin_res-02_T1w.nii.gz"
  },
  "MNI152NLin2009aAsym": {
-  "etag": "02bfecca3487d8d3a610620d0deff30a",
+  "etag": "e3ada3832c59d08575aeb94108c94210",
   "source": "tpl-MNI152NLin2009aAsym_res-1_T1w.nii.gz"
  },
  "MNI152NLin2009aSym": {
-  "etag": "13579fbd259953cecd32ff6a2f0bf981",
+  "etag": "589dc6c9b859cb2ca1983a8466b4dd99",
   "source": "tpl-MNI152NLin2009aSym_res-1_T1w.nii.gz"
  },
  "MNI152NLin2009bAsym": {
-  "etag": "9c452c7aa302475707f71401f1275d15",
+  "etag": "a08b633f34af1bc6108919afadfe56f8",
   "source": "tpl-MNI152NLin2009bAsym_res-1_T1w.nii.gz"
  },
  "MNI152NLin2009bSym": {
-  "etag": "6f4edcc5ea83c01513e11faf1528cbb7",
+  "etag": "2d3300d14a52ed398202ca86bdcf7fdb",
   "source": "tpl-MNI152NLin2009bSym_res-1_T1w.nii.gz"
  },
  "MNI152NLin2009cAsym": {
