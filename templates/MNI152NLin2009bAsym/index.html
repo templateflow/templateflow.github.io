@@ -644,7 +644,7 @@
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span></span>
       </button>
       <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
@@ -660,7 +660,7 @@
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
 T1w, T2w<span class="tfg-sep">&middot;</span>0.5 mm    </li>
-<li><a href="https://scicrunch.org/resolver/RRID:SCR_008796" rel="noopener">RRID:SCR_008796</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-01T15:30:21+01:00">2026-12-01</time></li>  </ul>
+<li><a href="https://scicrunch.org/resolver/RRID:SCR_008796" rel="noopener">RRID:SCR_008796</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-08T23:47:09+01:00">2026-12-08</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -704,7 +704,7 @@ T1w, T2w<span class="tfg-sep">&middot;</span>0.5 mm    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>6 &middot; 487.5 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>8 &middot; 487.5 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -724,8 +724,8 @@ T1w, T2w<span class="tfg-sep">&middot;</span>0.5 mm    </li>
     <dl class="tfg-dl">
 <dt>Authors</dt><dd>Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt>License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
-<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
+<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;LicenseRef-HPND-MNI&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -747,7 +747,27 @@ none is recorded for this template's files.        The viewer shows when the fil
 
     <details class="tfg-details">
       <summary>Changes</summary>
-      <pre class="tfg-pre" tabindex="0">
+      <pre class="tfg-pre" tabindex="0">2.0.0 2026-12-08
+  - template_description.json: RRID with its prefix; BIDSVersion 1.11.0,
+    TemplateFlowVersion 2.0.0.
+  - Licenses: License LicenseRef-HPND-MNI (was &#39;See LICENSE file&#39;); LICENSE starts
+    with its SPDX-License-Identifier line.
+  - template_description.json: ReferencesAndLinks corrected.
+  - New files: README.md.
+
+## Tue Dec  8 00:00:00 2026 - T1w, T2w and PDw intensities
+The three averages are written again from the MNI&#39;s files
+(mni_icbm152_{t1,t2,pd}_tal_nlin_asym_09b_hires.nii of mni_icbm152_nlin_asym_09b_nifti.zip),
+as int16 with scl_slope max(x) / 32767 and scl_inter 0 (scripts/rescale_intensities.py):
+they read as the MNI&#39;s values within 0.0017. The previous copies held those values rescaled
+so that their 99.9th percentile was 10000, rounded to whole numbers (10,444 to 11,360
+distinct values; now 32,282 to 32,383).
+From 30 March 2022 to 30 November 2026, the TemplateFlow superdataset pointed at the
+first upload of this template (commit 1478388), whose averages had been truncated to whole
+numbers (98 to 106 distinct values; the T1w and T2w then rescaled as above). DataLad installs
+through the superdataset in that period got those files. S3, which the TemplateFlow client
+reads, received the replacement (commit 3ee8376) on 30 March 2022 at 21:40 UTC.
+
 ## Wed Mar 30 00:00:00 2022 - TemplateFlow Manager Upload
 Populated contents after NIfTI sanitizing by the TF Manager.
 
@@ -764,9 +784,6 @@ Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL (2011). Unbias
       <li>
 Fonov V, Evans A, McKinstry R, Almli C, Collins D (2009). Unbiased nonlinear average age-appropriate brain templates from birth to adulthood. NeuroImage, 47, S102.        <a href="https://doi.org/10.1016/S1053-8119(09)70884-5" rel="noopener">doi:10.1016/S1053-8119(09)70884-5</a>
 <button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Fonov_2009, title={Unbiased nonlinear average age-appropriate brain templates from birth to adulthood}, volume={47}, ISSN={1053-8119}, url={https://doi.org/10.1016/S1053-8119(09)70884-5}, DOI={10.1016/s1053-8119(09)70884-5}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, VS and Evans, AC and McKinstry, RC and Almli, CR and Collins, DL}, year={2009}, month=July, pages={S102} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Collins DL, Zijdenbos AP, Baaré WFC, Evans AC (1999). ANIMAL+INSECT: Improved Cortical Structure Segmentation. Lecture Notes in Computer Science, 210-223.        <a href="https://doi.org/10.1007/3-540-48714-X_16" rel="noopener">doi:10.1007/3-540-48714-X_16</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@inbook{Collins_1999, title={ANIMAL+INSECT: Improved Cortical Structure Segmentation}, ISBN={9783540487142}, ISSN={0302-9743}, url={https://doi.org/10.1007/3-540-48714-X_16}, DOI={10.1007/3-540-48714-x_16}, booktitle={Information Processing in Medical Imaging}, publisher={Springer Berlin Heidelberg}, author={Collins, D. Louis and Zijdenbos, Alex P. and Baaré, Wim F. C. and Evans, Alan C.}, year={1999}, pages={210–223} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
     </ol>
     <h3>Links</h3>
     <ul class="tfg-links">
@@ -782,8 +799,6 @@ Collins DL, Zijdenbos AP, Baaré WFC, Evans AC (1999). ANIMAL+INSECT: Improved C
 <p><button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Fonov_2011, title={Unbiased average age-appropriate atlases for pediatric studies}, volume={54}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2010.07.033}, DOI={10.1016/j.neuroimage.2010.07.033}, number={1}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, Vladimir and Evans, Alan C. and Botteron, Kelly and Almli, C. Robert and McKinstry, Robert C. and Collins, D. Louis}, year={2011}, month=Jan, pages={313–327} }
 
 @article{Fonov_2009, title={Unbiased nonlinear average age-appropriate brain templates from birth to adulthood}, volume={47}, ISSN={1053-8119}, url={https://doi.org/10.1016/S1053-8119(09)70884-5}, DOI={10.1016/s1053-8119(09)70884-5}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, VS and Evans, AC and McKinstry, RC and Almli, CR and Collins, DL}, year={2009}, month=July, pages={S102} }
-
-@inbook{Collins_1999, title={ANIMAL+INSECT: Improved Cortical Structure Segmentation}, ISBN={9783540487142}, ISSN={0302-9743}, url={https://doi.org/10.1007/3-540-48714-X_16}, DOI={10.1007/3-540-48714-x_16}, booktitle={Information Processing in Medical Imaging}, publisher={Springer Berlin Heidelberg}, author={Collins, D. Louis and Zijdenbos, Alex P. and Baaré, Wim F. C. and Evans, Alan C.}, year={1999}, pages={210–223} }
 
 @article{Ciric_2022, title={TemplateFlow: FAIR-sharing of multi-scale, multi-species brain models}, volume={19}, ISSN={1548-7105}, url={https://doi.org/10.1038/s41592-022-01681-2}, DOI={10.1038/s41592-022-01681-2}, number={12}, journal={Nature Methods}, publisher={Springer Science and Business Media LLC}, author={Ciric, Rastko and Thompson, William H. and Lorenz, Romy and Goncalves, Mathias and MacNicol, Eilidh E. and Markiewicz, Christopher J. and Halchenko, Yaroslav O. and Ghosh, Satrajit S. and Gorgolewski, Krzysztof J. and Poldrack, Russell A. and Esteban, Oscar}, year={2022}, month=Dec, pages={1568–1571} }" title="Copy to the clipboard">Copy all as BibTeX</button></p>    </div>
   </section>
@@ -823,8 +838,10 @@ datalad get tpl-MNI152NLin2009bAsym/tpl-MNI152NLin2009bAsym_res-1_T1w.nii.gz</co
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the MNI152NLin2009bAsym template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span> </p>
-<pre class="tfg-pre" tabindex="0">Copyright (C) 1993-2004 Louis Collins, McConnell Brain
+    <p><span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span> </p>
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: LicenseRef-HPND-MNI
+
+Copyright (C) 1993-2004 Louis Collins, McConnell Brain
 Imaging Centre, Montreal Neurological Institute, McGill University.
 Permission to use, copy, modify, and distribute this software and
 its documentation for any purpose and without fee is hereby granted,
