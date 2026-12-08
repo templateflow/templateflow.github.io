@@ -644,7 +644,7 @@
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span></span>
       </button>
       <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
@@ -659,8 +659,8 @@
   <ul class="tfg-facts">
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
-T1w<span class="tfg-sep">&middot;</span>1 mm    </li>
-<li><a href="https://scicrunch.org/resolver/RRID:SCR_008364" rel="noopener">RRID:SCR_008364</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-01T15:30:36+01:00">2026-12-01</time></li>  </ul>
+T1w<span class="tfg-sep">&middot;</span>1 mm, 1 mm    </li>
+<li><a href="https://scicrunch.org/resolver/RRID:SCR_008364" rel="noopener">RRID:SCR_008364</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-08T07:53:33+01:00">2026-12-08</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -704,7 +704,7 @@ T1w<span class="tfg-sep">&middot;</span>1 mm    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>8 &middot; 20.9 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>9 &middot; 20.9 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -724,8 +724,8 @@ T1w<span class="tfg-sep">&middot;</span>1 mm    </li>
     <dl class="tfg-dl">
 <dt>Authors</dt><dd>Grabner G, Janke AL, Budge MM, Smith D, Pruessner J, Collins DL</dd><dt>Curators</dt><dd>Ciric R, Esteban O</dd>      <dt>License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
-<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
+<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;LicenseRef-HPND-MNI&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -736,15 +736,33 @@ none is recorded for this template's files.        The viewer shows when the fil
       <table class="tfg-table">
         <thead><tr><th scope="col">res</th><th scope="col">Voxel size (mm)</th><th scope="col">Grid</th><th scope="col">Origin (mm)</th></tr></thead>
         <tbody>
-          <tr><td><code>res-01</code></td>
+          <tr><td><code>res-1</code></td>
               <td>1.0 × 1.0 × 1.0</td>
               <td>193 × 229 × 193</td>
               <td>-96.0, -132.0, -74.0</td></tr>
+          <tr><td><code>res-2</code></td>
+              <td>1.0 × 1.0 × 1.0</td>
+              <td>197 × 103 × 74</td>
+              <td>-98.0, -4.0, -72.0</td></tr>
         </tbody>
       </table>
     </div>
 
 
+    <details class="tfg-details">
+      <summary>Changes</summary>
+      <pre class="tfg-pre" tabindex="0">2.0.0 2026-12-08
+  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 4 files renamed. .renames.tsv
+    lists the former names, which the TemplateFlow client serves, with a warning,
+    until its version 27.0.
+  - template_description.json: RRID with its prefix; res blocks follow the file names
+    and the image headers; BIDSVersion 1.11.0, TemplateFlowVersion 2.0.0.
+  - Licenses: License LicenseRef-HPND-MNI (was &#39;See LICENSE file&#39;); LICENSE starts
+    with its SPDX-License-Identifier line.
+  - template_description.json: ReferencesAndLinks corrected.
+  - Rewritten: README.md.
+</pre>
+    </details>
   </section>
 
   <section id="publications" class="tfg-section">
@@ -756,7 +774,7 @@ Grabner G, Janke AL, Budge MM, Smith D, Pruessner J, Collins DL (2006). Symmetri
     </ol>
     <h3>Links</h3>
     <ul class="tfg-links">
-<li><a href="https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Atlases" rel="noopener">https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Atlases</a></li>    </ul>
+<li><a href="https://nist.mni.mcgill.ca/mni-icbm152-non-linear-6th-generation-symmetric-average-brain-stereotaxic-registration-model/" rel="noopener">https://nist.mni.mcgill.ca/mni-icbm152-non-linear-6th-generation-symmetric-average-brain-stereotaxic-registration-model/</a></li>    </ul>
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -805,8 +823,10 @@ datalad get tpl-MNI152NLin6Sym/tpl-MNI152NLin6Sym_res-01_T1w.nii.gz</code></pre>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the MNI152NLin6Sym template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span> </p>
-<pre class="tfg-pre" tabindex="0">Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
+    <p><span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span> </p>
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: LicenseRef-HPND-MNI
+
+Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
 Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is
 hereby granted, provided that the above copyright notice appear in all copies.
 The authors and McGill University make no representations about the suitability of this software for any purpose.
