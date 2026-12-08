@@ -704,7 +704,7 @@ T1w    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>7 &middot; 15.1 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>7 &middot; 297.4 kB</small></h2><p class="tfg-note tfg-hint">5 files are listed in the archive but not available for direct download (marked <i>missing</i>).</p>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -774,15 +774,11 @@ Holmes CJ, Hoge R, Collins L, Woods R, Toga AW, Evans AC (1998). Enhancement of 
 
 # List the files of MNIColin27
 tflow.ls(&#39;MNIColin27&#39;)
-# Download the image shown in the viewer
-tflow.get(&#39;MNIColin27&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
 # The template's metadata
 tflow.get_metadata(&#39;MNIColin27&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of MNIColin27
 tflow.ls(&#39;MNIColin27&#39;)
-# Download the image shown in the viewer
-tflow.get(&#39;MNIColin27&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
 # The template's metadata
 tflow.get_metadata(&#39;MNIColin27&#39;)</code></pre></div>
 
@@ -791,10 +787,10 @@ tflow.get_metadata(&#39;MNIColin27&#39;)</code></pre></div>
     <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-MNIColin27
-datalad get tpl-MNIColin27/tpl-MNIColin27_T1w.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
+datalad get tpl-MNIColin27" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-MNIColin27
-datalad get tpl-MNIColin27/tpl-MNIColin27_T1w.nii.gz</code></pre></div>
+datalad get tpl-MNIColin27</code></pre></div>
   </section>
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>

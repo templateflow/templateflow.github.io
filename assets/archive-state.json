@@ -1,7 +1,7 @@
 {
  "superdataset": {
-  "commit": "e603582683d300268c399767aebf1f3a53ed9800",
-  "date": "2026-12-08T06:55:28Z"
+  "commit": "baa7d0c6745ce1892e32961724e9825092037baa",
+  "date": "2026-12-08T07:00:21Z"
  },
  "templates": {
   "tpl-Fischer344": {
@@ -121,8 +121,8 @@
    "date": "2026-12-03T08:15:23+01:00"
   },
   "tpl-onavg": {
-   "commit": "f6e0c9b24c4f43a0c9f9d880514d3080b5d108fc",
-   "date": "2026-12-01T15:31:05+01:00"
+   "commit": "78b043da6b543a8a52c53e521db80bb12673ea80",
+   "date": "2026-12-08T07:58:03+01:00"
   }
  }
 }

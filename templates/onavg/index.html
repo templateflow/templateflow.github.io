@@ -644,7 +644,7 @@
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--public-domain" title="CC0">CC0 1.0</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--public-domain" title="CC0-1.0">CC0 1.0</span></span>
       </button>
       <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
@@ -660,7 +660,7 @@
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
 surfaces    </li>
-<li><span class="tfg-k">Updated</span> <time datetime="2026-12-01T15:31:05+01:00">2026-12-01</time></li>  </ul>
+<li><span class="tfg-k">Updated</span> <time datetime="2026-12-08T07:58:03+01:00">2026-12-08</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -704,7 +704,7 @@ surfaces    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>23 &middot; 51.0 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>23 &middot; 53.9 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -724,8 +724,8 @@ surfaces    </li>
     <dl class="tfg-dl">
 <dt>Authors</dt><dd>Feilong M, Jiahui G, Gobbini MI, Haxby JV</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt>License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--public-domain" title="CC0">CC0 1.0</span>
-<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0-1.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC0&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--public-domain" title="CC0-1.0">CC0 1.0</span>
+<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0-1.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC0-1.0&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -735,7 +735,15 @@ none is recorded for this template's files.        The viewer shows when the fil
 
     <details class="tfg-details">
       <summary>Changes</summary>
-      <pre class="tfg-pre" tabindex="0">
+      <pre class="tfg-pre" tabindex="0">2.0.0 2026-12-08
+  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 10 files renamed. .renames.tsv
+    lists the former names, which the TemplateFlow client serves, with a warning,
+    until its version 27.0.
+  - template_description.json: BIDSVersion 1.11.0, TemplateFlowVersion 2.0.0.
+  - Licenses: License CC0-1.0 (was &#39;CC0&#39;); LICENSE starts with its
+    SPDX-License-Identifier line.
+  - Rewritten: README.md.
+
 ## Wed Jul 26 00:00:00 2023 - TemplateFlow Manager Upload
 Populated contents after NIfTI sanitizing by the TF Manager.
 
@@ -811,8 +819,10 @@ datalad get tpl-onavg/tpl-onavg_hemi-L_den-655k_sphere.surf.gii</code></pre></di
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the onavg template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--public-domain" title="CC0">CC0 1.0</span> <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">https://creativecommons.org/publicdomain/zero/1.0/</a></p>
-<pre class="tfg-pre" tabindex="0">CC0 1.0 Universal
+    <p><span class="tfg-lic tfg-lic--public-domain" title="CC0-1.0">CC0 1.0</span> <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">https://creativecommons.org/publicdomain/zero/1.0/</a></p>
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC0-1.0
+
+CC0 1.0 Universal
 
 Statement of Purpose
 
