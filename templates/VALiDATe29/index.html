@@ -660,7 +660,7 @@
     <li><span class="tfg-k">Species</span> <em>Saimiri sciureus, Saimiri boliviensis</em> (Squirrel monkey)</li>
     <li><span class="tfg-k">Data</span>
 T1w, T2w, PD<span class="tfg-sep">&middot;</span>0.3 mm    </li>
-<li><a href="https://scicrunch.org/resolver/RRID:SCR_015542" rel="noopener">RRID:SCR_015542</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-09T14:50:10+01:00">2026-12-09</time></li>  </ul>
+<li><a href="https://scicrunch.org/resolver/RRID:SCR_015542" rel="noopener">RRID:SCR_015542</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-09T20:51:40+01:00">2026-12-09</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -704,7 +704,7 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>0.3 mm    </li>
     <aside class="tfg-files" aria-label="Atlases and files">
       <div class="tfg-ptabs" role="tablist" aria-label="Panel">
         <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>1</small></button>
-        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>18</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>19</small></button>
       </div>
       <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
         <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
@@ -712,7 +712,7 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>0.3 mm    </li>
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">18 files &middot; 33.7 MB</p>
+<p class="tfg-hint tfg-files__total">19 files &middot; 33.7 MB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -772,6 +772,9 @@ none is recorded for this template's files.        The viewer shows when the fil
   - template_description.json: Authors corrected.
   - New files: README.md, docs/atlases/VALiDATe.md,
     tpl-VALiDATe29_atlas-VALiDATe_dseg.json.
+  - tpl-VALiDATe29_atlas-VALiDATe_res-1_dseg.nii.gz: stored as int16 without scaling instead
+    of uint8, as TemplateFlow 2.0 stores every segmentation (scripts/set_storage.py); the
+    labels are the same. README.md and docs/atlases/VALiDATe.md say so.
 
 ## Wed Dec  9 00:00:00 2026 - Images from the authors&#39; files; label table
 The seven templates are written again from the authors&#39; files (VALiDATe29.zip, release 1.2
