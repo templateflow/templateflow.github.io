@@ -1,7 +1,7 @@
 {
  "superdataset": {
-  "commit": "721808c1c9ae1504ef28bd785904d85c38a73e86",
-  "date": "2026-12-09T19:55:35Z"
+  "commit": "75d1906a4526c1ed2e086b67eacd7df731711c0a",
+  "date": "2026-12-09T21:07:11Z"
  },
  "templates": {
   "tpl-Fischer344": {
@@ -85,8 +85,8 @@
    "date": "2026-12-09T14:49:51+01:00"
   },
   "tpl-SUIT": {
-   "commit": "72698179c6273568e4076460aa807ae2370aaeca",
-   "date": "2026-12-09T14:50:26+01:00"
+   "commit": "6c5d0e9cc7fb9e901271f6acdb9074fc757c3e7d",
+   "date": "2026-12-09T22:05:23+01:00"
   },
   "tpl-UNCInfant": {
    "commit": "bfece072f4aa741ab603e2a08654a2a05bda2883",
