@@ -660,7 +660,7 @@
     <li><span class="tfg-k">Species</span> <em>Rattus norvegicus</em> (Rat)</li>
     <li><span class="tfg-k">Data</span>
 T2w<span class="tfg-sep">&middot;</span>0.06 mm    </li>
-<li><span class="tfg-k">Updated</span> <time datetime="2026-12-09T14:50:49+01:00">2026-12-09</time></li>  </ul>
+<li><span class="tfg-k">Updated</span> <time datetime="2026-12-09T20:53:42+01:00">2026-12-09</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -704,7 +704,7 @@ T2w<span class="tfg-sep">&middot;</span>0.06 mm    </li>
     <aside class="tfg-files" aria-label="Atlases and files">
       <div class="tfg-ptabs" role="tablist" aria-label="Panel">
         <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>2</small></button>
-        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>22</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>23</small></button>
       </div>
       <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
         <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
@@ -712,7 +712,7 @@ T2w<span class="tfg-sep">&middot;</span>0.06 mm    </li>
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">22 files &middot; 373.6 MB</p>
+<p class="tfg-hint tfg-files__total">23 files &middot; 373.8 MB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -771,6 +771,10 @@ none is recorded for this template's files.        The viewer shows when the fil
   - template_description.json: ReferencesAndLinks corrected.
   - New files: LICENSE, README.md, docs/atlases/Goerzen2020.md,
     tpl-Fischer344_atlas-Goerzen2020_dseg.json, tpl-Fischer344_desc-tissues_dseg.tsv.
+  - tpl-Fischer344_atlas-Goerzen2020_res-1_dseg.nii.gz and
+    tpl-Fischer344_res-1_desc-tissues_dseg.nii.gz: stored as int16 without scaling instead
+    of uint8, as TemplateFlow 2.0 stores every segmentation (scripts/set_storage.py); the
+    labels are the same. README.md and docs/atlases/Goerzen2020.md say so.
 
 ## Wed Dec  9 00:00:00 2026 - images from the authors&#39; files; atlas table
 The T2w and the hemisphere masks are written again from the authors&#39; files of
