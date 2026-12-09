@@ -1,6 +1,6 @@
 {
  "Fischer344": {
-  "etag": "b0d610a483a3ff29bbcc5d975c3d16a8",
+  "etag": "643fb99adcebe9686ba5c61171f80e61",
   "source": "tpl-Fischer344_T2w.nii.gz"
  },
  "MNI152Lin": {
@@ -52,7 +52,7 @@
   "source": "cohort-11/tpl-MNIInfant_cohort-11_res-2_T1w.nii.gz"
  },
  "MNIPediatricAsym": {
-  "etag": "b1c431bd57a7ba32c1a378a4c259cc3f",
+  "etag": "d68cc31990923ef594a5309f4d2553b2",
   "source": "cohort-6/tpl-MNIPediatricAsym_cohort-6_res-2_T1w.nii.gz"
  },
  "MouseIn": {
@@ -76,11 +76,11 @@
   "source": "tpl-PNC_res-01_T1w.nii.gz"
  },
  "RESILIENT": {
-  "etag": "b2cfb8c8f54751f5b44e862a10c90e3e",
+  "etag": "3278ed8ea199c86c89786d8c7a321b52",
   "source": "cohort-4/tpl-RESILIENT_cohort-4_T1w.nii.gz"
  },
  "SUIT": {
-  "etag": "b5d02f6ea8533953ee7d8eeafcb3e795",
+  "etag": "6705969a11adff734e647ac94b389190",
   "source": "tpl-SUIT_T1w.nii.gz"
  },
  "UNCInfant": {
@@ -88,7 +88,7 @@
   "source": "cohort-3/tpl-UNCInfant_cohort-3_T1w.nii.gz"
  },
  "VALiDATe29": {
-  "etag": "4705e545170253b627a6a007f3320801",
+  "etag": "aeb1b12cd3c0c444c4d2bcca8316d81d",
   "source": "tpl-VALiDATe29_desc-brain_T1w.nii.gz"
  },
  "WHS": {

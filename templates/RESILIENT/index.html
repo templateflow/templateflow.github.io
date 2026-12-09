@@ -648,7 +648,7 @@
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0 International">CC BY 4.0</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span></span>
       </button>
       <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
@@ -663,8 +663,8 @@
   <ul class="tfg-facts">
     <li><span class="tfg-k">Species</span> <em>Rattus norvegicus</em> (Rat)<span class="tfg-sep">&middot;</span>4 cohorts, 11.86 to 74.14 weeks</li>
     <li><span class="tfg-k">Data</span>
-T1w<span class="tfg-sep">&middot;</span>0.19 mm    </li>
-<li><span class="tfg-k">Updated</span> <time datetime="2026-12-01T15:31:12+01:00">2026-12-01</time></li>  </ul>
+T1w, T1map<span class="tfg-sep">&middot;</span>0.19 mm    </li>
+<li><span class="tfg-k">Updated</span> <time datetime="2026-12-09T14:49:51+01:00">2026-12-09</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -708,7 +708,7 @@ T1w<span class="tfg-sep">&middot;</span>0.19 mm    </li>
     <aside class="tfg-files" aria-label="Atlases and files">
       <div class="tfg-ptabs" role="tablist" aria-label="Panel">
         <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>1</small></button>
-        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>30</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>45</small></button>
       </div>
       <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
         <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
@@ -716,7 +716,7 @@ T1w<span class="tfg-sep">&middot;</span>0.19 mm    </li>
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">30 files &middot; 43.2 MB</p>
+<p class="tfg-hint tfg-files__total">45 files &middot; 107.4 MB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -735,10 +735,10 @@ T1w<span class="tfg-sep">&middot;</span>0.19 mm    </li>
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>MacNicol, E, Wright, P, Kim, E, Brusini, I, Esteban, O, Simmons, C, Turkheimer, FE, Cash, D</dd><dt>Curators</dt><dd>MacNicol, E</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>MacNicol E, Wright P, Kim E, Brusini I, Esteban O, Simmons C, Turkheimer FE, Cash D</dd><dt>Curators</dt><dd>MacNicol E</dd>      <dt>License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0 International">CC BY 4.0</span>
-<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-BY-4.0 International&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span>
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-BY-4.0&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -751,10 +751,10 @@ none is recorded for this template's files.        The viewer shows when the fil
       <table class="tfg-table">
         <thead><tr><th scope="col">res</th><th scope="col">Voxel size (mm)</th><th scope="col">Grid</th><th scope="col">Origin (mm)</th></tr></thead>
         <tbody>
-          <tr><td><code></code></td>
+          <tr><td><code>res-1</code></td>
               <td>0.19 × 0.19 × 0.19</td>
               <td>160 × 160 × 128</td>
-              <td></td></tr>
+              <td>-15.5821, -12.033, -12.4577</td></tr>
         </tbody>
       </table>
     </div>
@@ -766,20 +766,65 @@ none is recorded for this template's files.        The viewer shows when the fil
         <tbody>
           <tr><td><code>cohort-1</code></td>
               <td>11.86 to 14.43 weeks</td>
-              <td>origin: [15.5821, 12.033, -12.4577]; name: 3 months; samplesize: 48</td></tr>
+              <td>name: 3 months; samplesize: 48; sex: M</td></tr>
           <tr><td><code>cohort-2</code></td>
               <td>21.86 to 24.43 weeks</td>
-              <td>origin: [15.1129, 12.1553, -12.2591]; name: 5 months; samplesize: 48</td></tr>
+              <td>name: 5 months; samplesize: 48; sex: M; res: {&#39;1&#39;: {&#39;origin&#39;: [-15.1129, -12.1553, -12.2591]}}</td></tr>
           <tr><td><code>cohort-3</code></td>
               <td>48.86 to 51.43 weeks</td>
-              <td>origin: [14.8654, 12.0066, -13.0358]; name: 11 months; samplesize: 40</td></tr>
+              <td>name: 11 months; sex: M; res: {&#39;1&#39;: {&#39;origin&#39;: [-14.8654, -12.0066, -13.0358]}}</td></tr>
           <tr><td><code>cohort-4</code></td>
               <td>71.86 to 74.14 weeks</td>
-              <td>origin: [15.1129, 12.6297, -14.3589]; name: 17 months; samplesize: 31</td></tr>
+              <td>name: 17 months; sex: M; res: {&#39;1&#39;: {&#39;origin&#39;: [-15.1129, -12.6297, -14.3589]}}</td></tr>
         </tbody>
       </table>
     </div>
 
+    <details class="tfg-details">
+      <summary>Changes</summary>
+      <pre class="tfg-pre" tabindex="0">2.0.0 2026-12-09
+  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 28 files renamed. .renames.tsv
+    lists the former names, which the TemplateFlow client serves, with a warning,
+    until its version 27.0.
+  - template_description.json: Authors as &#34;Family I&#34;; Curators as &#34;Family I&#34;; res
+    blocks follow the file names and the image headers; BIDSVersion 1.11.0,
+    TemplateFlowVersion 2.0.0.
+  - Licenses: License CC-BY-4.0 (was &#39;CC-BY-4.0 International&#39;); LICENSE starts with
+    its SPDX-License-Identifier line, parts of its text updated.
+  - template_description.json: cohort corrected.
+  - New files: README.md,
+    cohort-1/tpl-RESILIENT_cohort-1_res-1_desc-tissues_dseg.json,
+    cohort-2/tpl-RESILIENT_cohort-2_res-1_desc-tissues_dseg.json,
+    cohort-3/tpl-RESILIENT_cohort-3_res-1_desc-tissues_dseg.json,
+    cohort-4/tpl-RESILIENT_cohort-4_res-1_desc-tissues_dseg.json,
+    tpl-RESILIENT_cohorts.json, tpl-RESILIENT_cohorts.tsv,
+    tpl-RESILIENT_desc-tissues_dseg.tsv.
+
+## Wed Dec  9 00:00:00 2026 - images from the authors&#39; files
+The T1w images and probability maps are written again from the authors&#39; files on OSF
+(https://osf.io/u4gtw/), revision 1 of 2021-02-17, the revision TemplateFlow took in September
+2021; T1 maps are added, and the masks and labels get new header codes:
+- T1w (4 cohorts): the authors&#39; values plus 0.5, so that they run from 0 to about 0.8
+  (scripts/rescale_t1w.py), stored as int16 with scl_slope max / 32767 and scl_inter 0. The
+  copies of September 2021 held round(1e4 * x / P99.9(x)) cast to int16, and more than a million
+  voxels per cohort had wrapped around past -32768 to bright values.
+- desc-brain_T1w (4): the same values inside the authors&#39; brain mask and 0 outside
+  (scripts/rescale_t1w.py with the mask). The copies of September 2021 were all zeros.
+- CSF, GM and WM probability maps (12): the authors&#39; values as float32
+  (scripts/copy_probseg.py). The copies of September 2021 had each map stretched to
+  (x - min) / max, so the three summed to up to 1.09.
+- New T1 maps of cohorts 1 to 3, cohort-&lt;N&gt;/tpl-RESILIENT_cohort-&lt;N&gt;_res-1_T1map.nii.gz, from
+  the authors&#39; files of 2021-10-15 (scripts/rescale_t1map.py), stored as int16 the same way.
+  Their values are in seconds (inferred: the authors do not state the unit). The authors
+  provide no T1 map for cohort 4.
+- Brain masks and tissue labels (8): data unchanged; scripts/set_xform_codes.py rewrites only
+  their sform and qform codes.
+Every image now carries sform and qform code 5 (template) instead of 4 (MNI152).
+The authors&#39; second revision of October 2021 (the cohort-1 and cohort-2 T1w and the twelve
+probability maps) is not used: it comes without a brain mask, and its probability maps extend
+about 100,000 voxels beyond the masks of revision 1.
+</pre>
+    </details>
   </section>
 
   <section id="publications" class="tfg-section">
@@ -791,7 +836,7 @@ MacNicol E, Wright P, Kim E, Brusini I, Esteban O, Simmons C, et al. (2022). Age
     </ol>
     <h3>Links</h3>
     <ul class="tfg-links">
-<li><a href="https://osf.io/nwy9e/" rel="noopener">https://osf.io/nwy9e/</a></li>    </ul>
+<li><a href="https://osf.io/u4gtw/" rel="noopener">https://osf.io/u4gtw/</a></li>    </ul>
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -840,8 +885,10 @@ datalad get tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_T1w.nii.gz</code></pre
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the RESILIENT template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0 International">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
-<pre class="tfg-pre" tabindex="0">Attribution 4.0 International
+    <p><span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC-BY-4.0
+
+Attribution 4.0 International
 
 =======================================================================
 
@@ -1235,7 +1282,8 @@ understandings, or agreements concerning use of licensed material. For
 the avoidance of doubt, this paragraph does not form part of the public
 licenses.
 
-Creative Commons may be contacted at creativecommons.org.</pre>
+Creative Commons may be contacted at creativecommons.org.
+</pre>
   </dialog>
 
   <dialog class="tfg-dialog" id="tfg-preview" aria-labelledby="tfg-preview-title" data-search-exclude>
