@@ -1,12 +1,12 @@
 {
  "superdataset": {
-  "commit": "92112aa200da3e88d6733da8ad9bad9a34297de3",
-  "date": "2026-12-09T13:52:01Z"
+  "commit": "ce626733c88a2237219e04db3a5f204798138e83",
+  "date": "2026-12-09T13:52:42Z"
  },
  "templates": {
   "tpl-Fischer344": {
-   "commit": "3c2188ec6fded1c13d2bf4e05f6ac6c430c9f82c",
-   "date": "2026-12-01T15:30:02+01:00"
+   "commit": "2195ef4f43588006c4ec7db83239de3d90d81684",
+   "date": "2026-12-09T14:50:49+01:00"
   },
   "tpl-MNI152Lin": {
    "commit": "4b3a69cd7df1d8b915c29280910866622d23a2eb",
@@ -85,8 +85,8 @@
    "date": "2026-12-09T14:49:51+01:00"
   },
   "tpl-SUIT": {
-   "commit": "1e5981af2418ae4afc489c69578a36e5b439521a",
-   "date": "2026-12-01T15:31:15+01:00"
+   "commit": "72698179c6273568e4076460aa807ae2370aaeca",
+   "date": "2026-12-09T14:50:26+01:00"
   },
   "tpl-UNCInfant": {
    "commit": "bfece072f4aa741ab603e2a08654a2a05bda2883",
