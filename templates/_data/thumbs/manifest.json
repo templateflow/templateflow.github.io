@@ -56,11 +56,11 @@
   "source": "cohort-6/tpl-MNIPediatricAsym_cohort-6_res-2_T1w.nii.gz"
  },
  "MouseIn": {
-  "etag": "fb21be7809c090850870f9810c6eb252",
-  "source": "tpl-MouseIn_res-1_T1map.nii.gz"
+  "etag": "20d020e72e185335e3d283991ed00e9c",
+  "source": "tpl-MouseIn_res-3_T2w.nii.gz"
  },
  "NKI": {
-  "etag": "123a3182be83428b3457003f4d71edee",
+  "etag": "43d5918287f133f9974f58d08753a848",
   "source": "tpl-NKI_res-01_T1w.nii.gz"
  },
  "NMT31Sym": {
@@ -68,7 +68,7 @@
   "source": "tpl-NMT31Sym_res-2_T1w.nii.gz"
  },
  "OASIS30ANTs": {
-  "etag": "1a37ceb81f1aed0001fffb2769fc9942",
+  "etag": "c43dfa8eb5aa11c3745446c5d27d383b",
   "source": "tpl-OASIS30ANTs_res-01_T1w.nii.gz"
  },
  "PNC": {
