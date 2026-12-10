@@ -644,7 +644,7 @@
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span></span>
       </button>
       <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
@@ -660,7 +660,7 @@
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
 T1w<span class="tfg-sep">&middot;</span>0.9375x0.9375x1 mm, 2 mm    </li>
-<li><span class="tfg-k">Updated</span> <time datetime="2026-12-01T15:31:09+01:00">2026-12-01</time></li>  </ul>
+<li><span class="tfg-k">Updated</span> <time datetime="2026-12-10T20:58:34+01:00">2026-12-10</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -704,7 +704,7 @@ T1w<span class="tfg-sep">&middot;</span>0.9375x0.9375x1 mm, 2 mm    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>15 &middot; 55.9 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>20 &middot; 107.5 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -722,10 +722,10 @@ T1w<span class="tfg-sep">&middot;</span>0.9375x0.9375x1 mm, 2 mm    </li>
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Satterthwaite TD, Connolly JJ, Ruparel K, Calkins ME, Jackson C, Elliott MA, Roalf DR, Hopson R, Prabhakaran K, Behr M, Qiu H, Mentch FD, Chiavacci R, Sleiman PM, Gur RC, Hakonarson H, Gur RE</dd><dt>Curators</dt><dd>Ciric R</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Satterthwaite TD, Connolly JJ, Ruparel K, Calkins ME, Jackson C, Elliott MA, Roalf DR, Hopson R, Prabhakaran K, Behr M, Qiu H, Mentch FD, Chiavacci R, Sleiman PMA, Gur RC, Hakonarson H, Gur RE</dd><dt>Curators</dt><dd>Ciric R</dd>      <dt>License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span>
-<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span>
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-BY-4.0&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -736,11 +736,11 @@ none is recorded for this template's files.        The viewer shows when the fil
       <table class="tfg-table">
         <thead><tr><th scope="col">res</th><th scope="col">Voxel size (mm)</th><th scope="col">Grid</th><th scope="col">Origin (mm)</th></tr></thead>
         <tbody>
-          <tr><td><code>res-01</code></td>
+          <tr><td><code>res-1</code></td>
               <td>0.9375 × 0.9375 × 1.0</td>
               <td>202 × 266 × 170</td>
               <td>-95.89820098876953, -120.93399811, -51.81230163574219</td></tr>
-          <tr><td><code>res-02</code></td>
+          <tr><td><code>res-2</code></td>
               <td>2.0 × 2.0 × 2.0</td>
               <td>94 × 124 × 85</td>
               <td>-95.89820098876953, -120.93399811, -51.81230163574219</td></tr>
@@ -751,7 +751,26 @@ none is recorded for this template's files.        The viewer shows when the fil
 
     <details class="tfg-details">
       <summary>Changes</summary>
-      <pre class="tfg-pre" tabindex="0">
+      <pre class="tfg-pre" tabindex="0">2.0.0 2026-12-10
+  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 12 files renamed. .renames.tsv
+    lists the former names, which the TemplateFlow client serves, with a warning,
+    until its version 27.0.
+  - template_description.json: res blocks follow the file names and the image headers;
+    BIDSVersion 1.11.0, TemplateFlowVersion 2.0.0.
+  - Licenses: License CC-BY-4.0 (was &#39;CC BY 4.0&#39;); LICENSE starts with its
+    SPDX-License-Identifier line.
+  - template_description.json: Authors corrected.
+  - New files: README.md, tpl-PNC_participants.json, tpl-PNC_participants.tsv.
+
+## Wed Dec  9 00:00:00 2026 - coordinate codes; mask storage
+The sform and qform of all 12 images now carry code 5 (template) instead of 1 (scanner): their
+coordinates are those of the PNC template itself. scripts/set_xform_codes.py changes only those
+two header fields.
+The two masks (desc-brain and desc-BrainCerebellumExtraction) are stored as uint8 without
+scaling instead of float32 (scripts/set_storage.py), the storage of every TemplateFlow mask;
+their values, 0 and 1, are the same. The other images keep their data bit for bit.
+
+
 1.0.0 2018-12-15
 
   - Initial release
@@ -765,7 +784,13 @@ none is recorded for this template's files.        The viewer shows when the fil
       <li>
 Satterthwaite TD, Connolly JJ, Ruparel K, Calkins ME, Jackson C, Elliott MA, et al. (2016). The Philadelphia Neurodevelopmental Cohort: A publicly available resource for the study of normal and abnormal brain development in youth. NeuroImage, 124, 1115-1119.        <a href="https://doi.org/10.1016/j.neuroimage.2015.03.056" rel="noopener">doi:10.1016/j.neuroimage.2015.03.056</a>
 <button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Satterthwaite_2016, title={The Philadelphia Neurodevelopmental Cohort: A publicly available resource for the study of normal and abnormal brain development in youth}, volume={124}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2015.03.056}, DOI={10.1016/j.neuroimage.2015.03.056}, journal={NeuroImage}, publisher={Elsevier BV}, author={Satterthwaite, Theodore D. and Connolly, John J. and Ruparel, Kosha and Calkins, Monica E. and Jackson, Chad and Elliott, Mark A. and Roalf, David R. and Hopson, Ryan and Prabhakaran, Karthik and Behr, Meckenzie and Qiu, Haijun and Mentch, Frank D. and Chiavacci, Rosetta and Sleiman, Patrick M.A. and Gur, Ruben C. and Hakonarson, Hakon and Gur, Raquel E.}, year={2016}, month=Jan, pages={1115–1119} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
+      <li>
+Avants BB, Tustison NJ, Song G, Cook PA, Klein A, Gee JC (2011). A reproducible evaluation of ANTs similarity metric performance in brain image registration. NeuroImage, 54(3), 2033-2044.        <a href="https://doi.org/10.1016/j.neuroimage.2010.09.025" rel="noopener">doi:10.1016/j.neuroimage.2010.09.025</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Avants_2011, title={A reproducible evaluation of ANTs similarity metric performance in brain image registration}, volume={54}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2010.09.025}, DOI={10.1016/j.neuroimage.2010.09.025}, number={3}, journal={NeuroImage}, publisher={Elsevier BV}, author={Avants, Brian B. and Tustison, Nicholas J. and Song, Gang and Cook, Philip A. and Klein, Arno and Gee, James C.}, year={2011}, month=Feb, pages={2033–2044} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
     </ol>
+    <h3>Links</h3>
+    <ul class="tfg-links">
+<li><a href="https://github.com/PennBBL/pncReproc2015Scripts" rel="noopener">https://github.com/PennBBL/pncReproc2015Scripts</a></li>    </ul>
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -775,6 +800,8 @@ Satterthwaite TD, Connolly JJ, Ruparel K, Calkins ME, Jackson C, Elliott MA, et 
         <a href="https://doi.org/10.1038/s41592-022-01681-2" rel="noopener">doi:10.1038/s41592-022-01681-2</a>
 <button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Ciric_2022, title={TemplateFlow: FAIR-sharing of multi-scale, multi-species brain models}, volume={19}, ISSN={1548-7105}, url={https://doi.org/10.1038/s41592-022-01681-2}, DOI={10.1038/s41592-022-01681-2}, number={12}, journal={Nature Methods}, publisher={Springer Science and Business Media LLC}, author={Ciric, Rastko and Thompson, William H. and Lorenz, Romy and Goncalves, Mathias and MacNicol, Eilidh E. and Markiewicz, Christopher J. and Halchenko, Yaroslav O. and Ghosh, Satrajit S. and Gorgolewski, Krzysztof J. and Poldrack, Russell A. and Esteban, Oscar}, year={2022}, month=Dec, pages={1568–1571} }" title="Copy to the clipboard">Copy BibTeX</button>      </p>
 <p><button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Satterthwaite_2016, title={The Philadelphia Neurodevelopmental Cohort: A publicly available resource for the study of normal and abnormal brain development in youth}, volume={124}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2015.03.056}, DOI={10.1016/j.neuroimage.2015.03.056}, journal={NeuroImage}, publisher={Elsevier BV}, author={Satterthwaite, Theodore D. and Connolly, John J. and Ruparel, Kosha and Calkins, Monica E. and Jackson, Chad and Elliott, Mark A. and Roalf, David R. and Hopson, Ryan and Prabhakaran, Karthik and Behr, Meckenzie and Qiu, Haijun and Mentch, Frank D. and Chiavacci, Rosetta and Sleiman, Patrick M.A. and Gur, Ruben C. and Hakonarson, Hakon and Gur, Raquel E.}, year={2016}, month=Jan, pages={1115–1119} }
+
+@article{Avants_2011, title={A reproducible evaluation of ANTs similarity metric performance in brain image registration}, volume={54}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2010.09.025}, DOI={10.1016/j.neuroimage.2010.09.025}, number={3}, journal={NeuroImage}, publisher={Elsevier BV}, author={Avants, Brian B. and Tustison, Nicholas J. and Song, Gang and Cook, Philip A. and Klein, Arno and Gee, James C.}, year={2011}, month=Feb, pages={2033–2044} }
 
 @article{Ciric_2022, title={TemplateFlow: FAIR-sharing of multi-scale, multi-species brain models}, volume={19}, ISSN={1548-7105}, url={https://doi.org/10.1038/s41592-022-01681-2}, DOI={10.1038/s41592-022-01681-2}, number={12}, journal={Nature Methods}, publisher={Springer Science and Business Media LLC}, author={Ciric, Rastko and Thompson, William H. and Lorenz, Romy and Goncalves, Mathias and MacNicol, Eilidh E. and Markiewicz, Christopher J. and Halchenko, Yaroslav O. and Ghosh, Satrajit S. and Gorgolewski, Krzysztof J. and Poldrack, Russell A. and Esteban, Oscar}, year={2022}, month=Dec, pages={1568–1571} }" title="Copy to the clipboard">Copy all as BibTeX</button></p>    </div>
   </section>
@@ -814,8 +841,10 @@ datalad get tpl-PNC/tpl-PNC_res-01_T1w.nii.gz</code></pre></div>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the PNC template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
-<pre class="tfg-pre" tabindex="0">Attribution 4.0 International
+    <p><span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC-BY-4.0
+
+Attribution 4.0 International
 
 =======================================================================
 

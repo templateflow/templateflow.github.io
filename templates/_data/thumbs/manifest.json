@@ -72,7 +72,7 @@
   "source": "tpl-OASIS30ANTs_res-01_T1w.nii.gz"
  },
  "PNC": {
-  "etag": "15b78864c268a8b2c157e6249ddc84a4",
+  "etag": "786527927299cceab5a7cbf46beff261",
   "source": "tpl-PNC_res-01_T1w.nii.gz"
  },
  "RESILIENT": {
@@ -84,7 +84,7 @@
   "source": "tpl-SUIT_T1w.nii.gz"
  },
  "UNCInfant": {
-  "etag": "bd4f0cb972fd8c5927294ddf490ea5da",
+  "etag": "fca7d8e283a57801e6e46dcc9d9beb35",
   "source": "cohort-3/tpl-UNCInfant_cohort-3_T1w.nii.gz"
  },
  "VALiDATe29": {
@@ -92,7 +92,7 @@
   "source": "tpl-VALiDATe29_desc-brain_T1w.nii.gz"
  },
  "WHS": {
-  "etag": "88f7faafccacbf5d306aaaf3660c8770",
+  "etag": "2e09f040230a3de6023a154a1161e0ac",
   "source": "tpl-WHS_res-2_T2star.nii.gz"
  },
  "dhcpAsym": {
