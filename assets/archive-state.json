@@ -1,7 +1,7 @@
 {
  "superdataset": {
-  "commit": "3b5286a2c29dea8aa5e189690127a42ddf7f8899",
-  "date": "2026-12-10T20:00:41Z"
+  "commit": "618bf1b7d308684ce4bca4fe0c8904a658a0babe",
+  "date": "2026-12-10T20:01:30Z"
  },
  "templates": {
   "tpl-Fischer344": {
@@ -89,16 +89,16 @@
    "date": "2026-12-09T22:05:23+01:00"
   },
   "tpl-UNCInfant": {
-   "commit": "bfece072f4aa741ab603e2a08654a2a05bda2883",
-   "date": "2026-12-01T15:31:18+01:00"
+   "commit": "e38dc83dfb7dbdc86c9cda394f933379316f8ef8",
+   "date": "2026-12-10T20:58:23+01:00"
   },
   "tpl-VALiDATe29": {
    "commit": "da271d76d298448ee018713f31f3af2f961bbae7",
    "date": "2026-12-09T20:51:40+01:00"
   },
   "tpl-WHS": {
-   "commit": "f5a1ef1ae8f12748c69d4d79f2bfc02a356d6e2c",
-   "date": "2026-12-01T15:31:21+01:00"
+   "commit": "2cee1f647b774836b1d4f361896add65e8690632",
+   "date": "2026-12-10T20:56:55+01:00"
   },
   "tpl-dhcpAsym": {
    "commit": "6297bf96526f5281f382d8335cce19b0f9d4fff7",
