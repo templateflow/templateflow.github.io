@@ -644,7 +644,7 @@
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--noncommercial" title="CC-by-nc-sa-4.0 International">CC BY-NC-SA 4.0</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-4.0">CC BY-NC-SA 4.0</span></span>
       </button>
       <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
@@ -703,8 +703,8 @@ T2star<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
 
     <aside class="tfg-files" aria-label="Atlases and files">
       <div class="tfg-ptabs" role="tablist" aria-label="Panel">
-        <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>1</small></button>
-        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>18</small></button>
+        <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>2</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>32</small></button>
       </div>
       <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
         <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
@@ -712,7 +712,7 @@ T2star<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">18 files &middot; 2.0 GB</p>
+<p class="tfg-hint tfg-files__total">32 files &middot; 2.0 GB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -733,13 +733,13 @@ T2star<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
     <dl class="tfg-dl">
 <dt>Authors</dt><dd>Papp EA, Leergaard TB, Calabrese E, Johnson GA, Bjaalie JG</dd><dt>Curators</dt><dd>MacNicol E, Esteban O</dd>      <dt>License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--noncommercial" title="CC-by-nc-sa-4.0 International">CC BY-NC-SA 4.0</span>
-<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC-BY-NC-SA-4.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-by-nc-sa-4.0 International&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-4.0">CC BY-NC-SA 4.0</span>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC-BY-NC-SA-4.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-BY-4.0&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Rattus norvegicus</em></dd>      <dt>Atlases</dt>
-      <dd><button type="button" class="tfg-chip" data-focus-family="v3">v3 <small>8</small></button> </dd>
+      <dd><button type="button" class="tfg-chip" data-focus-family="Osen2019">Osen2019 <small>4</small></button> <button type="button" class="tfg-chip" data-focus-family="v3">v3 <small>8</small></button> </dd>
     </dl>
 
     <h3>Resolutions</h3>
@@ -760,6 +760,38 @@ none is recorded for this template's files.        The viewer shows when the fil
     </div>
 
 
+    <details class="tfg-details">
+      <summary>Changes</summary>
+      <pre class="tfg-pre" tabindex="0">2.0.0 2026-12-10
+  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 11 files renamed. .renames.tsv
+    lists the former names, which the TemplateFlow client serves, with a warning,
+    until its version 27.0.
+  - template_description.json: BIDSVersion 1.11.0, TemplateFlowVersion 2.0.0.
+  - Licenses: License CC-BY-4.0 (was &#39;CC-by-nc-sa-4.0 International&#39;); LICENSE holds
+    the text of CC-BY-4.0.
+  - Atlases: tpl-WHS_atlases.tsv describes the atlases (each row generates its
+    atlas-&lt;label&gt;_description.json).
+  - New files: README.md, docs/atlases/Osen2019.md,
+    tpl-WHS_atlas-Osen2019_desc-cerebrum_dseg.tsv, tpl-WHS_atlas-Osen2019_dseg.tsv,
+    tpl-WHS_atlas-Osen2019_res-1_desc-brain_mask.json,
+    tpl-WHS_atlas-Osen2019_res-2_desc-brain_mask.json, tpl-WHS_desc-tissues_dseg.tsv,
+    tpl-WHS_res-1_desc-brain_mask.json, tpl-WHS_res-1_desc-v2brain_mask.json,
+    tpl-WHS_res-2_desc-brain_mask.json, tpl-WHS_res-2_desc-tissues_dseg.json,
+    tpl-WHS_res-2_desc-v2brain_mask.json.
+
+## Wed Dec  9 00:00:00 2026 - T2star values of the Waxholm Space template; codes
+The two T2star images hold the values of the Waxholm Space T2* template again, as float32. res-1 is
+WHS_SD_rat_T2star_v1.01.nii.gz from NITRC (https://www.nitrc.org/projects/whs-sd-atlas,
+MRI_DTI_template/v1.01), voxel for voxel; res-2 samples it by trilinear interpolation at the
+centres of the 0.1 mm grid (scripts/restore_t2star.py). The previous copies held those values cut
+to int16 without rounding (for res-2, by scripts/sanitize.py); the previous res-2 equals the
+truncation of the new one in 99.6% of its voxels and differs by 1 in the rest. The res-1 file grows
+from 449 MB to 943 MB.
+The sform and qform of all 14 images now carry code 5 (template) instead of 4 (MNI152)
+(scripts/set_xform_codes.py changes only those two header fields); the other 12 images keep their
+data bit for bit.
+</pre>
+    </details>
   </section>
 
   <section id="publications" class="tfg-section">
@@ -832,8 +864,10 @@ datalad get tpl-WHS/tpl-WHS_res-1_T2star.nii.gz</code></pre></div>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the WHS template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--noncommercial" title="CC-by-nc-sa-4.0 International">CC BY-NC-SA 4.0</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">https://creativecommons.org/licenses/by-nc-sa/4.0/</a></p>
-<pre class="tfg-pre" tabindex="0">Attribution-NonCommercial-ShareAlike 4.0 International
+    <p><span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-4.0">CC BY-NC-SA 4.0</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">https://creativecommons.org/licenses/by-nc-sa/4.0/</a></p>
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC-BY-4.0
+
+Attribution 4.0 International
 
 =======================================================================
 
@@ -889,18 +923,16 @@ exhaustive, and do not form part of our licenses.
 
 =======================================================================
 
-Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
-Public License
+Creative Commons Attribution 4.0 International Public License
 
 By exercising the Licensed Rights (defined below), You accept and agree
 to be bound by the terms and conditions of this Creative Commons
-Attribution-NonCommercial-ShareAlike 4.0 International Public License
-(&#34;Public License&#34;). To the extent this Public License may be
-interpreted as a contract, You are granted the Licensed Rights in
-consideration of Your acceptance of these terms and conditions, and the
-Licensor grants You such rights in consideration of benefits the
-Licensor receives from making the Licensed Material available under
-these terms and conditions.
+Attribution 4.0 International Public License (&#34;Public License&#34;). To the
+extent this Public License may be interpreted as a contract, You are
+granted the Licensed Rights in consideration of Your acceptance of
+these terms and conditions, and the Licensor grants You such rights in
+consideration of benefits the Licensor receives from making the
+Licensed Material available under these terms and conditions.
 
 
 Section 1 -- Definitions.
@@ -919,11 +951,7 @@ Section 1 -- Definitions.
      and Similar Rights in Your contributions to Adapted Material in
      accordance with the terms and conditions of this Public License.
 
-  c. BY-NC-SA Compatible License means a license listed at
-     creativecommons.org/compatiblelicenses, approved by Creative
-     Commons as essentially the equivalent of this Public License.
-
-  d. Copyright and Similar Rights means copyright and/or similar rights
+  c. Copyright and Similar Rights means copyright and/or similar rights
      closely related to copyright including, without limitation,
      performance, broadcast, sound recording, and Sui Generis Database
      Rights, without regard to how the rights are labeled or
@@ -931,41 +959,29 @@ Section 1 -- Definitions.
      specified in Section 2(b)(1)-(2) are not Copyright and Similar
      Rights.
 
-  e. Effective Technological Measures means those measures that, in the
+  d. Effective Technological Measures means those measures that, in the
      absence of proper authority, may not be circumvented under laws
      fulfilling obligations under Article 11 of the WIPO Copyright
      Treaty adopted on December 20, 1996, and/or similar international
      agreements.
 
-  f. Exceptions and Limitations means fair use, fair dealing, and/or
+  e. Exceptions and Limitations means fair use, fair dealing, and/or
      any other exception or limitation to Copyright and Similar Rights
      that applies to Your use of the Licensed Material.
 
-  g. License Elements means the license attributes listed in the name
-     of a Creative Commons Public License. The License Elements of this
-     Public License are Attribution, NonCommercial, and ShareAlike.
-
-  h. Licensed Material means the artistic or literary work, database,
+  f. Licensed Material means the artistic or literary work, database,
      or other material to which the Licensor applied this Public
      License.
 
-  i. Licensed Rights means the rights granted to You subject to the
+  g. Licensed Rights means the rights granted to You subject to the
      terms and conditions of this Public License, which are limited to
      all Copyright and Similar Rights that apply to Your use of the
      Licensed Material and that the Licensor has authority to license.
 
-  j. Licensor means the individual(s) or entity(ies) granting rights
+  h. Licensor means the individual(s) or entity(ies) granting rights
      under this Public License.
 
-  k. NonCommercial means not primarily intended for or directed towards
-     commercial advantage or monetary compensation. For purposes of
-     this Public License, the exchange of the Licensed Material for
-     other material subject to Copyright and Similar Rights by digital
-     file-sharing or similar means is NonCommercial provided there is
-     no payment of monetary compensation in connection with the
-     exchange.
-
-  l. Share means to provide material to the public by any means or
+  i. Share means to provide material to the public by any means or
      process that requires permission under the Licensed Rights, such
      as reproduction, public display, public performance, distribution,
      dissemination, communication, or importation, and to make material
@@ -973,13 +989,13 @@ Section 1 -- Definitions.
      public may access the material from a place and at a time
      individually chosen by them.
 
-  m. Sui Generis Database Rights means rights other than copyright
+  j. Sui Generis Database Rights means rights other than copyright
      resulting from Directive 96/9/EC of the European Parliament and of
      the Council of 11 March 1996 on the legal protection of databases,
      as amended and/or succeeded, as well as other essentially
      equivalent rights anywhere in the world.
 
-  n. You means the individual or entity exercising the Licensed Rights
+  k. You means the individual or entity exercising the Licensed Rights
      under this Public License. Your has a corresponding meaning.
 
 
@@ -993,10 +1009,9 @@ Section 2 -- Scope.
           exercise the Licensed Rights in the Licensed Material to:
 
             a. reproduce and Share the Licensed Material, in whole or
-               in part, for NonCommercial purposes only; and
+               in part; and
 
-            b. produce, reproduce, and Share Adapted Material for
-               NonCommercial purposes only.
+            b. produce, reproduce, and Share Adapted Material.
 
        2. Exceptions and Limitations. For the avoidance of doubt, where
           Exceptions and Limitations apply to Your use, this Public
@@ -1026,13 +1041,7 @@ Section 2 -- Scope.
                Licensed Rights under the terms and conditions of this
                Public License.
 
-            b. Additional offer from the Licensor -- Adapted Material.
-               Every recipient of Adapted Material from You
-               automatically receives an offer from the Licensor to
-               exercise the Licensed Rights in the Adapted Material
-               under the conditions of the Adapter&#39;s License You apply.
-
-            c. No downstream restrictions. You may not offer or impose
+            b. No downstream restrictions. You may not offer or impose
                any additional or different terms or conditions on, or
                apply any Effective Technological Measures to, the
                Licensed Material if doing so restricts exercise of the
@@ -1064,9 +1073,7 @@ Section 2 -- Scope.
           Rights, whether directly or through a collecting society
           under any voluntary or waivable statutory or compulsory
           licensing scheme. In all other cases the Licensor expressly
-          reserves any right to collect such royalties, including when
-          the Licensed Material is used other than for NonCommercial
-          purposes.
+          reserves any right to collect such royalties.
 
 
 Section 3 -- License Conditions.
@@ -1111,28 +1118,14 @@ following conditions.
           reasonable to satisfy the conditions by providing a URI or
           hyperlink to a resource that includes the required
           information.
+
        3. If requested by the Licensor, You must remove any of the
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. ShareAlike.
-
-     In addition to the conditions in Section 3(a), if You Share
-     Adapted Material You produce, the following conditions also apply.
-
-       1. The Adapter&#39;s License You apply must be a Creative Commons
-          license with the same License Elements, this version or
-          later, or a BY-NC-SA Compatible License.
-
-       2. You must include the text of, or the URI or hyperlink to, the
-          Adapter&#39;s License You apply. You may satisfy this condition
-          in any reasonable manner based on the medium, means, and
-          context in which You Share Adapted Material.
-
-       3. You may not offer or impose any additional or different terms
-          or conditions on, or apply any Effective Technological
-          Measures to, Adapted Material that restrict exercise of the
-          rights granted under the Adapter&#39;s License You apply.
+       4. If You Share Adapted Material You produce, the Adapter&#39;s
+          License You apply must not prevent recipients of the Adapted
+          Material from complying with this Public License.
 
 
 Section 4 -- Sui Generis Database Rights.
@@ -1142,14 +1135,12 @@ apply to Your use of the Licensed Material:
 
   a. for the avoidance of doubt, Section 2(a)(1) grants You the right
      to extract, reuse, reproduce, and Share all or a substantial
-     portion of the contents of the database for NonCommercial purposes
-     only;
+     portion of the contents of the database;
 
   b. if You include all or a substantial portion of the database
      contents in a database in which You have Sui Generis Database
      Rights, then the database in which You have Sui Generis Database
-     Rights (but not its individual contents) is Adapted Material,
-     including for purposes of Section 3(b); and
+     Rights (but not its individual contents) is Adapted Material; and
 
   c. You must comply with the conditions in Section 3(a) if You Share
      all or a substantial portion of the contents of the database.
@@ -1250,6 +1241,7 @@ Section 8 -- Interpretation.
      that apply to the Licensor or You, including from the legal
      processes of any jurisdiction or authority.
 
+
 =======================================================================
 
 Creative Commons is not a party to its public
@@ -1270,7 +1262,6 @@ the avoidance of doubt, this paragraph does not form part of the
 public licenses.
 
 Creative Commons may be contacted at creativecommons.org.
-
 </pre>
   </dialog>
 
