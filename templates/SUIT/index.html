@@ -660,7 +660,7 @@
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
 T1w, surfaces<span class="tfg-sep">&middot;</span>1 mm    </li>
-<li><span class="tfg-k">Updated</span> <time datetime="2026-12-09T22:05:23+01:00">2026-12-09</time></li>  </ul>
+<li><span class="tfg-k">Updated</span> <time datetime="2026-12-11T09:45:59+01:00">2026-12-11</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -704,7 +704,7 @@ T1w, surfaces<span class="tfg-sep">&middot;</span>1 mm    </li>
     <aside class="tfg-files" aria-label="Atlases and files">
       <div class="tfg-ptabs" role="tablist" aria-label="Panel">
         <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>2</small></button>
-        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>28</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>29</small></button>
       </div>
       <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
         <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
@@ -712,7 +712,7 @@ T1w, surfaces<span class="tfg-sep">&middot;</span>1 mm    </li>
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">28 files &middot; 8.2 MB</p>
+<p class="tfg-hint tfg-files__total">29 files &middot; 8.2 MB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -778,6 +778,10 @@ none is recorded for this template's files.        The viewer shows when the fil
     tpl-SUIT_atlas-Diedrichsen2009_res-1_dseg.nii.gz: stored as int16 without scaling
     instead of uint8, as TemplateFlow 2.0 stores every segmentation
     (scripts/set_storage.py); the labels are the same. README.md says so.
+  - atlas-Buckner2011_seg-{7n,17n}_dseg.label.gii and atlas-Diedrichsen2009_dseg.label.gii:
+    the labels are stored as int32, the type the GIFTI format sets for label files (section
+    13.3), instead of the lab&#39;s uint8 (scripts/set_label_int32.py); the values and the label
+    tables are the same. README.md says so.
 
 ## Wed Dec  9 00:00:00 2026 - T1w from the lab&#39;s file; label tables
 The T1w is written again from the lab&#39;s file, tpl-SUIT/tpl-SUIT_T1w.nii at commit 6857dfa of
