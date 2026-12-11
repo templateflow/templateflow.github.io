@@ -1,7 +1,7 @@
 {
  "superdataset": {
-  "commit": "b4fed4a32f00f985455b1488ae08b37e19390870",
-  "date": "2026-12-11T10:05:55Z"
+  "commit": "28630946987d69fe026982337abadc936a1eedf1",
+  "date": "2026-12-11T10:26:11Z"
  },
  "templates": {
   "tpl-Fischer344": {
@@ -105,8 +105,8 @@
    "date": "2026-12-01T15:29:54+01:00"
   },
   "tpl-dhcpSym": {
-   "commit": "5567be690a9a2c18e62628694af666ecfc6a243f",
-   "date": "2026-12-01T15:29:56+01:00"
+   "commit": "00ea2ca4924883df6b94cc15eab04ffbbb3826c0",
+   "date": "2026-12-11T11:22:34+01:00"
   },
   "tpl-dhcpVol": {
    "commit": "af2074fbc3075390457b73f7532a15b4f9a651c0",

@@ -104,7 +104,7 @@
   "source": "cohort-44/tpl-dhcpSym_cohort-44_hemi-L_den-32k_pial.surf.gii"
  },
  "dhcpVol": {
-  "etag": "fdf0de260eaa033e78abd5905e1ba5ed",
+  "etag": "291c2493271149b5534b285d06cd5d75",
   "source": "cohort-44/tpl-dhcpVol_cohort-44_T1w.nii.gz"
  },
  "fsLR": {
