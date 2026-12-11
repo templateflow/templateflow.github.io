@@ -644,7 +644,7 @@
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--unreviewed" title="LicenseRef-HCPpipelines">License unclear</span></span>
       </button>
       <div data-tfg-license-perms></div>
       <ul class="tfg-lic-assets" data-tfg-license-assets hidden></ul>
@@ -700,7 +700,7 @@ surfaces    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>33 &middot; 44.1 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>36 &middot; 44.1 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -718,10 +718,10 @@ surfaces    </li>
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Tim Coalson, Matt Glasser, Mike Harms, David Van Essen</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Coalson TS, Glasser MF, Harms MP, Van Essen DC</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt>License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span>
-<br><span class="tfg-note">template_description.json says &#34;See LICENSE file&#34;, but the template has no LICENSE file.</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--unreviewed" title="LicenseRef-HCPpipelines">License unclear</span>
+<br><span class="tfg-note">template_description.json says &#34;See LICENSE file&#34;, but the template has no LICENSE file.</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;LicenseRef-HCPpipelines&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -731,7 +731,28 @@ none is recorded for this template's files.        The viewer shows when the fil
 
     <details class="tfg-details">
       <summary>Changes</summary>
-      <pre class="tfg-pre" tabindex="0">1.0.2 2020-03-10
+      <pre class="tfg-pre" tabindex="0">2.0.0 2026-12-11
+  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 18 files renamed. .renames.tsv
+    lists the former names, which the TemplateFlow client serves, with a warning,
+    until its version 27.0.
+  - template_description.json: res blocks follow the file names and the image headers;
+    BIDSVersion 1.11.0, TemplateFlowVersion 2.0.0.
+  - Licenses: License LicenseRef-HCPpipelines (was &#39;See LICENSE file&#39;); LICENSE holds
+    the text of LicenseRef-HCPpipelines.
+  - template_description.json: Authors, ReferencesAndLinks corrected.
+  - New files: LICENSE, README.md.
+
+## Fri Dec 11 00:00:00 2026 - medial-wall masks as label files
+The six medial-wall masks (desc-nomedialwall, 32k, 59k and 164k vertices per hemisphere) are
+stored as GIFTI label files: Intent NIFTI_INTENT_LABEL and DataType NIFTI_TYPE_INT32, as the
+GIFTI 1.0 format sets for label files (section 13.3), with 1 on the cortex and 0 on the medial
+wall (scripts/mask_to_label.py). They held HCPpipelines&#39; atlasroi files as they are: float32
+arrays of 1.0 and -0.0 (Intent NIFTI_INTENT_NONE at 32k and 164k, NIFTI_INTENT_NORMAL at 59k)
+under a label table with the single entry 0 &#34;???&#34;. The label table is now 0 &#34;medial wall&#34;
+(transparent) and 1 &#34;cortex&#34; (white). The vertices of each mask and the metadata of the files
+are the same.
+
+1.0.2 2020-03-10
  - Renamed &#34;midthickness&#34; files to convey files as vertex-area averages.
  - Moved pure &#34;fsaverage&#34; files to separate template &#34;tpl-fsaverage&#34;
   - Left fsLR deformations to fsaverage alone since they may collide with fsaverage files
@@ -752,7 +773,7 @@ Van Essen DC, Glasser MF, Dierker DL, Harwell J, Coalson T (2011). Parcellations
     </ol>
     <h3>Links</h3>
     <ul class="tfg-links">
-<li><a href="https://github.com/Washington-University/HCPpipelines/tree/master/global/templates" rel="noopener">https://github.com/Washington-University/HCPpipelines/tree/master/global/templates</a></li>    </ul>
+<li><a href="https://github.com/Washington-University/HCPpipelines/tree/ec7295569797d08deae36df1821bb07e40c65cea/global/templates/standard_mesh_atlases" rel="noopener">https://github.com/Washington-University/HCPpipelines/tree/ec7295569797d08deae36df1821bb07e40c65cea/global/templates/standard_mesh_atlases</a></li>    </ul>
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -801,8 +822,67 @@ datalad get tpl-fsLR/tpl-fsLR_den-32k_hemi-L_inflated.surf.gii</code></pre></div
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the fsLR template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span> </p>
-<p class="tfg-note">template_description.json says &#34;See LICENSE file&#34;, but the template has no LICENSE file.</p><p class="tfg-muted">This template has no LICENSE file. Its metadata states: &ldquo;See LICENSE file&rdquo;.</p>  </dialog>
+    <p><span class="tfg-lic tfg-lic--unreviewed" title="LicenseRef-HCPpipelines">License unclear</span> </p>
+<p class="tfg-note">template_description.json says &#34;See LICENSE file&#34;, but the template has no LICENSE file.</p><pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: LicenseRef-HCPpipelines
+
+# HCP Pipelines
+
+## License (except for files/folders mentioned below in [&#34;Other licenses&#34;](#other-licenses)
+
+Human Connectome Project [Pipelines][Pipelines] = THIS SOFTWARE
+
+Copyright (c) 2011-2021 [The Human Connectome Project][HCP] and [The Connectome Coordination Facility][CCF]
+
+Redistribution and use in source and binary forms, with or without modification,
+is permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, 
+  this list of conditions, and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions, and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* The names of Washington University in St. Louis, the University of Minnesota,
+  Oxford University, the Human Connectome Project (or HCP), or any contributors
+  to this software may *not* be used to endorse or promote products derived
+  from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 
+&#34;AS IS&#34; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, 
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE 
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS
+OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY 
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING 
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, 
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+&lt;!-- References --&gt;
+
+[HCP]: https://www.humanconnectome.org
+[Pipelines]: https://github.com/Washington-University/HCPpipelines
+[CCF]: https://www.humanconnectome.org
+
+## Other licenses
+
+`global/matlab/@gifti` is copyright Guillaume Flandin, released under GPL v2+, see `global/matlab/@gifti/gifti-1.6/LICENCE`
+
+`global/matlab/cifti-matlab/@xmltreemod` is copyright Guillaume Flandin, released under LGPL v3+, see `global/matlab/cifti-matlab/@xmltreemod/LICENSE`
+
+`global/matlab/cifti-matlab/private/read_nifti2_hdr.m` is adapted from a file from ft_cifti, and is additionally copyright Robert Oostenveld, released under either BSD 2-clause or GPL v3+, see `global/matlab/cifti-matlab/LICENSE`
+
+`global/fsl/etc/matlab` is copyright The University of Oxford, released under BSD 2-clause, see `global/fsl/etc/matlab/LICENSE`
+
+`tICA/scripts/FastICA_25` is copyright Aalto University, released under GPL v2, see `tICA/scripts/FastICA_25/LICENSE`
+
+`tICA/scripts/icasso122` is copyright Juha Vesanto, Johan Himberg and the SOM toolbox programming team, released under GPL v2+, see `tICA/scripts/icasso122/README_license.txt`
+
+Compiled matlab binaries are released under some combination of these licenses, with some or all of the above copyright holders, as some of these matlab source files are compiled into them.
+
+</pre>
+  </dialog>
 
   <dialog class="tfg-dialog" id="tfg-preview" aria-labelledby="tfg-preview-title" data-search-exclude>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
@@ -854,7 +934,7 @@ datalad get tpl-fsLR/tpl-fsLR_den-32k_hemi-L_inflated.surf.gii</code></pre></div
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2020 - The NiPreps developers
+      Copyright &copy; 2026 - The NiPreps developers
     </div>
   
   
