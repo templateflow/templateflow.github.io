@@ -1,0 +1,3940 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A standardized archive and client of neuroimaging templates">
+      
+      
+        <meta name="author" content="The NiPreps developers">
+      
+      
+        <link rel="canonical" href="https://www.templateflow.org/contributing/validation/">
+      
+      
+        <link rel="prev" href="../submission/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Validation rules - TemplateFlow</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../custom.css">
+    
+      <link rel="stylesheet" href="../../tfgallery/tfgallery.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#validation-rules" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TemplateFlow
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Validation rules
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Follow the system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Follow the system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/templateflow/templateflow" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    templateflow/templateflow
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../templates/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    TemplateFlow
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/templateflow/templateflow" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    templateflow/templateflow
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TemplateFlow Archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Earlier Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cite TemplateFlow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../naming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming Conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submitting a new template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation rules
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-validator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running the validator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Severity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#all-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#names-tf1xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names (TF1xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Names (TF1xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF100 unparseable-name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF101 template-mismatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf102" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF102 unknown-entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf103" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF103 entity-order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf104" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF104 duplicate-entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf105" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF105 entity-value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf106" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF106 not-queryable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf107" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF107 unknown-suffix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf108" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF108 missing-suffix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf109" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF109 unknown-extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF110 suffix-extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf111" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF111 missing-entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf112" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF112 renamed-file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf113" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF113 atlas-label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf115" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF115 case-collision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf116" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF116 illegal-characters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf117" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF117 zero-padded-index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf118" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF118 redundant-entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout-tf2xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout (TF2xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Layout (TF2xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf201" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF201 unexpected-directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf202" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF202 cohort-directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf203" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF203 unexpected-file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metadata-tf3xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata (TF3xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metadata (TF3xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf300" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF300 invalid-json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf301" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF301 description-schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf302" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF302 missing-description
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf309" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF309 unknown-field
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf310" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF310 author-format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf311" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF311 doi-format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf312" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF312 rrid-format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf313" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF313 species-format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf314" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF314 versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf320" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF320 local-path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf321" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF321 entity-key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf330" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF330 resolution-mismatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf332" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF332 cohort-mismatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf340" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF340 missing-readme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf341" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF341 readme-stub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf342" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF342 tf-uri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lookup-tables-tf4xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lookup tables (TF4xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lookup tables (TF4xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf401" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF401 missing-lookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf402" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF402 lookup-columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf403" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF403 lookup-index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf404" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF404 lookup-color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf405" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF405 lookup-mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf406" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF406 tsv-format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf407" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF407 probseg-lookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf408" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF408 undocumented-columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf410" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF410 cohorts-table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#licenses-tf5xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licenses (TF5xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Licenses (TF5xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf501" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF501 missing-license
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf502" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF502 spdx-expression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf503" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF503 deprecated-license-id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf504" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF504 missing-license-file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf505" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF505 license-header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf506" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF506 missing-license-text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf507" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF507 unused-license-text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf508" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF508 license-not-for-data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atlases-tf6xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atlases (TF6xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Atlases (TF6xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf601" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF601 missing-atlases-table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf602" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF602 atlas-not-described
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf603" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF603 atlas-without-files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf604" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF604 atlases-columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf605" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF605 atlas-license
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf606" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF606 atlas-readme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf607" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF607 atlas-description
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf608" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF608 sidecar-atlas-fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf609" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF609 orphan-atlas-page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#image-content-tf7xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Image content (TF7xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Image content (TF7xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf700" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF700 content-unavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf701" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF701 grid-mismatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf702" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF702 image-orientation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf703" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF703 probseg-range
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf704" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF704 dseg-values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf705" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF705 dseg-labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf706" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF706 probseg-volumes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf707" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF707 not-ras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf708" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF708 oblique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf709" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF709 storage-dtype
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf710" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF710 image-units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf711" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF711 unreadable-image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf712" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF712 constant-image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf713" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF713 type-limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf714" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF714 few-levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf715" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF715 label-storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf716" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF716 label-gifti-type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archive-tf8xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archive (TF8xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Archive (TF8xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf801" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF801 templates-table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf802" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF802 submodules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf803" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF803 transform-target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf804" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF804 renames-table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf805" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF805 global-license-text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf806" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF806 unused-global-license-text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf807" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF807 tf-uri-target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf808" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF808 global-atlas-page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-validator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running the validator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Severity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#all-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#names-tf1xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names (TF1xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Names (TF1xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF100 unparseable-name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF101 template-mismatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf102" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF102 unknown-entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf103" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF103 entity-order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf104" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF104 duplicate-entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf105" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF105 entity-value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf106" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF106 not-queryable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf107" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF107 unknown-suffix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf108" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF108 missing-suffix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf109" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF109 unknown-extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF110 suffix-extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf111" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF111 missing-entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf112" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF112 renamed-file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf113" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF113 atlas-label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf115" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF115 case-collision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf116" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF116 illegal-characters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf117" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF117 zero-padded-index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf118" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF118 redundant-entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout-tf2xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout (TF2xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Layout (TF2xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf201" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF201 unexpected-directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf202" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF202 cohort-directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf203" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF203 unexpected-file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metadata-tf3xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata (TF3xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metadata (TF3xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf300" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF300 invalid-json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf301" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF301 description-schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf302" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF302 missing-description
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf309" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF309 unknown-field
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf310" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF310 author-format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf311" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF311 doi-format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf312" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF312 rrid-format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf313" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF313 species-format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf314" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF314 versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf320" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF320 local-path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf321" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF321 entity-key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf330" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF330 resolution-mismatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf332" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF332 cohort-mismatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf340" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF340 missing-readme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf341" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF341 readme-stub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf342" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF342 tf-uri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lookup-tables-tf4xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lookup tables (TF4xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lookup tables (TF4xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf401" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF401 missing-lookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf402" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF402 lookup-columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf403" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF403 lookup-index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf404" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF404 lookup-color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf405" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF405 lookup-mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf406" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF406 tsv-format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf407" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF407 probseg-lookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf408" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF408 undocumented-columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf410" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF410 cohorts-table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#licenses-tf5xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licenses (TF5xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Licenses (TF5xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf501" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF501 missing-license
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf502" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF502 spdx-expression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf503" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF503 deprecated-license-id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf504" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF504 missing-license-file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf505" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF505 license-header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf506" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF506 missing-license-text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf507" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF507 unused-license-text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf508" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF508 license-not-for-data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atlases-tf6xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atlases (TF6xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Atlases (TF6xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf601" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF601 missing-atlases-table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf602" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF602 atlas-not-described
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf603" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF603 atlas-without-files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf604" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF604 atlases-columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf605" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF605 atlas-license
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf606" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF606 atlas-readme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf607" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF607 atlas-description
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf608" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF608 sidecar-atlas-fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf609" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF609 orphan-atlas-page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#image-content-tf7xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Image content (TF7xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Image content (TF7xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf700" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF700 content-unavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf701" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF701 grid-mismatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf702" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF702 image-orientation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf703" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF703 probseg-range
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf704" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF704 dseg-values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf705" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF705 dseg-labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf706" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF706 probseg-volumes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf707" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF707 not-ras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf708" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF708 oblique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf709" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF709 storage-dtype
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf710" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF710 image-units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf711" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF711 unreadable-image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf712" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF712 constant-image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf713" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF713 type-limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf714" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF714 few-levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf715" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF715 label-storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf716" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF716 label-gifti-type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archive-tf8xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archive (TF8xx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Archive (TF8xx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tf801" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF801 templates-table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf802" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF802 submodules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf803" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF803 transform-target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf804" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF804 renames-table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf805" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF805 global-license-text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf806" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF806 unused-global-license-text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf807" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF807 tf-uri-target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tf808" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TF808 global-atlas-page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="validation-rules">Validation rules<a class="headerlink" href="#validation-rules" title="Permanent link">&para;</a></h1>
+<p><code>tfmgr validate</code>, a command of the <a href="https://github.com/templateflow/python-manager">TemplateFlow Archive manager</a> (tfmanager), checks templates against the rules of TemplateFlow.
+This page describes each rule, as TemplateFlow 2.0.0, as checked by tfmanager 26.0.0rc16 (BIDS 1.11.0) applies it.
+Every problem the validator reports has a code, such as <code>TF504</code>, and its reports link each code to its description below.</p>
+<h2 id="running-the-validator">Running the validator<a class="headerlink" href="#running-the-validator" title="Permanent link">&para;</a></h2>
+<p>tfmanager needs Python 3.13 or newer, and is installed from its repository:</p>
+<div class="codehilite"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tfmanager[content] @ git+https://github.com/templateflow/python-manager@26.0.0rc16"</span>
+</code></pre></div>
+
+<p>Then:</p>
+<div class="codehilite"><pre><span></span><code>tfmgr<span class="w"> </span>validate<span class="w"> </span>tpl-MyTemplate<span class="w">                   </span><span class="c1"># a template directory</span>
+tfmgr<span class="w"> </span>validate<span class="w"> </span>--mode<span class="w"> </span>strict<span class="w"> </span>tpl-MyTemplate<span class="w">     </span><span class="c1"># the rules of TemplateFlow 2.0, whatever its version</span>
+tfmgr<span class="w"> </span>validate<span class="w"> </span>--level<span class="w"> </span>content<span class="w"> </span>tpl-MyTemplate<span class="w">   </span><span class="c1"># also open the images (needs their data)</span>
+tfmgr<span class="w"> </span>validate<span class="w"> </span>path/to/templateflow<span class="w">             </span><span class="c1"># an Archive checkout: every template, and the root</span>
+tfmgr<span class="w"> </span>validate<span class="w"> </span>--format<span class="w"> </span>markdown<span class="w"> </span>-o<span class="w"> </span>report.md<span class="w"> </span>tpl-MyTemplate
+</code></pre></div>
+
+<ul>
+<li><strong>Modes.</strong> <code>strict</code> applies the rules of TemplateFlow 2.0.
+  <code>legacy</code> turns most naming problems into warnings.
+  <code>auto</code>, the default, checks templates whose <code>TemplateFlowVersion</code> is older than 2.0.0 in legacy mode, and the others in strict mode.</li>
+<li><strong>Levels.</strong> <code>names</code> checks file names and the layout; <code>metadata</code>, the default, also reads JSON files and tables; <code>content</code> also opens the images, which needs their data and <code>tfmanager[content]</code> (rules <a href="#image-content-tf7xx">TF7xx</a>).</li>
+<li><strong>Formats.</strong> <code>human</code> (the default), <code>json</code>, <code>markdown</code>, and <code>github</code> (annotations for GitHub Actions).</li>
+<li><strong>Exit codes.</strong> 0 when there are no errors, 1 when there are errors, 2 when the validator could not run.</li>
+</ul>
+<p>Templates proposed with <code>tfmgr add</code> must pass in strict mode at the content level (see <a href="../submission/">Submitting a new template</a>).</p>
+<h2 id="severity">Severity<a class="headerlink" href="#severity" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Errors</strong> must be fixed: a template with errors is not accepted.</li>
+<li><strong>Warnings</strong> point to likely problems; fix them, or explain them in the pull request.</li>
+<li><strong>Info</strong> lines are only shown with <code>--show-info</code>.</li>
+</ul>
+<p>A rule may be milder in legacy mode, for templates that have not moved to TemplateFlow 2.0.</p>
+<h2 id="all-rules">All rules<a class="headerlink" href="#all-rules" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Rule</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tf100">TF100</a></td>
+<td><code>unparseable-name</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf101">TF101</a></td>
+<td><code>template-mismatch</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf102">TF102</a></td>
+<td><code>unknown-entity</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf103">TF103</a></td>
+<td><code>entity-order</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf104">TF104</a></td>
+<td><code>duplicate-entity</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf105">TF105</a></td>
+<td><code>entity-value</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf106">TF106</a></td>
+<td><code>not-queryable</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf107">TF107</a></td>
+<td><code>unknown-suffix</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf108">TF108</a></td>
+<td><code>missing-suffix</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf109">TF109</a></td>
+<td><code>unknown-extension</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf110">TF110</a></td>
+<td><code>suffix-extension</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf111">TF111</a></td>
+<td><code>missing-entity</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf112">TF112</a></td>
+<td><code>renamed-file</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf113">TF113</a></td>
+<td><code>atlas-label</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf115">TF115</a></td>
+<td><code>case-collision</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf116">TF116</a></td>
+<td><code>illegal-characters</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf117">TF117</a></td>
+<td><code>zero-padded-index</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf118">TF118</a></td>
+<td><code>redundant-entity</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf201">TF201</a></td>
+<td><code>unexpected-directory</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf202">TF202</a></td>
+<td><code>cohort-directory</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf203">TF203</a></td>
+<td><code>unexpected-file</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf300">TF300</a></td>
+<td><code>invalid-json</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf301">TF301</a></td>
+<td><code>description-schema</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf302">TF302</a></td>
+<td><code>missing-description</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf309">TF309</a></td>
+<td><code>unknown-field</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf310">TF310</a></td>
+<td><code>author-format</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf311">TF311</a></td>
+<td><code>doi-format</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf312">TF312</a></td>
+<td><code>rrid-format</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf313">TF313</a></td>
+<td><code>species-format</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf314">TF314</a></td>
+<td><code>versions</code></td>
+<td>error; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf320">TF320</a></td>
+<td><code>local-path</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf321">TF321</a></td>
+<td><code>entity-key</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf330">TF330</a></td>
+<td><code>resolution-mismatch</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf332">TF332</a></td>
+<td><code>cohort-mismatch</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf340">TF340</a></td>
+<td><code>missing-readme</code></td>
+<td>error; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf341">TF341</a></td>
+<td><code>readme-stub</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf342">TF342</a></td>
+<td><code>tf-uri</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf401">TF401</a></td>
+<td><code>missing-lookup</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf402">TF402</a></td>
+<td><code>lookup-columns</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf403">TF403</a></td>
+<td><code>lookup-index</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf404">TF404</a></td>
+<td><code>lookup-color</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf405">TF405</a></td>
+<td><code>lookup-mapping</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf406">TF406</a></td>
+<td><code>tsv-format</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf407">TF407</a></td>
+<td><code>probseg-lookup</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf408">TF408</a></td>
+<td><code>undocumented-columns</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf410">TF410</a></td>
+<td><code>cohorts-table</code></td>
+<td>error; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf501">TF501</a></td>
+<td><code>missing-license</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf502">TF502</a></td>
+<td><code>spdx-expression</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf503">TF503</a></td>
+<td><code>deprecated-license-id</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf504">TF504</a></td>
+<td><code>missing-license-file</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf505">TF505</a></td>
+<td><code>license-header</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf506">TF506</a></td>
+<td><code>missing-license-text</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf507">TF507</a></td>
+<td><code>unused-license-text</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf508">TF508</a></td>
+<td><code>license-not-for-data</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf601">TF601</a></td>
+<td><code>missing-atlases-table</code></td>
+<td>error; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf602">TF602</a></td>
+<td><code>atlas-not-described</code></td>
+<td>error; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf603">TF603</a></td>
+<td><code>atlas-without-files</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf604">TF604</a></td>
+<td><code>atlases-columns</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf605">TF605</a></td>
+<td><code>atlas-license</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf606">TF606</a></td>
+<td><code>atlas-readme</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf607">TF607</a></td>
+<td><code>atlas-description</code></td>
+<td>error; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf608">TF608</a></td>
+<td><code>sidecar-atlas-fields</code></td>
+<td>error; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf609">TF609</a></td>
+<td><code>orphan-atlas-page</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf700">TF700</a></td>
+<td><code>content-unavailable</code></td>
+<td>info</td>
+</tr>
+<tr>
+<td><a href="#tf701">TF701</a></td>
+<td><code>grid-mismatch</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf702">TF702</a></td>
+<td><code>image-orientation</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf703">TF703</a></td>
+<td><code>probseg-range</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf704">TF704</a></td>
+<td><code>dseg-values</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf705">TF705</a></td>
+<td><code>dseg-labels</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf706">TF706</a></td>
+<td><code>probseg-volumes</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf707">TF707</a></td>
+<td><code>not-ras</code></td>
+<td>warning; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf708">TF708</a></td>
+<td><code>oblique</code></td>
+<td>warning; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf709">TF709</a></td>
+<td><code>storage-dtype</code></td>
+<td>warning; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf710">TF710</a></td>
+<td><code>image-units</code></td>
+<td>warning; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf711">TF711</a></td>
+<td><code>unreadable-image</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf712">TF712</a></td>
+<td><code>constant-image</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf713">TF713</a></td>
+<td><code>type-limits</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf714">TF714</a></td>
+<td><code>few-levels</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf715">TF715</a></td>
+<td><code>label-storage</code></td>
+<td>warning; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf716">TF716</a></td>
+<td><code>label-gifti-type</code></td>
+<td>warning; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf801">TF801</a></td>
+<td><code>templates-table</code></td>
+<td>error; info in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf802">TF802</a></td>
+<td><code>submodules</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf803">TF803</a></td>
+<td><code>transform-target</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf804">TF804</a></td>
+<td><code>renames-table</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><a href="#tf805">TF805</a></td>
+<td><code>global-license-text</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf806">TF806</a></td>
+<td><code>unused-global-license-text</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><a href="#tf807">TF807</a></td>
+<td><code>tf-uri-target</code></td>
+<td>error; warning in legacy mode</td>
+</tr>
+<tr>
+<td><a href="#tf808">TF808</a></td>
+<td><code>global-atlas-page</code></td>
+<td>warning</td>
+</tr>
+</tbody>
+</table>
+<h2 id="names-tf1xx">Names (TF1xx)<a class="headerlink" href="#names-tf1xx" title="Permanent link">&para;</a></h2>
+<h3 id="tf100">TF100 <code>unparseable-name</code><a class="headerlink" href="#tf100" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The file name is not a valid TemplateFlow name.</p>
+<p><em>How to fix it:</em> Name files <code>tpl-&lt;label&gt;[_&lt;key&gt;-&lt;value&gt;]..._&lt;suffix&gt;&lt;extension&gt;</code>.</p>
+<h3 id="tf101">TF101 <code>template-mismatch</code><a class="headerlink" href="#tf101" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The <code>tpl</code> entity does not match the template directory, or is not the first entity.</p>
+<p><em>How to fix it:</em> Start every file name with <code>tpl-&lt;label&gt;_</code>, where <code>&lt;label&gt;</code> is the template's identifier.</p>
+<h3 id="tf102">TF102 <code>unknown-entity</code><a class="headerlink" href="#tf102" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The entity is not one TemplateFlow allows.</p>
+<p><em>How to fix it:</em> Use only the entities listed in the naming conventions.</p>
+<h3 id="tf103">TF103 <code>entity-order</code><a class="headerlink" href="#tf103" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> Entities are not in the BIDS order.</p>
+<p><em>How to fix it:</em> Rename the file with its entities in the order of the naming conventions.</p>
+<h3 id="tf104">TF104 <code>duplicate-entity</code><a class="headerlink" href="#tf104" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> An entity appears more than once.</p>
+<p><em>How to fix it:</em> Keep one value per entity.</p>
+<h3 id="tf105">TF105 <code>entity-value</code><a class="headerlink" href="#tf105" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The value of the entity does not have the required format.</p>
+<p><em>How to fix it:</em> Use an integer index for <code>cohort</code>, <code>res</code>, <code>scale</code> and <code>inv</code>; <code>L</code> or <code>R</code> for <code>hemi</code>; letters and digits elsewhere.</p>
+<h3 id="tf106">TF106 <code>not-queryable</code><a class="headerlink" href="#tf106" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The Python client cannot read the value of this entity, so the file cannot be selected with it.</p>
+<p><em>How to fix it:</em> Use only letters and digits (and <code>+</code> in <code>label</code>, <code>from</code> and <code>to</code>).</p>
+<h3 id="tf107">TF107 <code>unknown-suffix</code><a class="headerlink" href="#tf107" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The suffix is not one TemplateFlow allows.</p>
+<p><em>How to fix it:</em> Use a suffix listed in the naming conventions.</p>
+<h3 id="tf108">TF108 <code>missing-suffix</code><a class="headerlink" href="#tf108" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The file name has no suffix.</p>
+<p><em>How to fix it:</em> End the name with <code>_&lt;suffix&gt;</code> before the extension.</p>
+<h3 id="tf109">TF109 <code>unknown-extension</code><a class="headerlink" href="#tf109" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The extension is not one TemplateFlow allows.</p>
+<p><em>How to fix it:</em> Use a supported format (NIfTI <code>.nii.gz</code>, GIFTI, TSV, JSON, transforms <code>.h5</code>/<code>.mat</code>/<code>.txt</code>).</p>
+<h3 id="tf110">TF110 <code>suffix-extension</code><a class="headerlink" href="#tf110" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> This suffix cannot take this extension.</p>
+<p><em>How to fix it:</em> Check the extensions allowed for the suffix in the naming conventions.</p>
+<h3 id="tf111">TF111 <code>missing-entity</code><a class="headerlink" href="#tf111" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> A required entity is missing (<code>res</code> on images; <code>mode</code> and <code>from</code> or <code>to</code> on transforms).</p>
+<p><em>How to fix it:</em> Add the entity; image grids are described under <code>res</code> in template_description.json.</p>
+<h3 id="tf112">TF112 <code>renamed-file</code><a class="headerlink" href="#tf112" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> This path is listed as an old name in <code>.renames.tsv</code> (renamed, removed or purged).</p>
+<p><em>How to fix it:</em> Use the new name, or remove the row from <code>.renames.tsv</code>.</p>
+<h3 id="tf113">TF113 <code>atlas-label</code><a class="headerlink" href="#tf113" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> The atlas label is not a name (e.g. <code>v3</code>) or does not start with a capital letter.</p>
+<p><em>How to fix it:</em> Name atlases by their name or first author and year (e.g. <code>Schaefer2018</code>).</p>
+<h3 id="tf115">TF115 <code>case-collision</code><a class="headerlink" href="#tf115" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> Two paths differ only in letter case.</p>
+<p><em>How to fix it:</em> Rename one of them; they collide on case-insensitive file systems.</p>
+<h3 id="tf116">TF116 <code>illegal-characters</code><a class="headerlink" href="#tf116" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The path has characters other than letters, digits, <code>-</code>, <code>_</code>, <code>+</code> and <code>.</code>.</p>
+<p><em>How to fix it:</em> Rename the file.</p>
+<h3 id="tf117">TF117 <code>zero-padded-index</code><a class="headerlink" href="#tf117" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> An index value (<code>res</code>, <code>cohort</code>, <code>scale</code>, <code>inv</code>) has leading zeros.</p>
+<p><em>How to fix it:</em> Write index values without zero padding (<code>res-1</code>, not <code>res-01</code>), in file names and in the <code>res</code> and <code>cohort</code> keys of template_description.json.</p>
+<h3 id="tf118">TF118 <code>redundant-entity</code><a class="headerlink" href="#tf118" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> A <code>desc</code>, <code>seg</code> or <code>label</code> tells this file apart from no other file of the template.</p>
+<p><em>How to fix it:</em> Leave the entity out and describe the file in its JSON sidecar. Masks keep <code>desc</code>, probabilistic segmentations keep <code>label</code>, and <code>desc-brain</code> and the <code>desc-tissues</code> of tissue maps are always kept.</p>
+<h2 id="layout-tf2xx">Layout (TF2xx)<a class="headerlink" href="#layout-tf2xx" title="Permanent link">&para;</a></h2>
+<h3 id="tf201">TF201 <code>unexpected-directory</code><a class="headerlink" href="#tf201" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The directory is not part of the template layout (e.g. a BIDS datatype folder).</p>
+<p><em>How to fix it:</em> Keep files at the top of the template, or in <code>cohort-&lt;index&gt;/</code>, <code>docs/</code> or <code>scripts/</code>.</p>
+<h3 id="tf202">TF202 <code>cohort-directory</code><a class="headerlink" href="#tf202" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The file's <code>cohort</code> entity and its <code>cohort-&lt;index&gt;/</code> directory disagree.</p>
+<p><em>How to fix it:</em> Files of cohort N go in <code>cohort-N/</code> and carry <code>cohort-N</code> in their name.</p>
+<h3 id="tf203">TF203 <code>unexpected-file</code><a class="headerlink" href="#tf203" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The file is not part of the template layout.</p>
+<p><em>How to fix it:</em> Remove it, or rename it following the naming conventions.</p>
+<h2 id="metadata-tf3xx">Metadata (TF3xx)<a class="headerlink" href="#metadata-tf3xx" title="Permanent link">&para;</a></h2>
+<h3 id="tf300">TF300 <code>invalid-json</code><a class="headerlink" href="#tf300" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The JSON file cannot be parsed.</p>
+<p><em>How to fix it:</em> Fix the syntax (UTF-8, no trailing commas or comments).</p>
+<h3 id="tf301">TF301 <code>description-schema</code><a class="headerlink" href="#tf301" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> template_description.json does not follow its schema.</p>
+<p><em>How to fix it:</em> See the metadata documentation for the fields and their formats.</p>
+<h3 id="tf302">TF302 <code>missing-description</code><a class="headerlink" href="#tf302" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The template has no template_description.json.</p>
+<p><em>How to fix it:</em> Add template_description.json.</p>
+<h3 id="tf309">TF309 <code>unknown-field</code><a class="headerlink" href="#tf309" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> The field is not part of template_description.json.</p>
+<p><em>How to fix it:</em> Remove it, or move it to the README.</p>
+<h3 id="tf310">TF310 <code>author-format</code><a class="headerlink" href="#tf310" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> Authors and Curators (of templates and atlases) are written "Family I" (family name, then initials).</p>
+<p><em>How to fix it:</em> For example <code>Fonov V</code>, <code>Alemán-Gómez Y</code>, <code>Bach Cuadra M</code>.</p>
+<h3 id="tf311">TF311 <code>doi-format</code><a class="headerlink" href="#tf311" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> DOIs are written as <code>https://doi.org/&lt;DOI&gt;</code> URLs.</p>
+<p><em>How to fix it:</em> Replace <code>doi:</code>, <code>dx.doi.org</code> and <code>http://</code> forms.</p>
+<h3 id="tf312">TF312 <code>rrid-format</code><a class="headerlink" href="#tf312" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> RRIDs keep their <code>RRID:</code> prefix (e.g. <code>RRID:SCR_008796</code>).</p>
+<p><em>How to fix it:</em> Add the prefix.</p>
+<h3 id="tf313">TF313 <code>species-format</code><a class="headerlink" href="#tf313" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> Species is an NCBI Taxonomy binomial (e.g. <code>Homo sapiens</code>), or a list of them.</p>
+<p><em>How to fix it:</em> Use the scientific name.</p>
+<h3 id="tf314">TF314 <code>versions</code><a class="headerlink" href="#tf314" title="Permanent link">&para;</a></h3>
+<p><strong>Error; info in legacy mode.</strong> BIDSVersion and TemplateFlowVersion must be the current ones.</p>
+<p><em>How to fix it:</em> Set <code>BIDSVersion</code> and <code>TemplateFlowVersion</code> as in the metadata documentation.</p>
+<h3 id="tf320">TF320 <code>local-path</code><a class="headerlink" href="#tf320" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> The JSON file contains a path of the author's computer.</p>
+<p><em>How to fix it:</em> Replace it with a path relative to the template, or remove it.</p>
+<h3 id="tf321">TF321 <code>entity-key</code><a class="headerlink" href="#tf321" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> A key of the JSON sidecar is the name of an entity (<code>hemi</code>, <code>label</code>, <code>desc</code>, ...): the client indexes it as metadata of every file the sidecar applies to, so queries that set that entity to <code>None</code> miss them.</p>
+<p><em>How to fix it:</em> Rename the key, and the table column it describes (e.g. <code>hemisphere</code> for <code>hemi</code>).</p>
+<h3 id="tf330">TF330 <code>resolution-mismatch</code><a class="headerlink" href="#tf330" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The <code>res</code> values of file names and the <code>res</code> block of template_description.json disagree.</p>
+<p><em>How to fix it:</em> Describe every <code>res-&lt;index&gt;</code> of the file names under <code>res</code>, and nothing else.</p>
+<h3 id="tf332">TF332 <code>cohort-mismatch</code><a class="headerlink" href="#tf332" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The cohorts of file names and the <code>cohort</code> block of template_description.json disagree.</p>
+<p><em>How to fix it:</em> Describe every <code>cohort-&lt;index&gt;</code> of the file names under <code>cohort</code>, and nothing else.</p>
+<h3 id="tf340">TF340 <code>missing-readme</code><a class="headerlink" href="#tf340" title="Permanent link">&para;</a></h3>
+<p><strong>Error; info in legacy mode.</strong> The template has no README.md (methods summary).</p>
+<p><em>How to fix it:</em> Describe how the template was built and from whom (sample size, cohorts, methods).</p>
+<h3 id="tf341">TF341 <code>readme-stub</code><a class="headerlink" href="#tf341" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> README.md is too short to be a methods summary.</p>
+<p><em>How to fix it:</em> Describe how the template was built and from whom (sample size, cohorts, methods).</p>
+<h3 id="tf342">TF342 <code>tf-uri</code><a class="headerlink" href="#tf342" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> A TemplateFlow URI of a Markdown page is malformed. <code>tf::&lt;path&gt;</code> names a file of the Archive by its path from the Archive's root, <code>tf:&lt;label&gt;:&lt;path&gt;</code> a file of <code>tpl-&lt;label&gt;</code>; the path is relative (no leading slash, no <code>..</code>).</p>
+<p><em>How to fix it:</em> Write the path relative to the Archive's root, as in <code>tf::docs/atlases/Schaefer2018.md</code>.</p>
+<h2 id="lookup-tables-tf4xx">Lookup tables (TF4xx)<a class="headerlink" href="#lookup-tables-tf4xx" title="Permanent link">&para;</a></h2>
+<h3 id="tf401">TF401 <code>missing-lookup</code><a class="headerlink" href="#tf401" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The segmentation has no lookup table (<code>_dseg.tsv</code> or <code>_probseg.tsv</code>) that applies to it.</p>
+<p><em>How to fix it:</em> Add a TSV with the same entities (except <code>res</code>, <code>den</code> and <code>hemi</code>) and the columns <code>index</code> and <code>name</code>.</p>
+<h3 id="tf402">TF402 <code>lookup-columns</code><a class="headerlink" href="#tf402" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The lookup table does not have the BIDS columns (<code>index</code>, <code>name</code>; optional <code>abbreviation</code>, <code>color</code>, <code>mapping</code>).</p>
+<p><em>How to fix it:</em> Rename the columns; other columns need a description in the table's JSON sidecar.</p>
+<h3 id="tf403">TF403 <code>lookup-index</code><a class="headerlink" href="#tf403" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The <code>index</code> column must hold unique non-negative integers.</p>
+<p><em>How to fix it:</em> Fix the values of <code>index</code>.</p>
+<h3 id="tf404">TF404 <code>lookup-color</code><a class="headerlink" href="#tf404" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The <code>color</code> column holds hexadecimal colors (<code>#RRGGBB</code>).</p>
+<p><em>How to fix it:</em> Convert the colors.</p>
+<h3 id="tf405">TF405 <code>lookup-mapping</code><a class="headerlink" href="#tf405" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The <code>mapping</code> column holds integers of the BIDS standard labels.</p>
+<p><em>How to fix it:</em> Fix the values of <code>mapping</code>.</p>
+<h3 id="tf406">TF406 <code>tsv-format</code><a class="headerlink" href="#tf406" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The TSV file is malformed (encoding, line endings, separators or empty cells).</p>
+<p><em>How to fix it:</em> Use UTF-8 without BOM, LF line endings, tabs between columns, and <code>n/a</code> for missing values.</p>
+<h3 id="tf407">TF407 <code>probseg-lookup</code><a class="headerlink" href="#tf407" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> A probabilistic segmentation without a <code>label</code> entity holds several classes (4D) and needs a <code>_probseg.tsv</code>, one row per volume, in volume order.</p>
+<p><em>How to fix it:</em> Add a <code>_probseg.tsv</code> with the same entities; a file with one class is named <code>label-&lt;class&gt;</code>.</p>
+<h3 id="tf408">TF408 <code>undocumented-columns</code><a class="headerlink" href="#tf408" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> The table has columns that are not described in a JSON sidecar.</p>
+<p><em>How to fix it:</em> Describe each extra column in the sidecar: <code>{"&lt;column&gt;": {"Description": "..."}}</code>.</p>
+<h3 id="tf410">TF410 <code>cohorts-table</code><a class="headerlink" href="#tf410" title="Permanent link">&para;</a></h3>
+<p><strong>Error; info in legacy mode.</strong> The cohorts table is missing or does not match template_description.json.</p>
+<p><em>How to fix it:</em> Run <code>tfmgr generate cohorts</code>.</p>
+<h2 id="licenses-tf5xx">Licenses (TF5xx)<a class="headerlink" href="#licenses-tf5xx" title="Permanent link">&para;</a></h2>
+<h3 id="tf501">TF501 <code>missing-license</code><a class="headerlink" href="#tf501" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> template_description.json has no <code>License</code>.</p>
+<p><em>How to fix it:</em> Add the SPDX identifier of the license (e.g. <code>CC-BY-4.0</code>).</p>
+<h3 id="tf502">TF502 <code>spdx-expression</code><a class="headerlink" href="#tf502" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The license is not a valid SPDX expression.</p>
+<p><em>How to fix it:</em> Use SPDX identifiers (https://spdx.org/licenses/), or <code>LicenseRef-&lt;Name&gt;</code> for custom terms.</p>
+<h3 id="tf503">TF503 <code>deprecated-license-id</code><a class="headerlink" href="#tf503" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The SPDX identifier is deprecated.</p>
+<p><em>How to fix it:</em> Use the current identifier (e.g. <code>GPL-2.0-only</code> instead of <code>GPL-2.0</code>).</p>
+<h3 id="tf504">TF504 <code>missing-license-file</code><a class="headerlink" href="#tf504" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The template has no LICENSE file.</p>
+<p><em>How to fix it:</em> Add the license text as LICENSE.</p>
+<h3 id="tf505">TF505 <code>license-header</code><a class="headerlink" href="#tf505" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> The first line of LICENSE must be <code>SPDX-License-Identifier:</code> followed by the template's <code>License</code>.</p>
+<p><em>How to fix it:</em> Add or fix the header line.</p>
+<h3 id="tf506">TF506 <code>missing-license-text</code><a class="headerlink" href="#tf506" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> A license used by part of the template has no text in <code>docs/licenses/</code>, and the Archive does not hold it (a <code>LicenseRef-</code> license, or one whose text names its copyright holder, such as MIT or BSD-3-Clause).</p>
+<p><em>How to fix it:</em> Add <code>docs/licenses/&lt;id&gt;.txt</code>. The Archive holds the texts of the other licenses of the SPDX License List (TF805).</p>
+<h3 id="tf507">TF507 <code>unused-license-text</code><a class="headerlink" href="#tf507" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> A license text in <code>docs/licenses/</code> is not used by any file, or the Archive holds it (<code>tf::docs/licenses/&lt;id&gt;.txt</code>; SPDX-listed licenses whose text names no copyright holder).</p>
+<p><em>How to fix it:</em> Remove it.</p>
+<h3 id="tf508">TF508 <code>license-not-for-data</code><a class="headerlink" href="#tf508" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> Software licenses (GPL, LGPL, AGPL) don't fit image data; TemplateFlow does not redistribute data under them.</p>
+<p><em>How to fix it:</em> Ask the authors to release the data under an open data license (e.g. CC-BY-4.0, CC0-1.0).</p>
+<h2 id="atlases-tf6xx">Atlases (TF6xx)<a class="headerlink" href="#atlases-tf6xx" title="Permanent link">&para;</a></h2>
+<h3 id="tf601">TF601 <code>missing-atlases-table</code><a class="headerlink" href="#tf601" title="Permanent link">&para;</a></h3>
+<p><strong>Error; info in legacy mode.</strong> The template has atlases but no atlases table (<code>tpl-&lt;label&gt;_atlases.tsv</code>).</p>
+<p><em>How to fix it:</em> Describe each atlas in the table (atlas_id, name, license, ...).</p>
+<h3 id="tf602">TF602 <code>atlas-not-described</code><a class="headerlink" href="#tf602" title="Permanent link">&para;</a></h3>
+<p><strong>Error; info in legacy mode.</strong> An atlas used in file names has no row in the atlases table.</p>
+<p><em>How to fix it:</em> Add a row for it.</p>
+<h3 id="tf603">TF603 <code>atlas-without-files</code><a class="headerlink" href="#tf603" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> A row of the atlases table matches no file.</p>
+<p><em>How to fix it:</em> Remove the row, or fix its <code>atlas_id</code>.</p>
+<h3 id="tf604">TF604 <code>atlases-columns</code><a class="headerlink" href="#tf604" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The atlases table has missing or malformed columns.</p>
+<p><em>How to fix it:</em> See the metadata documentation for the columns and their formats.</p>
+<h3 id="tf605">TF605 <code>atlas-license</code><a class="headerlink" href="#tf605" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The license of an atlas is not a valid SPDX expression.</p>
+<p><em>How to fix it:</em> Use SPDX identifiers, or <code>LicenseRef-&lt;Name&gt;</code> for custom terms.</p>
+<h3 id="tf606">TF606 <code>atlas-readme</code><a class="headerlink" href="#tf606" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The <code>readme</code> of an atlas does not point to an existing file in <code>docs/atlases/</code>.</p>
+<p><em>How to fix it:</em> Add the file or fix the path.</p>
+<h3 id="tf607">TF607 <code>atlas-description</code><a class="headerlink" href="#tf607" title="Permanent link">&para;</a></h3>
+<p><strong>Error; info in legacy mode.</strong> The atlas description (<code>atlas-&lt;label&gt;_description.json</code>) is missing or does not match the atlases table.</p>
+<p><em>How to fix it:</em> Run <code>tfmgr generate atlases</code>.</p>
+<h3 id="tf608">TF608 <code>sidecar-atlas-fields</code><a class="headerlink" href="#tf608" title="Permanent link">&para;</a></h3>
+<p><strong>Error; info in legacy mode.</strong> A JSON sidecar repeats atlas-level fields that belong in the atlases table.</p>
+<p><em>How to fix it:</em> Move the fields to the atlases table (long texts to <code>docs/atlases/&lt;label&gt;.md</code>).</p>
+<h3 id="tf609">TF609 <code>orphan-atlas-page</code><a class="headerlink" href="#tf609" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> A page in <code>docs/atlases/</code> is the <code>readme</code> of no atlas in the atlases table.</p>
+<p><em>How to fix it:</em> Point the <code>readme</code> of its atlas to it, or remove it.</p>
+<h2 id="image-content-tf7xx">Image content (TF7xx)<a class="headerlink" href="#image-content-tf7xx" title="Permanent link">&para;</a></h2>
+<h3 id="tf700">TF700 <code>content-unavailable</code><a class="headerlink" href="#tf700" title="Permanent link">&para;</a></h3>
+<p><strong>Info.</strong> Image content was not checked (nibabel is not installed).</p>
+<p><em>How to fix it:</em> Install <code>tfmanager[content]</code>.</p>
+<h3 id="tf701">TF701 <code>grid-mismatch</code><a class="headerlink" href="#tf701" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The image's voxel size, shape or origin disagree with its <code>res</code> block.</p>
+<p><em>How to fix it:</em> Fix template_description.json, or the image header.</p>
+<h3 id="tf702">TF702 <code>image-orientation</code><a class="headerlink" href="#tf702" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> The image has no valid sform/qform code, or the two disagree.</p>
+<p><em>How to fix it:</em> Set the sform and qform of the image consistently (<code>tfmgr sanitize --fix-unsafe</code> sets the qform to the sform).</p>
+<h3 id="tf703">TF703 <code>probseg-range</code><a class="headerlink" href="#tf703" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> A probabilistic segmentation has values outside [0, 1].</p>
+<p><em>How to fix it:</em> Rescale the probabilities (<code>tfmgr sanitize --fix-unsafe</code> clips them below 0 and divides them by their maximum).</p>
+<h3 id="tf704">TF704 <code>dseg-values</code><a class="headerlink" href="#tf704" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> A discrete segmentation has non-integer values.</p>
+<p><em>How to fix it:</em> Store labels as integers.</p>
+<h3 id="tf705">TF705 <code>dseg-labels</code><a class="headerlink" href="#tf705" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> Labels in the image and rows of its lookup table disagree.</p>
+<p><em>How to fix it:</em> Add the missing rows, or remove the labels that do not exist.</p>
+<h3 id="tf706">TF706 <code>probseg-volumes</code><a class="headerlink" href="#tf706" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The number of volumes of a 4D probabilistic segmentation and the rows of its table disagree.</p>
+<p><em>How to fix it:</em> Give the table one row per volume, in volume order.</p>
+<h3 id="tf707">TF707 <code>not-ras</code><a class="headerlink" href="#tf707" title="Permanent link">&para;</a></h3>
+<p><strong>Warning; info in legacy mode.</strong> The image's voxel axes are not in RAS order.</p>
+<p><em>How to fix it:</em> Reorient the image to RAS (<code>tfmgr sanitize --fix</code>); world coordinates do not change.</p>
+<h3 id="tf708">TF708 <code>oblique</code><a class="headerlink" href="#tf708" title="Permanent link">&para;</a></h3>
+<p><strong>Warning; info in legacy mode.</strong> The image's axes are rotated with respect to the world axes.</p>
+<p><em>How to fix it:</em> Remove the rotation (<code>tfmgr sanitize --fix-unsafe</code>), which keeps the world center of the image but moves its corners.</p>
+<h3 id="tf709">TF709 <code>storage-dtype</code><a class="headerlink" href="#tf709" title="Permanent link">&para;</a></h3>
+<p><strong>Warning; info in legacy mode.</strong> An anatomical image is stored with a wider data type than its values need.</p>
+<p><em>How to fix it:</em> Store the image as int16 (<code>tfmgr sanitize --fix</code>; with <code>--fix-unsafe</code>, floating-point images become int16 with a slope and intercept, which rounds their values). Segmentations and masks follow TF715.</p>
+<h3 id="tf710">TF710 <code>image-units</code><a class="headerlink" href="#tf710" title="Permanent link">&para;</a></h3>
+<p><strong>Warning; info in legacy mode.</strong> The image's spatial units are not millimeters.</p>
+<p><em>How to fix it:</em> Set the units to mm when they are unset (<code>tfmgr sanitize --fix</code>); other units need the image to be rescaled by its authors.</p>
+<h3 id="tf711">TF711 <code>unreadable-image</code><a class="headerlink" href="#tf711" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The image cannot be read (empty, truncated, or not a NIfTI file).</p>
+<p><em>How to fix it:</em> Replace the file with a valid NIfTI image.</p>
+<h3 id="tf712">TF712 <code>constant-image</code><a class="headerlink" href="#tf712" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> Every voxel of the image has the same value, so the image holds no data.</p>
+<p><em>How to fix it:</em> Write the image again from its source; casting scaled values to an integer type can set every voxel to 0.</p>
+<h3 id="tf713">TF713 <code>type-limits</code><a class="headerlink" href="#tf713" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> Voxels of an unscaled integer image sit at the limits of its data type, where values that overflowed wrap and missing values (NaN) cast to an integer land.</p>
+<p><em>How to fix it:</em> Write the image again from its source, as int16 with a scaling slope (scl_slope) or as float32.</p>
+<h3 id="tf714">TF714 <code>few-levels</code><a class="headerlink" href="#tf714" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> An anatomical image has fewer than 128 distinct values, or fewer than 300 spread over a range of at least twice their number, as when values are truncated to whole numbers.</p>
+<p><em>How to fix it:</em> Write the image again from its source, as int16 with a scaling slope (scl_slope) or as float32.</p>
+<h3 id="tf715">TF715 <code>label-storage</code><a class="headerlink" href="#tf715" title="Permanent link">&para;</a></h3>
+<p><strong>Warning; info in legacy mode.</strong> A discrete segmentation is not stored as int16, or a mask as uint8, without scaling (scl_slope 0, 1 or NaN and scl_inter 0).</p>
+<p><em>How to fix it:</em> Store segmentations (dseg) as int16 and masks as uint8, without scaling (<code>tfmgr sanitize --fix</code>; scaled labels that read off whole numbers are rounded only with <code>--fix-unsafe</code>).</p>
+<h3 id="tf716">TF716 <code>label-gifti-type</code><a class="headerlink" href="#tf716" title="Permanent link">&para;</a></h3>
+<p><strong>Warning; info in legacy mode.</strong> A GIFTI label file (<code>.label.gii</code>) has a DataArray that is not stored as labels of type NIFTI_TYPE_INT32 (Intent NIFTI_INTENT_LABEL), as the GIFTI 1.0 format sets for label files (section 13.3).</p>
+<p><em>How to fix it:</em> Store each DataArray of the file with Intent NIFTI_INTENT_LABEL and DataType NIFTI_TYPE_INT32, with the same values, and name them in the label table.</p>
+<h2 id="archive-tf8xx">Archive (TF8xx)<a class="headerlink" href="#archive-tf8xx" title="Permanent link">&para;</a></h2>
+<h3 id="tf801">TF801 <code>templates-table</code><a class="headerlink" href="#tf801" title="Permanent link">&para;</a></h3>
+<p><strong>Error; info in legacy mode.</strong> templates.tsv is missing or out of date.</p>
+<p><em>How to fix it:</em> Run <code>tfmgr generate templates</code>.</p>
+<h3 id="tf802">TF802 <code>submodules</code><a class="headerlink" href="#tf802" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The template directories and the registered subdatasets (.gitmodules) disagree.</p>
+<p><em>How to fix it:</em> Register every template as a subdataset.</p>
+<h3 id="tf803">TF803 <code>transform-target</code><a class="headerlink" href="#tf803" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> A transform refers to a template (or cohort) that is not in the Archive.</p>
+<p><em>How to fix it:</em> Check the <code>from</code>/<code>to</code> entity.</p>
+<h3 id="tf804">TF804 <code>renames-table</code><a class="headerlink" href="#tf804" title="Permanent link">&para;</a></h3>
+<p><strong>Error.</strong> The renames table is inconsistent (old paths still present, new paths missing, duplicates).</p>
+<p><em>How to fix it:</em> Fix the template's <code>.renames.tsv</code>: columns <code>old_path</code> and <code>new_path</code>, where <code>new_path</code> is the current path, <code>n/a</code> (removed, still served) or <code>purge</code> (removed from S3).</p>
+<h3 id="tf805">TF805 <code>global-license-text</code><a class="headerlink" href="#tf805" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> A license on the SPDX License List whose text names no copyright holder, used by part of a template, has no text in the Archive's <code>docs/licenses/</code>.</p>
+<p><em>How to fix it:</em> Add <code>docs/licenses/&lt;SPDX id&gt;.txt</code> at the root of the Archive (templates hold the texts of <code>LicenseRef-</code> licenses and of those that name their holder).</p>
+<h3 id="tf806">TF806 <code>unused-global-license-text</code><a class="headerlink" href="#tf806" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> A text in the Archive's <code>docs/licenses/</code> is not used by part of any template, or belongs to a template (a <code>LicenseRef-</code> license, or one whose text names its copyright holder).</p>
+<p><em>How to fix it:</em> Remove it, or move it to the <code>docs/licenses/</code> of the template that uses it.</p>
+<h3 id="tf807">TF807 <code>tf-uri-target</code><a class="headerlink" href="#tf807" title="Permanent link">&para;</a></h3>
+<p><strong>Error; warning in legacy mode.</strong> A TemplateFlow URI of a template's Markdown page names no file of the Archive.</p>
+<p><em>How to fix it:</em> Point it to an existing file (<code>tf::&lt;path from the Archive's root&gt;</code>), or add the file.</p>
+<h3 id="tf808">TF808 <code>global-atlas-page</code><a class="headerlink" href="#tf808" title="Permanent link">&para;</a></h3>
+<p><strong>Warning.</strong> A page of the Archive's <code>docs/atlases/</code> describes an atlas that fewer than two templates hold, or no template page points to it (<code>tf::docs/atlases/&lt;label&gt;.md</code>).</p>
+<p><em>How to fix it:</em> Keep in the Archive's <code>docs/atlases/</code> the descriptions of atlases that two or more templates hold, and point to them from each template's <code>docs/atlases/&lt;label&gt;.md</code>; move the others into their template.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 - The NiPreps developers
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
