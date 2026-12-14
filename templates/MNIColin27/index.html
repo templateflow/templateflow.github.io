@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/MNIColin27.json"
+     data-tfg-pages="{&#34;atlases&#34;:{},&#34;licenses&#34;:{}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,6 +760,7 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">MNIColin27</h1>
+        <span class="tfg-version" title="File names and metadata follow TemplateFlow 2.0">TemplateFlow 2.0</span>
       </div>
       <p class="tfg-head__name">Colin 27 Average Brain, Stereotaxic Registration Model</p>
     </div>
@@ -732,7 +827,7 @@ T1w<span class="tfg-sep">&middot;</span>1 mm    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>8 &middot; 23.9 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>8 &middot; 12.0 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -743,17 +838,17 @@ T1w<span class="tfg-sep">&middot;</span>1 mm    </li>
 
   <nav class="tfg-tabs" aria-label="Sections">
     <a href="#overview">Overview</a>
-    <a href="#publications">Publications</a>
+<a href="#about">About</a>    <a href="#publications">Publications</a>
     <a href="#get-it">Get it</a>
   </nav>
 
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Holmes CJ, Hoge R, Collins DL, Woods R, Toga AW, Evans AC</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Holmes CJ, Hoge R, Collins DL, Woods R, Toga AW, Evans AC</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt id="license">License</dt>
       <dd>
         <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
-<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;LicenseRef-HPND-MNI&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -799,16 +894,89 @@ Populated contents after NIfTI sanitizing by the TF Manager.
     </details>
   </section>
 
+  <section id="about" class="tfg-section">
+    <h2>About this template</h2>
+    <div class="tfg-md"><p>An average of 27 T1-weighted MRI scans of one individual, registered linearly to the stereotaxic
+space of the MNI305 average and averaged at the Montreal Neurological Institute (MNI) by
+Holmes et al. (1998). This is the original version of 1998 (<code>colin27_t1_tal_lin</code>,
+https://nist.mni.mcgill.ca/colin-27-average-brain/), not the high-resolution version of 2008.
+According to the MNI, the average was meant as the substrate of a parcellation for ANIMAL
+segmentation (Collins et al., 1995), not as a stereotaxic template; its signal-to-noise ratio and
+anatomical detail made it a widely used one, although a single brain does not capture the
+anatomical variability of a population.</p>
+<h3>Participant</h3>
+<p>One individual (CJH), scanned 27 times with a T1-weighted gradient echo sequence (TR 18 ms,
+TE 10 ms, flip angle 30°; Collins et al., 1998): 7 at a resolution of 0.78 mm and 20 at 1 mm
+(Holmes et al., 1998).</p>
+<h3>Methods</h3>
+<p>Each scan was registered linearly to stereotaxic space with <code>mritotal</code> (Collins et al., 1994),
+resampled on a 1 mm grid and averaged with the others. That first average was the target of a
+second registration of each original scan, which removed the small variability of mapping one
+individual to a multi-subject average, and the scans were averaged again
+(https://nist.mni.mcgill.ca/colin-27-average-brain/). Averaging 27 scans was expected to raise the
+signal-to-noise ratio about 5.2 times (Holmes et al., 1998). The average covers the head from the
+top of the scalp to the foramen magnum, and it is the anatomical model of the MNI's digital brain
+phantom (Collins et al., 1998).</p>
+<h3>Files</h3>
+<p>The files come from the MNI's NIfTI distribution of the 1998 version
+(<code>mni_colin27_1998_nifti.zip</code>). The masks are the MNI's, stored as uint8. The T1w is stored as
+int16 with a scaling slope (<code>scl_slope</code> 294.39, <code>scl_inter</code> 0; <code>scripts/rescale_t1w.py</code>), so it
+reads as the MNI's values, 0 to 9,646,290, within about 147 (1.5e-5 of the maximum). The NIfTI
+sform and qform codes of all three files are 4. The T1w added to TemplateFlow in January 2022 had
+int16 values that had overflowed; it was replaced in April 2022 by a copy rescaled so that its
+99.9th percentile was 10000, and in December 2026 by this one.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>res-1</code> <code>T1w</code></td>
+<td>The average, at 1 mm (181 × 217 × 181 voxels)</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>desc-brain_mask</code></td>
+<td>Brain mask</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>desc-head_mask</code></td>
+<td>Head mask</td>
+</tr>
+</tbody>
+</table>
+<h3>License</h3>
+<p>The template is distributed under the MNI's copyright notice (<code>LicenseRef-HPND-MNI</code>, in <code>LICENSE</code>).</p>
+<h3>References</h3>
+<ul>
+<li>Collins DL, Neelin P, Peters TM, Evans AC (1994). Automatic 3D intersubject registration of MR
+  volumetric data in standardized Talairach space. J Comput Assist Tomogr 18(2):192-205.
+  https://doi.org/10.1097/00004728-199403000-00005</li>
+<li>Collins DL, Holmes CJ, Peters TM, Evans AC (1995). Automatic 3-D model-based neuroanatomical
+  segmentation. Hum Brain Mapp 3(3):190-208. https://doi.org/10.1002/hbm.460030304</li>
+<li>Collins DL, Zijdenbos AP, Kollokian V, Sled JG, Kabani NJ, Holmes CJ, Evans AC (1998). Design
+  and construction of a realistic digital brain phantom. IEEE Trans Med Imaging 17(3):463-468.
+  https://doi.org/10.1109/42.712135</li>
+<li>Holmes CJ, Hoge R, Collins DL, Woods R, Toga AW, Evans AC (1998). Enhancement of MR images
+  using registration for signal averaging. J Comput Assist Tomogr 22(2):324-333.
+  https://doi.org/10.1097/00004728-199803000-00032</li>
+</ul></div>
+    <p class="tfg-muted">From the template's README.md.</p>
+  </section>
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Holmes CJ, Hoge R, Collins L, Woods R, Toga AW, Evans AC (1998). Enhancement of MR Images Using Registration for Signal Averaging. Journal of Computer Assisted Tomography, 22(2), 324-333.        <a href="https://doi.org/10.1097/00004728-199803000-00032" rel="noopener">doi:10.1097/00004728-199803000-00032</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Holmes_1998, title={Enhancement of MR Images Using Registration for Signal Averaging}, volume={22}, ISSN={0363-8715}, url={https://doi.org/10.1097/00004728-199803000-00032}, DOI={10.1097/00004728-199803000-00032}, number={2}, journal={Journal of Computer Assisted Tomography}, publisher={Ovid Technologies (Wolters Kluwer Health)}, author={Holmes, Colin J. and Hoge, Rick and Collins, Louis and Woods, Roger and Toga, Arthur W. and Evans, Alan C.}, year={1998}, month=Mar, pages={324–333} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
-    <h3>Links</h3>
-    <ul class="tfg-links">
-<li><a href="https://www.bic.mni.mcgill.ca/ServicesAtlases/Colin27" rel="noopener">https://www.bic.mni.mcgill.ca/ServicesAtlases/Colin27</a></li>    </ul>
+  <li>
+Holmes CJ, Hoge R, Collins L, Woods R, Toga AW, Evans AC (1998). Enhancement of MR Images Using Registration for Signal Averaging. Journal of Computer Assisted Tomography, 22(2), 324-333.    <a href="https://doi.org/10.1097/00004728-199803000-00032" rel="noopener">doi:10.1097/00004728-199803000-00032</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Holmes_1998, title={Enhancement of MR Images Using Registration for Signal Averaging}, volume={22}, ISSN={0363-8715}, url={https://doi.org/10.1097/00004728-199803000-00032}, DOI={10.1097/00004728-199803000-00032}, number={2}, journal={Journal of Computer Assisted Tomography}, publisher={Ovid Technologies (Wolters Kluwer Health)}, author={Holmes, Colin J. and Hoge, Rick and Collins, Louis and Woods, Roger and Toga, Arthur W. and Evans, Alan C.}, year={1998}, month=Mar, pages={324–333} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="https://www.bic.mni.mcgill.ca/ServicesAtlases/Colin27" rel="noopener">https://www.bic.mni.mcgill.ca/ServicesAtlases/Colin27</a></li></ul>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -825,32 +993,68 @@ Holmes CJ, Hoge R, Collins L, Woods R, Toga AW, Evans AC (1998). Enhancement of 
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of MNIColin27
 tflow.ls(&#39;MNIColin27&#39;)
+
 # Download the image shown in the viewer
-tflow.get(&#39;MNIColin27&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+tflow.get(&#39;MNIColin27&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNIColin27&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of MNIColin27
 tflow.ls(&#39;MNIColin27&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNIColin27&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNIColin27&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (3 files of MNIColin27 had another name): their snippets use those names.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of MNIColin27
+tflow.ls(&#39;MNIColin27&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MNIColin27&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNIColin27&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of MNIColin27
+tflow.ls(&#39;MNIColin27&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNIColin27&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNIColin27&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
     <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-MNIColin27
-datalad get tpl-MNIColin27/tpl-MNIColin27_T1w.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
+datalad get tpl-MNIColin27/tpl-MNIColin27_res-1_T1w.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-MNIColin27
-datalad get tpl-MNIColin27/tpl-MNIColin27_T1w.nii.gz</code></pre></div>
+datalad get tpl-MNIColin27/tpl-MNIColin27_res-1_T1w.nii.gz</code></pre></div>
   </section>
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>
@@ -950,7 +1154,7 @@ use or misuse of this software package.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

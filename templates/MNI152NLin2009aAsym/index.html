@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/MNI152NLin2009aAsym.json"
+     data-tfg-pages="{&#34;atlases&#34;:{},&#34;licenses&#34;:{}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,6 +760,7 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">MNI152NLin2009aAsym</h1>
+        <span class="tfg-version" title="File names and metadata follow TemplateFlow 2.0">TemplateFlow 2.0</span>
       </div>
       <p class="tfg-head__name">ICBM 152 Nonlinear Asymmetrical template version 2009a</p>
     </div>
@@ -687,7 +782,7 @@
   <ul class="tfg-facts">
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
-T1w, T2w<span class="tfg-sep">&middot;</span>1 mm, 4 mm    </li>
+T1w, T2w, PDw<span class="tfg-sep">&middot;</span>1 mm, 4 mm    </li>
 <li><a href="https://scicrunch.org/resolver/RRID:SCR_008796" rel="noopener">RRID:SCR_008796</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-09T12:17:29+01:00">2026-12-09</time></li>  </ul>
 
   <div class="tfg-workspace">
@@ -743,17 +838,17 @@ T1w, T2w<span class="tfg-sep">&middot;</span>1 mm, 4 mm    </li>
 
   <nav class="tfg-tabs" aria-label="Sections">
     <a href="#overview">Overview</a>
-    <a href="#publications">Publications</a>
+<a href="#about">About</a>    <a href="#publications">Publications</a>
     <a href="#get-it">Get it</a>
   </nav>
 
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt id="license">License</dt>
       <dd>
         <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
-<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;LicenseRef-HPND-MNI&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -816,19 +911,141 @@ Populated contents after NIfTI sanitizing by the TF Manager.
     </details>
   </section>
 
+  <section id="about" class="tfg-section">
+    <h2>About this template</h2>
+    <div class="tfg-md"><p>An unbiased average of the T1-weighted, T2-weighted and PD-weighted MRI scans of 152 young adults
+from the International Consortium for Brain Mapping (ICBM), built at the Montreal Neurological
+Institute (MNI) by Fonov et al. (2009, 2011).
+It is one of six ICBM 2009 nonlinear templates that the MNI distributes
+(https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/).
+All six describe the same anatomy and differ in sampling and preprocessing:
+the 2009a versions were corrected for intensity non-uniformity with N3 version 1.10.1
+(the 2009c versions with version 1.11), and their 1 mm grid differs from that of the 2009c
+versions.
+This template is asymmetric: it keeps the average differences between the left and right
+hemispheres. Fonov et al. (2011) recommend asymmetric templates as registration targets for
+studies whose main goal is not to compare the two sides.</p>
+<h3>Participants</h3>
+<p>152 healthy young adults (86 men, 66 women), aged 18 to 44 years (mean 25.0, SD 4.9),
+scanned on a Philips 1.5 T Gyroscan at the MNI as part of the ICBM project
+(Mazziotta et al., 1995). These are the subjects of the linear ICBM152 template.
+The histories recorded in the MNI's files of this template show that its T2w, PDw and tissue
+probability maps average 150 of them (identifiers 00124 and 00125 are absent); the files do
+not record the inputs of the T1w average.</p>
+<ul>
+<li>T1w: spoiled gradient echo, sagittal, 140 contiguous 1 mm slices,
+  TR 18 ms, TE 10 ms, flip angle 30°.</li>
+<li>PDw and T2w: dual-contrast fast spin echo, axial, TR 3300 ms, TE 34 ms and 120 ms,
+  2 mm slices.</li>
+</ul>
+<h3>Methods</h3>
+<p>Each scan was corrected for intensity non-uniformity (N3; Sled et al., 1998),
+its intensities scaled linearly to the range of the ICBM152 template,
+registered linearly (nine parameters) to the ICBM152 stereotaxic space with <code>mritotal</code>
+(Collins et al., 1994), and brain-masked with BET (Smith, 2002).</p>
+<p>The T1w average was then built iteratively, starting from the linear ICBM152 template:
+at each iteration, every scan was registered nonlinearly to the current average with ANIMAL
+(Collins et al., 1995), and a new average was computed from the registered scans,
+with registrations at finer scales as the iterations went on (20 iterations until convergence).</p>
+<p>The T2w, PDw and tissue probability maps were averaged with the deformations estimated on the
+T1w scans. The tissue probability maps (CSF, GM, WM) come from a genetic tissue classification
+of each T1w scan (Tohka et al., 2007), followed by a partial volume estimation that used the three
+contrasts (Tohka et al., 2004).</p>
+<p>The MNI also distributes three masks, which no paper describes; the histories recorded in its
+files show how they were made. The brain mask is an average of brain masks after the 20th
+iteration, thresholded at 0.5. The eye mask is the eye mask of the MNI's 6th generation
+symmetric average (MNI152NLin6Sym in TemplateFlow) without the voxels inside this template's
+brain mask: it covers the orbits, the face and the air around them at the lower front of the
+head, not only the eyes. The face mask was resampled in 2006 from an earlier face mask of the MNI
+onto a 4 mm grid that reaches below and in front of the template's image.</p>
+<h3>Files</h3>
+<p>The files come from the MNI's NIfTI distribution (<code>mni_icbm152_nlin_asym_09a_nifti.zip</code>), in RAS
+orientation, with their coordinates labelled as MNI152 space (NIfTI sform and qform codes 4).
+The T1w, T2w and PDw images are stored as int16 with a scaling slope (<code>scl_slope</code> about 0.003,
+<code>scl_inter</code> 0; <code>scripts/rescale_intensities.py</code>), so they read as the MNI's values within 0.0017.
+The tissue probability maps keep the MNI's stored integers and scaling
+(<code>scripts/copy_probsegs.py</code>), and the masks are stored as uint8. The eye mask is the MNI's,
+copied onto the grid of the other images with zeros around it (<code>scripts/pad_eye_mask.py</code>).
+The copies of the T1w, T2w and PDw added to TemplateFlow in March 2022 held the MNI's values
+rescaled so that their 99.9th percentile was 10000, rounded to whole numbers; they were replaced
+in December 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>res-1</code> <code>T1w</code>, <code>T2w</code>, <code>PDw</code></td>
+<td>The averages, at 1 mm (197 × 233 × 189 voxels)</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>label-{CSF,GM,WM}_probseg</code></td>
+<td>Tissue probability maps</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>desc-brain_mask</code></td>
+<td>Brain mask</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>desc-eye_mask</code></td>
+<td>Eye mask: 1 over the orbits, the face and the air around them, in a box at the front of the head (y from -4 mm), and 0 elsewhere</td>
+</tr>
+<tr>
+<td><code>res-4</code> <code>desc-face_mask</code></td>
+<td>Face mask, on the 4 mm grid the MNI distributes it on (46 × 32 × 59 voxels); about three quarters of its ones lie outside the field of view of the other images</td>
+</tr>
+</tbody>
+</table>
+<h3>License</h3>
+<p>The template is distributed under the MNI's copyright notice (<code>LicenseRef-HPND-MNI</code>, in <code>LICENSE</code>).</p>
+<h3>References</h3>
+<ul>
+<li>Collins DL, Neelin P, Peters TM, Evans AC (1994). Automatic 3D intersubject registration of MR
+  volumetric data in standardized Talairach space. J Comput Assist Tomogr 18(2):192-205.
+  https://doi.org/10.1097/00004728-199403000-00005</li>
+<li>Collins DL, Holmes CJ, Peters TM, Evans AC (1995). Automatic 3-D model-based neuroanatomical
+  segmentation. Hum Brain Mapp 3(3):190-208. https://doi.org/10.1002/hbm.460030304</li>
+<li>Fonov VS, Evans AC, McKinstry RC, Almli CR, Collins DL (2009). Unbiased nonlinear average
+  age-appropriate brain templates from birth to adulthood. NeuroImage 47(S1):S102.
+  https://doi.org/10.1016/S1053-8119(09)70884-5</li>
+<li>Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL (2011). Unbiased average
+  age-appropriate atlases for pediatric studies. NeuroImage 54(1):313-327.
+  https://doi.org/10.1016/j.neuroimage.2010.07.033</li>
+<li>Mazziotta JC, Toga AW, Evans A, Fox P, Lancaster J (1995). A probabilistic atlas of the human
+  brain: theory and rationale for its development. NeuroImage 2(2):89-101.
+  https://doi.org/10.1006/nimg.1995.1012</li>
+<li>Sled JG, Zijdenbos AP, Evans AC (1998). A nonparametric method for automatic correction of
+  intensity nonuniformity in MRI data. IEEE Trans Med Imaging 17(1):87-97.
+  https://doi.org/10.1109/42.668698</li>
+<li>Smith SM (2002). Fast robust automated brain extraction. Hum Brain Mapp 17(3):143-155.
+  https://doi.org/10.1002/hbm.10062</li>
+<li>Tohka J, Zijdenbos A, Evans A (2004). Fast and robust parameter estimation for statistical
+  partial volume models in brain MRI. NeuroImage 23(1):84-97.
+  https://doi.org/10.1016/j.neuroimage.2004.05.007</li>
+<li>Tohka J, Krestyannikov E, Dinov ID, MacKenzie-Graham A, Shattuck DW, Ruotsalainen U, Toga AW
+  (2007). Genetic algorithms for finite mixture model based voxel classification in neuroimaging.
+  IEEE Trans Med Imaging 26(5):696-711. https://doi.org/10.1109/TMI.2007.895453</li>
+</ul></div>
+    <p class="tfg-muted">From the template's README.md.</p>
+  </section>
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL (2011). Unbiased average age-appropriate atlases for pediatric studies. NeuroImage, 54(1), 313-327.        <a href="https://doi.org/10.1016/j.neuroimage.2010.07.033" rel="noopener">doi:10.1016/j.neuroimage.2010.07.033</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Fonov_2011, title={Unbiased average age-appropriate atlases for pediatric studies}, volume={54}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2010.07.033}, DOI={10.1016/j.neuroimage.2010.07.033}, number={1}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, Vladimir and Evans, Alan C. and Botteron, Kelly and Almli, C. Robert and McKinstry, Robert C. and Collins, D. Louis}, year={2011}, month=Jan, pages={313–327} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Fonov V, Evans A, McKinstry R, Almli C, Collins D (2009). Unbiased nonlinear average age-appropriate brain templates from birth to adulthood. NeuroImage, 47, S102.        <a href="https://doi.org/10.1016/S1053-8119(09)70884-5" rel="noopener">doi:10.1016/S1053-8119(09)70884-5</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Fonov_2009, title={Unbiased nonlinear average age-appropriate brain templates from birth to adulthood}, volume={47}, ISSN={1053-8119}, url={https://doi.org/10.1016/S1053-8119(09)70884-5}, DOI={10.1016/s1053-8119(09)70884-5}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, VS and Evans, AC and McKinstry, RC and Almli, CR and Collins, DL}, year={2009}, month=July, pages={S102} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
-    <h3>Links</h3>
-    <ul class="tfg-links">
-<li><a href="http://nist.mni.mcgill.ca/?p=904" rel="noopener">http://nist.mni.mcgill.ca/?p=904</a></li>    </ul>
+  <li>
+Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL (2011). Unbiased average age-appropriate atlases for pediatric studies. NeuroImage, 54(1), 313-327.    <a href="https://doi.org/10.1016/j.neuroimage.2010.07.033" rel="noopener">doi:10.1016/j.neuroimage.2010.07.033</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Fonov_2011, title={Unbiased average age-appropriate atlases for pediatric studies}, volume={54}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2010.07.033}, DOI={10.1016/j.neuroimage.2010.07.033}, number={1}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, Vladimir and Evans, Alan C. and Botteron, Kelly and Almli, C. Robert and McKinstry, Robert C. and Collins, D. Louis}, year={2011}, month=Jan, pages={313–327} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Fonov V, Evans A, McKinstry R, Almli C, Collins D (2009). Unbiased nonlinear average age-appropriate brain templates from birth to adulthood. NeuroImage, 47, S102.    <a href="https://doi.org/10.1016/S1053-8119(09)70884-5" rel="noopener">doi:10.1016/S1053-8119(09)70884-5</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Fonov_2009, title={Unbiased nonlinear average age-appropriate brain templates from birth to adulthood}, volume={47}, ISSN={1053-8119}, url={https://doi.org/10.1016/S1053-8119(09)70884-5}, DOI={10.1016/s1053-8119(09)70884-5}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, VS and Evans, AC and McKinstry, RC and Almli, CR and Collins, DL}, year={2009}, month=July, pages={S102} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="http://nist.mni.mcgill.ca/?p=904" rel="noopener">http://nist.mni.mcgill.ca/?p=904</a></li></ul>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -847,22 +1064,58 @@ Fonov V, Evans A, McKinstry R, Almli C, Collins D (2009). Unbiased nonlinear ave
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of MNI152NLin2009aAsym
 tflow.ls(&#39;MNI152NLin2009aAsym&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MNI152NLin2009aAsym&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNI152NLin2009aAsym&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of MNI152NLin2009aAsym
 tflow.ls(&#39;MNI152NLin2009aAsym&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MNI152NLin2009aAsym&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNI152NLin2009aAsym&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (1 file of MNI152NLin2009aAsym had another name): their snippets use those names.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of MNI152NLin2009aAsym
+tflow.ls(&#39;MNI152NLin2009aAsym&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNI152NLin2009aAsym&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNI152NLin2009aAsym&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of MNI152NLin2009aAsym
+tflow.ls(&#39;MNI152NLin2009aAsym&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNI152NLin2009aAsym&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNI152NLin2009aAsym&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
@@ -970,7 +1223,7 @@ this software package.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

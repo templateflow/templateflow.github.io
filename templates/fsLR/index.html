@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/fsLR.json"
+     data-tfg-pages="{&#34;atlases&#34;:{},&#34;licenses&#34;:{}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,15 +760,20 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">fsLR</h1>
+        <span class="tfg-version" title="File names and metadata follow TemplateFlow 2.0">TemplateFlow 2.0</span>
       </div>
       <p class="tfg-head__name">HCP Pipelines&#39; fsLR template</p>
     </div>
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--unreviewed" title="LicenseRef-HCPpipelines">License unclear</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HCPpipelines">HCP Pipelines license</span></span>
       </button>
-      <div data-tfg-license-perms></div>
+      <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
+  <li class="is-yes">✓ Modify &amp; share</li>
+  <li class="is-yes">✓ Commercial use</li>
+<li class="is-req">Attribution required</li></ul>
+</div>
       <ul class="tfg-lic-assets" data-tfg-license-assets hidden></ul>
       <p class="tfg-offscreen" aria-live="polite" data-tfg-license-live></p>
     </div>
@@ -728,7 +827,7 @@ surfaces    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>36 &middot; 44.1 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>36 &middot; 28.5 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -739,17 +838,17 @@ surfaces    </li>
 
   <nav class="tfg-tabs" aria-label="Sections">
     <a href="#overview">Overview</a>
-    <a href="#publications">Publications</a>
+<a href="#about">About</a>    <a href="#publications">Publications</a>
     <a href="#get-it">Get it</a>
   </nav>
 
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Coalson TS, Glasser MF, Harms MP, Van Essen DC</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Coalson TS, Glasser MF, Harms MP, Van Essen DC</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt id="license">License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--unreviewed" title="LicenseRef-HCPpipelines">License unclear</span>
-<br><span class="tfg-note">template_description.json says &#34;See LICENSE file&#34;, but the template has no LICENSE file.</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;LicenseRef-HCPpipelines&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HCPpipelines">HCP Pipelines license</span>
+<br>Redistribution and use, with or without modification, keeping the copyright notice and conditions, and without using the project&#39;s names to endorse derived products.        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -792,20 +891,188 @@ are the same.
     </details>
   </section>
 
+  <section id="about" class="tfg-section">
+    <h2>About this template</h2>
+    <div class="tfg-md"><p>The standard meshes of fs_LR, the cortical surface atlas of the Human Connectome Project (HCP):
+"HCP data are generally on a standard fs_LR mesh (left and right hemispheres aligned)" (Coalson et
+al., 2017). Van Essen et al. (2012) described fs_LR, "a hybrid version of the FreeSurfer "fsaverage"
+atlas whose left and right hemispheres are in precise geographic correspondence". The template holds
+the fs_LR spheres at 32k, 59k and 164k vertices per hemisphere, their medial-wall masks, and two kinds
+of files to resample data between fs_LR and fsaverage: the fs_LR spheres registered to fsaverage and
+group-average vertex areas. The HCP Pipelines distribute them in their GitHub repository
+https://github.com/Washington-University/HCPpipelines (folder <code>global/templates/standard_mesh_atlases</code>),
+whose <code>00_README.txt</code>, signed by Tim Coalson, Matt Glasser, Mike Harms and David Van Essen, describes
+them (Coalson et al., 2016). The template also holds the 32k average surfaces of the Conte69 atlas
+(Van Essen et al., 2012), from another source (below). The sister template in TemplateFlow is
+fsaverage, to which the fsaverage files this template held moved in March 2020.</p>
+<h3>Participants</h3>
+<p>The fs_LR spheres are generated meshes. No source says from which participants, if any, the
+medial-wall masks were drawn. Three kinds of files are group averages:</p>
+<ul>
+<li>The Conte69 surfaces average 69 individual subjects, 38 males and 31 females aged 9 to 45,
+  "scanned under the auspices of the Conte Center for the Neuroscience of Mental Disorders" (Van
+  Essen et al., 2012). The atlas page speaks of "69 healthy adults (“Conte69”)" (Van Essen Lab,
+  2012), but the paper's age range includes children. The paper gives no scanner or sequences; it
+  refers to Glasser &amp; Van Essen (2011), who used the same data set for myelin maps.</li>
+<li>The vertex areas average HCP900 subjects (Coalson et al., 2017; below); the number is not given.</li>
+<li>The <code>space-fsaverage</code> spheres come from a group registration computed on HCP subjects (Coalson et
+  al., 2017; below); the number is not given.</li>
+</ul>
+<h3>Methods</h3>
+<p>The fs_LR spheres have radius 100 mm and "have correspondence between the vertices of the L and R
+hemispheres" (Coalson et al., 2016): at each density, the left sphere is the right sphere mirrored in
+x. The 164k spheres, an "Equal-area mesh, generated using Tim Coalson's PolyhedronNew algorithm"
+(their metadata; made with Caret5), also have upstream names that begin with "fsaverage" "for
+historical reasons"; they are not FreeSurfer's fsaverage spheres. The 32k spheres have the
+coordinates and triangles of the spheres of the Conte69 release, and were named
+<code>Conte69.{L,R}.sphere.32k_fs_LR.surf.gii</code> in HCPpipelines until 2013. The 59k spheres were made with
+Connectome Workbench 1.0 (<code>wb_command -surface-create-sphere 60000</code>, then <code>-surface-flip-lr</code> for the
+left) and added to HCPpipelines in 2016. The 32k and 59k meshes are those of the HCP's 91k and 170k
+grayordinate spaces: their masks keep 59,412 and 108,441 vertices (left and right together) of the
+91,282 and 170,494 grayordinates.</p>
+<p>The medial-wall masks are HCPpipelines' <code>atlasroi</code> files, which "define the cortical area that is
+considered outside the medial wall for the standard grayordinate spaces" (Coalson et al., 2016). The
+164k masks entered HCPpipelines in 2012 as <code>CCNMD_MyelinMapping.{L,R}.Atlas_Cortex_ROI.164k_fs_LR</code>;
+the metadata of the 32k masks say they were "Deformed from" it with a Caret5 deformation map, and
+those of the 59k masks that they were resampled from it (<code>wb_command -metric-resample ... -largest</code>).
+The metadata of the 164k masks name an fsaverage medial-wall file
+(<code>fsaverage.L+R.MedialWall.164k_fs_LR.metric</code>) and probabilistic architectonic maps deformed from
+fsaverage to fs_LR. The medial wall holds 8.5 to 9.0% of the vertices.</p>
+<p>The vertex areas were made "by computing the per-vertex surface area of each HCP900 subject’s
+native-space midthickness surface, after resampling it to the specified mesh. These files were then
+averaged across subjects." Since "a group-average surface loses a large amount of surface area",
+they "are used in place of an anatomical surface" to weight the resampling of group-average data
+(option <code>-area-metrics</code> of <code>wb_command</code>; Coalson et al., 2017). At 32k they sum to 94,040 mm²
+(left) and 94,594 mm² (right), 1.36 times the area of the Conte69 average midthickness.</p>
+<p>The <code>space-fsaverage</code> spheres "are the fs_LR spheres registered to fsaverage, meaning that they
+“line up” with the fsaverage standard spheres" (Coalson et al., 2017): they keep the triangles of the
+fs_LR spheres, with the vertices moved over the sphere. The first versions (2016) used "a Caret5
+landmark-based registration (Van Essen et al., 2012)"; HCPpipelines' commit eee524bc (authored
+2017-04-19, committed 2017-05-09) replaced them with "an exact group registration difference between
+fsaverage and fs_LR, using the same concept as “dedrifting” (Abdollahi et al., 2014)", an update the
+FAQ dates to May 2017. This template holds the 2017 files. They are HCP files on the fs_LR mesh, not
+FreeSurfer files; the fsaverage spheres they pair with are in HCPpipelines' <code>resample_fsaverage/</code>, not
+here.</p>
+<p>The Conte69 atlas was "derived from Freesurfer segmentation, surface reconstruction, and registration
+to the fsaverage left and right hemispheres, followed by interhemispheric registration to the
+left-right hybrid atlas" (Van Essen Lab, 2012); Van Essen et al. (2012) describe "FreeSurfer
+segmentation and Energy-SBR registration" of the 69 subjects. Each subject was registered affinely
+with FLIRT to <code>MNI152_T1_1mm</code> of FSL 4.1.7, and that transform was applied to the FreeSurfer white,
+pial and midthickness surfaces before they were resampled to fs_LR; the midthickness surfaces were
+then averaged separately for each hemisphere (Van Essen et al., 2012). Each average midthickness "is
+the average of" 69 individual 32k midthickness surfaces (its metadata); the inflated and very
+inflated surfaces list the same files, followed by two and three Caret5 inflation steps. The atlas
+page says the release "benefits from several refinements in surface generation ... compared to the
+published data" (Van Essen Lab, 2012), without describing them.</p>
+<h3>Files</h3>
+<p>The 24 files other than the Conte69 surfaces were, byte for byte, those of HCPpipelines'
+<code>standard_mesh_atlases</code> (checked at commit ec72955, November 2026), where none has changed since
+commit eee524bc (committed 2017-05-09). TemplateFlow added them in 2019.</p>
+<p>The six Conte69 surfaces are those of the Van Essen Lab's Workbench release of the atlas at 32k
+(<code>Conte69_atlas-v2.LR.32k_fs_LR.wb.zip</code>, version 2, 2012; Van Essen et al., 2012). The lab
+distributed it through its SumsDB database, which "suffered a catastrophic failure in 2016" (Van
+Essen Lab, 2012). TemplateFlow added the surfaces in November 2021 without recording where they came
+from; the copy compared byte for byte, in the Midnight Scan Club's GitHub repository
+https://github.com/MidnightScanClub/MSCcodebase (<code>Utilities/Conte69_atlas-v2.LR.32k_fs_LR.wb</code>), has
+six surfaces identical to TemplateFlow's. That repository has no license. TemplateFlow does
+not hold the lab's 164k release. <code>template_description.json</code> lists as authors the four signers of
+<code>00_README.txt</code>; cite Van Essen et al. (2012) for the Conte69 surfaces.</p>
+<p>In December 2026, the six medial-wall masks became GIFTI label files (<code>scripts/mask_to_label.py</code>;
+see <code>CHANGES</code>). They held the <code>atlasroi</code> files as they are: metric files under a <code>.label.gii</code> name,
+with float32 values 1.0 (cortex) and -0.0 (medial wall), intent NIFTI_INTENT_NONE (NORMAL at 59k)
+and a label table with the single entry 0 "???". They now hold int32 values under
+NIFTI_INTENT_LABEL, as the GIFTI format sets for label files, labelled 0 "medial wall" and 1
+"cortex"; their vertices and metadata are HCPpipelines'. Code that reads them as true or false, as
+sMRIPrep and niworkflows do, selects the same vertices. TemplateFlow 2.0 renames them from
+<code>desc-nomedialwall_dparc</code> to <code>desc-nomedialwall_mask</code>, and puts <code>hemi</code> first in the names of the
+Conte69 surfaces (templateflow/templateflow#178) and, in the same migration, of the <code>space-fsaverage</code>
+spheres; released clients still find the files under their old names. The <code>desc-vaavg_midthickness</code>
+files keep their names, although they hold vertex areas, not surfaces.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Content</th>
+<th>Upstream file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hemi-{L,R}_den-{32k,59k,164k}_sphere.surf.gii</code></td>
+<td>fs_LR spheres: 32,492, 59,292 and 163,842 vertices</td>
+<td><code>{L,R}.sphere.{32,59,164}k_fs_LR.surf.gii</code></td>
+</tr>
+<tr>
+<td><code>hemi-{L,R}_den-{32k,59k,164k}_desc-nomedialwall_mask.label.gii</code></td>
+<td>Medial-wall masks: 1 cortex, 0 medial wall</td>
+<td><code>{L,R}.atlasroi.{32,59,164}k_fs_LR.shape.gii</code></td>
+</tr>
+<tr>
+<td><code>hemi-{L,R}_space-fsaverage_den-{32k,59k,164k}_sphere.surf.gii</code></td>
+<td>fs_LR spheres registered to fsaverage (2017)</td>
+<td><code>resample_fsaverage/fs_LR-deformed_to-fsaverage.{L,R}.sphere.{32,59,164}k_fs_LR.surf.gii</code></td>
+</tr>
+<tr>
+<td><code>hemi-{L,R}_den-{32k,59k,164k}_desc-vaavg_midthickness.shape.gii</code></td>
+<td>Group-average vertex areas (mm²)</td>
+<td><code>resample_fsaverage/fs_LR.{L,R}.midthickness_va_avg.{32,59,164}k_fs_LR.shape.gii</code></td>
+</tr>
+<tr>
+<td><code>hemi-{L,R}_den-32k_{midthickness,inflated,veryinflated}.surf.gii</code></td>
+<td>Conte69 average surfaces</td>
+<td><code>Conte69.{L,R}.{midthickness,inflated,very_inflated}.32k_fs_LR.surf.gii</code></td>
+</tr>
+</tbody>
+</table>
+<p>HCPpipelines' folder also holds files TemplateFlow does not: 79k spheres and medial-wall masks (added
+in October 2026), FreeSurfer's fsaverage spheres and the vertex areas on their meshes, the MSMSulc
+template (<code>refsulc</code>), flat maps of the Colin subject and the subcortical volumes of the grayordinate
+spaces.</p>
+<h3>License</h3>
+<p>The HCP Pipelines license (<code>LicenseRef-HCPpipelines</code>, in <code>LICENSE</code>): "Redistribution and use in
+source and binary forms, with or without modification, is permitted provided that the following
+conditions are met". TemplateFlow applies it to the Conte69 surfaces too, although they are not part
+of HCPpipelines and no license for them was found: the atlas page states none for the data (its
+footer, "Content is available under GNU Free Documentation License 1.2.", reads as the wiki's
+notice), and MSCcodebase has none. Before 2.0, <code>template_description.json</code> said "See LICENSE file",
+and there was no <code>LICENSE</code>.</p>
+<h3>References</h3>
+<ul>
+<li>Abdollahi RO, Kolster H, Glasser MF, Robinson EC, Coalson TS, Dierker D, Jenkinson M, Van Essen DC,
+  Orban GA (2014). Correspondences between retinotopic areas and myelin maps in human visual cortex.
+  NeuroImage 99:509-524. https://doi.org/10.1016/j.neuroimage.2014.06.042</li>
+<li>Coalson T, Glasser M, Harms M, Van Essen D (2016). <code>standard_mesh_atlases/00_README.txt</code>, HCP
+  Pipelines. https://github.com/Washington-University/HCPpipelines/blob/ec7295569797d08deae36df1821bb07e40c65cea/global/templates/standard_mesh_atlases/00_README.txt</li>
+<li>Coalson T, Van Essen D, Glasser M (2017). hcp-users FAQ #9: How do I map data between FreeSurfer
+  and HCP? Updated 8 May, 2017.
+  http://web.archive.org/web/20220121031606id_/https://wiki.humanconnectome.org/download/attachments/63078513/Resampling-FreeSurfer-HCP_5_8.pdf</li>
+<li>Glasser MF, Van Essen DC (2011). Mapping human cortical areas in vivo based on myelin content as
+  revealed by T1- and T2-weighted MRI. J Neurosci 31(32):11597-11616.
+  https://doi.org/10.1523/JNEUROSCI.2180-11.2011</li>
+<li>Van Essen DC, Glasser MF, Dierker DL, Harwell J, Coalson T (2012). Parcellations and hemispheric
+  asymmetries of human cerebral cortex analyzed on surface-based atlases. Cereb Cortex
+  22(10):2241-2262. https://doi.org/10.1093/cercor/bhr291</li>
+<li>Van Essen Lab (2012). Conte69 Human Surface-based Atlas and Reference Data.
+  http://web.archive.org/web/20220126213433/http://brainvis.wustl.edu/wiki/index.php/Caret:Atlases/Conte69_Atlas</li>
+</ul></div>
+    <p class="tfg-muted">From the template's README.md.</p>
+  </section>
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Van Essen DC, Glasser MF, Dierker DL, Harwell J, Coalson T (2011). Parcellations and Hemispheric Asymmetries of Human Cerebral Cortex Analyzed on Surface-Based Atlases. Cerebral Cortex, 22(10), 2241-2262.        <a href="https://doi.org/10.1093/cercor/bhr291" rel="noopener">doi:10.1093/cercor/bhr291</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Van_Essen_2011, title={Parcellations and Hemispheric Asymmetries of Human Cerebral Cortex Analyzed on Surface-Based Atlases}, volume={22}, ISSN={1460-2199}, url={https://doi.org/10.1093/cercor/bhr291}, DOI={10.1093/cercor/bhr291}, number={10}, journal={Cerebral Cortex}, publisher={Oxford University Press (OUP)}, author={Van Essen, D. C. and Glasser, M. F. and Dierker, D. L. and Harwell, J. and Coalson, T.}, year={2011}, month=Nov, pages={2241–2262} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
-    <h3>Links</h3>
-    <ul class="tfg-links">
-<li><a href="https://github.com/Washington-University/HCPpipelines/tree/ec7295569797d08deae36df1821bb07e40c65cea/global/templates/standard_mesh_atlases" rel="noopener">https://github.com/Washington-University/HCPpipelines/tree/ec7295569797d08deae36df1821bb07e40c65cea/global/templates/standard_mesh_atlases</a></li>    </ul>
+  <li>
+Van Essen DC, Glasser MF, Dierker DL, Harwell J, Coalson T (2011). Parcellations and Hemispheric Asymmetries of Human Cerebral Cortex Analyzed on Surface-Based Atlases. Cerebral Cortex, 22(10), 2241-2262.    <a href="https://doi.org/10.1093/cercor/bhr291" rel="noopener">doi:10.1093/cercor/bhr291</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Van_Essen_2011, title={Parcellations and Hemispheric Asymmetries of Human Cerebral Cortex Analyzed on Surface-Based Atlases}, volume={22}, ISSN={1460-2199}, url={https://doi.org/10.1093/cercor/bhr291}, DOI={10.1093/cercor/bhr291}, number={10}, journal={Cerebral Cortex}, publisher={Oxford University Press (OUP)}, author={Van Essen, D. C. and Glasser, M. F. and Dierker, D. L. and Harwell, J. and Coalson, T.}, year={2011}, month=Nov, pages={2241–2262} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="https://github.com/Washington-University/HCPpipelines/tree/ec7295569797d08deae36df1821bb07e40c65cea/global/templates/standard_mesh_atlases" rel="noopener">https://github.com/Washington-University/HCPpipelines/tree/ec7295569797d08deae36df1821bb07e40c65cea/global/templates/standard_mesh_atlases</a></li></ul>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
-      <p>When you use <b>fsLR</b>, please cite the publications above, and TemplateFlow:</p>
+      <p>When you use <b>fsLR</b>, please cite the publications above (its license requires attribution), and TemplateFlow:</p>
       <p class="tfg-cite__tf">
         Ciric R, Thompson WH, Lorenz R, Goncalves M, MacNicol EE, Markiewicz CJ, et al. (2022). TemplateFlow: FAIR-sharing of multi-scale, multi-species brain models. Nature Methods, 19(12), 1568-1571.
         <a href="https://doi.org/10.1038/s41592-022-01681-2" rel="noopener">doi:10.1038/s41592-022-01681-2</a>
@@ -818,40 +1085,76 @@ Van Essen DC, Glasser MF, Dierker DL, Harwell J, Coalson T (2011). Parcellations
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of fsLR
 tflow.ls(&#39;fsLR&#39;)
+
 # Download the image shown in the viewer
-tflow.get(&#39;fsLR&#39;, density=&#39;32k&#39;, hemi=&#39;L&#39;, suffix=&#39;inflated&#39;, extension=&#39;.surf.gii&#39;)
-# The template's metadata
+tflow.get(&#39;fsLR&#39;, hemi=&#39;L&#39;, density=&#39;32k&#39;, suffix=&#39;inflated&#39;, extension=&#39;.surf.gii&#39;)
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;fsLR&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of fsLR
 tflow.ls(&#39;fsLR&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;fsLR&#39;, hemi=&#39;L&#39;, density=&#39;32k&#39;, suffix=&#39;inflated&#39;, extension=&#39;.surf.gii&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;fsLR&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (18 files of fsLR had another name): their snippets use those names.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of fsLR
+tflow.ls(&#39;fsLR&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;fsLR&#39;, density=&#39;32k&#39;, hemi=&#39;L&#39;, suffix=&#39;inflated&#39;, extension=&#39;.surf.gii&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;fsLR&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of fsLR
+tflow.ls(&#39;fsLR&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;fsLR&#39;, density=&#39;32k&#39;, hemi=&#39;L&#39;, suffix=&#39;inflated&#39;, extension=&#39;.surf.gii&#39;)
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;fsLR&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
     <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-fsLR
-datalad get tpl-fsLR/tpl-fsLR_den-32k_hemi-L_inflated.surf.gii" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
+datalad get tpl-fsLR/tpl-fsLR_hemi-L_den-32k_inflated.surf.gii" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-fsLR
-datalad get tpl-fsLR/tpl-fsLR_den-32k_hemi-L_inflated.surf.gii</code></pre></div>
+datalad get tpl-fsLR/tpl-fsLR_hemi-L_den-32k_inflated.surf.gii</code></pre></div>
   </section>
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the fsLR template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--unreviewed" title="LicenseRef-HCPpipelines">License unclear</span> </p>
-<p class="tfg-note">template_description.json says &#34;See LICENSE file&#34;, but the template has no LICENSE file.</p><pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: LicenseRef-HCPpipelines
+    <p><span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HCPpipelines">HCP Pipelines license</span> </p>
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: LicenseRef-HCPpipelines
 
 # HCP Pipelines
 
@@ -986,7 +1289,7 @@ Compiled matlab binaries are released under some combination of these licenses, 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

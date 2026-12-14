@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/MNI152Lin.json"
+     data-tfg-pages="{&#34;atlases&#34;:{},&#34;licenses&#34;:{}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,6 +760,7 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">MNI152Lin</h1>
+        <span class="tfg-version tfg-version--legacy" title="Not migrated to TemplateFlow 2.0 yet: file names and metadata of TemplateFlow 1.x">TemplateFlow 1.x</span>
       </div>
       <p class="tfg-head__name">Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model</p>
     </div>
@@ -687,7 +782,7 @@
   <ul class="tfg-facts">
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
-T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
+T1w, T2w, PD, PDw<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
 <li><span class="tfg-k">Updated</span> <time datetime="2026-12-01T15:30:10+01:00">2026-12-01</time></li>  </ul>
 
   <div class="tfg-workspace">
@@ -750,13 +845,13 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Evans AC, Fox PT, Lancaster J, Zilles K, Woods R, Paus T, Simpson G, Pike B, Holmes C, Collins DL, Thompson P, MacDonald D, Iacoboni M, Schormann T, Amunts K, Palomero-Gallagher N, Geyer S, Parsons L, Narr K, Kabani N, LeGoualher G, Boomsma D, Cannon T, Kawashima R, Mazoyer B</dd><dt>Curators</dt><dd>Ciric R, Markiewicz CJ, Esteban O</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Evans AC, Fox PT, Lancaster J, Zilles K, Woods R, Paus T, Simpson G, Pike B, Holmes C, Collins DL, Thompson P, MacDonald D, Iacoboni M, Schormann T, Amunts K, Palomero-Gallagher N, Geyer S, Parsons L, Narr K, Kabani N, LeGoualher G, Boomsma D, Cannon T, Kawashima R, Mazoyer B</dd><dt>Curators</dt><dd>Ciric R, Markiewicz CJ, Esteban O</dd>      <dt id="license">License</dt>
       <dd>
         <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
-<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br>Files with the desc-SPM12 entity (curated from SPM12): <span class="tfg-lic tfg-lic--share-alike" title="GPL-2.0">GPL-2.0</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br>Files with the desc-SPM12 entity (curated from SPM12): <span class="tfg-lic tfg-lic--share-alike" title="GPL-2.0 or later">GPL-2.0 or later</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 TemplateFlow records
-<b>Files with the desc-SPM12 entity (curated from SPM12)</b> (GPL-2.0).
+<b>Files with the desc-SPM12 entity (curated from SPM12)</b> (GPL-2.0 or later).
         The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Homo sapiens</em></dd>    </dl>
@@ -797,22 +892,24 @@ TemplateFlow records
     </details>
   </section>
 
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Mazziotta JC, Toga AW, Evans A, Fox P, Lancaster J (1995). A Probabilistic Atlas of the Human Brain: Theory and Rationale for Its Development. NeuroImage, 2(2), 89-101.        <a href="https://doi.org/10.1006/nimg.1995.1012" rel="noopener">doi:10.1006/nimg.1995.1012</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Mazziotta_1995, title={A Probabilistic Atlas of the Human Brain: Theory and Rationale for Its Development}, volume={2}, ISSN={1053-8119}, url={https://doi.org/10.1006/nimg.1995.1012}, DOI={10.1006/nimg.1995.1012}, number={2}, journal={NeuroImage}, publisher={Elsevier BV}, author={Mazziotta, John C. and Toga, Arthur W. and Evans, Alan and Fox, Peter and Lancaster, Jack}, year={1995}, month=June, pages={89–101} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Mazziotta J, Toga A, Evans A, Fox P, Lancaster J, Zilles K, et al. (2001). A probabilistic atlas and reference system for the human brain: International Consortium for Brain Mapping (ICBM). Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences, 356(1412), 1293-1322.        <a href="https://doi.org/10.1098/rstb.2001.0915" rel="noopener">doi:10.1098/rstb.2001.0915</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Mazziotta_2001, title={A probabilistic atlas and reference system for the human brain: International Consortium for Brain Mapping (ICBM)}, volume={356}, ISSN={1471-2970}, url={https://doi.org/10.1098/rstb.2001.0915}, DOI={10.1098/rstb.2001.0915}, number={1412}, journal={Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences}, publisher={The Royal Society}, author={Mazziotta, John and Toga, Arthur and Evans, Alan and Fox, Peter and Lancaster, Jack and Zilles, Karl and Woods, Roger and Paus, Tomas and Simpson, Gregory and Pike, Bruce and Holmes, Colin and Collins, Louis and Thompson, Paul and MacDonald, David and Iacoboni, Marco and Schormann, Thorsten and Amunts, Katrin and Palomero-Gallagher, Nicola and Geyer, Stefan and Parsons, Larry and Narr, Katherine and Kabani, Noor and Goualher, Georges Le and Boomsma, Dorret and Cannon, Tyrone and Kawashima, Ryuta and Mazoyer, Bernard}, editor={Kötter, R.}, year={2001}, month=Aug, pages={1293–1322} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Mazziotta J, Toga A, Evans A, Fox P, Lancaster J, Zilles K, et al. (2001). A Four-Dimensional Probabilistic Atlas of the Human Brain. Journal of the American Medical Informatics Association, 8(5), 401-430.        <a href="https://doi.org/10.1136/jamia.2001.0080401" rel="noopener">doi:10.1136/jamia.2001.0080401</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Mazziotta_2001, title={A Four-Dimensional Probabilistic Atlas of the Human Brain}, volume={8}, ISSN={1527-974X}, url={https://doi.org/10.1136/jamia.2001.0080401}, DOI={10.1136/jamia.2001.0080401}, number={5}, journal={Journal of the American Medical Informatics Association}, publisher={Oxford University Press (OUP)}, author={Mazziotta, J. and Toga, A. and Evans, A. and Fox, P. and Lancaster, J. and Zilles, K. and Woods, R. and Paus, T. and Simpson, G. and Pike, B. and Holmes, C. and Collins, L. and Thompson, P. and MacDonald, D. and Iacoboni, M. and Schormann, T. and Amunts, K. and Palomero-Gallagher, N. and Geyer, S. and Parsons, L. and Narr, K. and Kabani, N. and Le Goualher, G. and Feidler, J. and Smith, K. and Boomsma, D. and Pol, H. H. and Cannon, T. and Kawashima, R. and Mazoyer, B.}, year={2001}, month=Sept, pages={401–430} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
-    <h3>Links</h3>
-    <ul class="tfg-links">
-<li><a href="http://nist.mni.mcgill.ca/?p=798" rel="noopener">http://nist.mni.mcgill.ca/?p=798</a></li>    </ul>
+  <li>
+Mazziotta JC, Toga AW, Evans A, Fox P, Lancaster J (1995). A Probabilistic Atlas of the Human Brain: Theory and Rationale for Its Development. NeuroImage, 2(2), 89-101.    <a href="https://doi.org/10.1006/nimg.1995.1012" rel="noopener">doi:10.1006/nimg.1995.1012</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Mazziotta_1995, title={A Probabilistic Atlas of the Human Brain: Theory and Rationale for Its Development}, volume={2}, ISSN={1053-8119}, url={https://doi.org/10.1006/nimg.1995.1012}, DOI={10.1006/nimg.1995.1012}, number={2}, journal={NeuroImage}, publisher={Elsevier BV}, author={Mazziotta, John C. and Toga, Arthur W. and Evans, Alan and Fox, Peter and Lancaster, Jack}, year={1995}, month=June, pages={89–101} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Mazziotta J, Toga A, Evans A, Fox P, Lancaster J, Zilles K, et al. (2001). A probabilistic atlas and reference system for the human brain: International Consortium for Brain Mapping (ICBM). Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences, 356(1412), 1293-1322.    <a href="https://doi.org/10.1098/rstb.2001.0915" rel="noopener">doi:10.1098/rstb.2001.0915</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Mazziotta_2001, title={A probabilistic atlas and reference system for the human brain: International Consortium for Brain Mapping (ICBM)}, volume={356}, ISSN={1471-2970}, url={https://doi.org/10.1098/rstb.2001.0915}, DOI={10.1098/rstb.2001.0915}, number={1412}, journal={Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences}, publisher={The Royal Society}, author={Mazziotta, John and Toga, Arthur and Evans, Alan and Fox, Peter and Lancaster, Jack and Zilles, Karl and Woods, Roger and Paus, Tomas and Simpson, Gregory and Pike, Bruce and Holmes, Colin and Collins, Louis and Thompson, Paul and MacDonald, David and Iacoboni, Marco and Schormann, Thorsten and Amunts, Katrin and Palomero-Gallagher, Nicola and Geyer, Stefan and Parsons, Larry and Narr, Katherine and Kabani, Noor and Goualher, Georges Le and Boomsma, Dorret and Cannon, Tyrone and Kawashima, Ryuta and Mazoyer, Bernard}, editor={Kötter, R.}, year={2001}, month=Aug, pages={1293–1322} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Mazziotta J, Toga A, Evans A, Fox P, Lancaster J, Zilles K, et al. (2001). A Four-Dimensional Probabilistic Atlas of the Human Brain. Journal of the American Medical Informatics Association, 8(5), 401-430.    <a href="https://doi.org/10.1136/jamia.2001.0080401" rel="noopener">doi:10.1136/jamia.2001.0080401</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Mazziotta_2001, title={A Four-Dimensional Probabilistic Atlas of the Human Brain}, volume={8}, ISSN={1527-974X}, url={https://doi.org/10.1136/jamia.2001.0080401}, DOI={10.1136/jamia.2001.0080401}, number={5}, journal={Journal of the American Medical Informatics Association}, publisher={Oxford University Press (OUP)}, author={Mazziotta, J. and Toga, A. and Evans, A. and Fox, P. and Lancaster, J. and Zilles, K. and Woods, R. and Paus, T. and Simpson, G. and Pike, B. and Holmes, C. and Collins, L. and Thompson, P. and MacDonald, D. and Iacoboni, M. and Schormann, T. and Amunts, K. and Palomero-Gallagher, N. and Geyer, S. and Parsons, L. and Narr, K. and Kabani, N. and Le Goualher, G. and Feidler, J. and Smith, K. and Boomsma, D. and Pol, H. H. and Cannon, T. and Kawashima, R. and Mazoyer, B.}, year={2001}, month=Sept, pages={401–430} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="http://nist.mni.mcgill.ca/?p=798" rel="noopener">http://nist.mni.mcgill.ca/?p=798</a></li></ul>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -833,22 +930,58 @@ Mazziotta J, Toga A, Evans A, Fox P, Lancaster J, Zilles K, et al. (2001). A Fou
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of MNI152Lin
 tflow.ls(&#39;MNI152Lin&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MNI152Lin&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNI152Lin&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of MNI152Lin
 tflow.ls(&#39;MNI152Lin&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MNI152Lin&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNI152Lin&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0: their snippets use those names.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of MNI152Lin
+tflow.ls(&#39;MNI152Lin&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNI152Lin&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNI152Lin&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of MNI152Lin
+tflow.ls(&#39;MNI152Lin&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNI152Lin&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNI152Lin&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
@@ -959,7 +1092,7 @@ Please refer to the GPL-2 license text for further information on how you may us
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

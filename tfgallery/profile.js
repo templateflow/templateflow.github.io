@@ -12,11 +12,18 @@ const stage = root.querySelector('.tfg-stage');
 const stageMsg = root.querySelector('.tfg-stage__msg');
 const listRoot = root.querySelector('.tfg-files__list');
 const dataUrl = new URL(root.dataset.tfgData, window.location.href);
+// Pages of the atlases and license texts (URLs relative to this page)
+const pages = JSON.parse(root.dataset.tfgPages || '{}');
+const CLIENT_KEY = 'tfgallery-client';
 const state = {
   data: null, files: new Map(), viewer: null, restoring: false, busy: false, containers: [],
   // What the page shows: one cohort, one resolution and one density (null when not applicable)
   scope: { cohort: null, res: null, den: null, all: false },
   atlasCards: new Map(),
+  // The python client the snippets are for: '26' or '25' (names before TemplateFlow 2.0)
+  client: '26',
+  // Earlier names of renamed files (TemplateFlow 2.0), for links shared before the renames
+  renamed: new Map(),
 };
 // Exposed for debugging and automated tests
 window.tfg = state;
@@ -35,12 +42,16 @@ async function main() {
     return;
   }
   state.files = new Map(state.data.files.map((f) => [f.path, f]));
+  state.renamed = new Map(state.data.files.flatMap((f) => (f.formerly || []).map((old) => [old, f.path])));
   const saved = parseHash();
+  for (const layer of saved?.layers || []) layer.path = state.renamed.get(layer.path) ?? layer.path;
+  initClient();
   initScope(saved);
   renderScopeControls();
   buildFilePanel();
   buildAtlasPanel();
   wireTabs();
+  wireClient();
   wireFilePanel();
   wireOverview();
 
@@ -821,7 +832,7 @@ async function addLocalFiles(files) {
 // registration sphere, an extra surface); "off" files cannot be overlaid (another cohort,
 // no surface to show them on).
 
-const ALIGNED_SURFACES = new Set(['midthickness', 'pial', 'white']);
+const ALIGNED_SURFACES = new Set(['midthickness', 'pial', 'white', 'boundary']);
 
 function reference() {
   const scope = state.scope;
@@ -885,7 +896,7 @@ function applyCompat(row, file, ref) {
   row.classList.toggle('is-off', fit.state === 'off');
   if (fit.state === 'off') row.setAttribute('aria-disabled', 'true');
   else row.removeAttribute('aria-disabled');
-  row.title = fit.reason ? `${file.path}\n${fit.reason}` : file.path;
+  row.title = fileTitle(file, fit.reason);
   row.setAttribute('draggable', fit.state === 'off' ? 'false' : 'true');
   const add = row.querySelector('[data-add]');
   if (add) add.disabled = fit.state === 'off';
@@ -1025,12 +1036,21 @@ function displayName(file) {
   return file.family ? name.replace(`atlas-${file.family}_`, '') : name;
 }
 
+/** Tooltip of a file: its path, earlier names and why it is dimmed. */
+function fileTitle(file, reason) {
+  return [file.path, file.formerly?.length ? `formerly ${file.formerly.join(', ')}` : null, reason]
+    .filter(Boolean).join('\n');
+}
+
 function fileRow(file) {
   if (file.missing) {
+    const label = state.data.missing_label || 'missing';
+    const why = file.missing_reason || (label === 'missing' ? 'not available for direct download' : 'not in this preview');
     return el('li', { class: `tfg-file tfg-file--${file.kind} is-missing`, dataset: { path: file.path },
-      title: `${file.path}: not available for direct download` },
+      title: fileTitle(file, why) },
     el('span', { class: 'tfg-file__name' }, displayName(file)),
-    el('span', { class: 'tfg-file__size' }, 'missing'),
+    el('span', { class: 'tfg-file__size' }, label),
+    el('span', { class: 'tfg-file__why' }, why),
     el('span', { class: 'tfg-file__actions' }, snippetButton(file)));
   }
   const viewable = VIEWABLE.has(file.kind);
@@ -1040,7 +1060,7 @@ function fileRow(file) {
   if (file.json) previews.push(['json', file.json]);
   const row = el('li', {
     class: `tfg-file tfg-file--${file.kind}${state.viewer?.has(file.path) ? ' is-loaded' : ''}`,
-    draggable: viewable ? 'true' : null, title: file.path, dataset: { path: file.path },
+    draggable: viewable ? 'true' : null, title: fileTitle(file), dataset: { path: file.path },
   },
   el('span', { class: 'tfg-file__name' }, displayName(file)),
   el('span', { class: 'tfg-file__size' }, filesize(file.size)),
@@ -1055,14 +1075,76 @@ function fileRow(file) {
   return row;
 }
 
+/** The "py" button of a file, for the client chosen in "Get it". */
 function snippetButton(file) {
-  if (!file.snippet) return null;
-  const approximate = file.snippet_exact === false;
+  const legacy = state.client === '25';
+  if (legacy && file.needs_26) {
+    return el('span', { class: 'tfg-tag tfg-tag--na', tabindex: '0',
+      title: 'New in TemplateFlow 2.0: the python client 25.x does not know this file. Choose 26.0 in "Get it".',
+      'aria-label': `${displayName(file)} is new in TemplateFlow 2.0: no snippet for the client 25.x` }, '26.0');
+  }
+  const snippet = legacy ? file.legacy_snippet : file.snippet;
+  if (!snippet) return null;
+  const approximate = (legacy ? file.legacy_snippet_exact : file.snippet_exact) === false;
   const note = approximate ? '  # may also return similar files: the client cannot select this one by name' : '';
+  const client = legacy ? ' (client 25.x)' : '';
   return el('button', { type: 'button', class: `tfg-tag${approximate ? ' tfg-tag--warn' : ''}`,
-    title: `Copy: ${file.snippet}${approximate ? ' (approximate)' : ''}`,
-    'aria-label': `Copy the Python snippet for ${displayName(file)}`,
-    dataset: { copy: `from templateflow import api as tflow\n${file.snippet}${note}` } }, 'py');
+    title: `Copy${client}: ${snippet}${approximate ? ' (approximate)' : ''}`,
+    'aria-label': `Copy the Python snippet${client} for ${displayName(file)}`,
+    dataset: { copy: `from templateflow import api as tflow\n${snippet}${note}` } }, 'py');
+}
+
+// --- Python client -------------------------------------------------------------------
+// The tabs of "Get it" choose the client every snippet is for; the choice is remembered.
+
+function clientTabs() {
+  return [...root.querySelectorAll('[data-tfg-client] [role="tab"]')];
+}
+
+function initClient() {
+  let saved = null;
+  try {
+    saved = window.localStorage.getItem(CLIENT_KEY);
+  } catch { /* storage disabled */ }
+  const keys = clientTabs().map((t) => t.dataset.client);
+  state.client = keys.includes(saved) ? saved : (keys[0] || '26');
+  showClient();
+}
+
+function showClient() {
+  for (const tab of clientTabs()) {
+    const on = tab.dataset.client === state.client;
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
+  }
+}
+
+function setClient(key, focus) {
+  if (key === state.client) return;
+  state.client = key;
+  try {
+    window.localStorage.setItem(CLIENT_KEY, key);
+  } catch { /* storage disabled */ }
+  showClient();
+  if (focus) clientTabs().find((t) => t.dataset.client === key)?.focus();
+  buildFilePanel();
+  refreshCompat();
+  refreshAtlasCards();
+}
+
+function wireClient() {
+  const tabs = clientTabs();
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => setClient(tab.dataset.client));
+    tab.addEventListener('keydown', (event) => {
+      const index = tabs.indexOf(tab);
+      const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      setClient(tabs[(next + tabs.length) % tabs.length].dataset.client, true);
+    });
+  }
 }
 
 function container(details, files, ul) {
@@ -1216,7 +1298,9 @@ function applyFilter(query) {
       else box.rendered = false;
       continue;
     }
-    const rows = box.files.filter((f) => f.path.toLowerCase().includes(q));
+    // Earlier names match too: searching "atlas-v3" finds the files renamed in TemplateFlow 2.0
+    const rows = box.files.filter((f) => f.path.toLowerCase().includes(q)
+      || (f.formerly || []).some((old) => old.toLowerCase().includes(q)));
     box.details.hidden = !rows.length;
     if (rows.length) {
       box.details.open = true;
@@ -1364,7 +1448,11 @@ function pickFiles(group) {
 function familyLicense(family) {
   const found = state.data.files.find((f) => f.family === family && f.asset_license)?.asset_license;
   if (found?.status === 'different') {
-    return el('span', { class: `tfg-lic tfg-lic--${found.family || 'unreviewed'}`, title: found.raw || found.label }, found.label);
+    const badge = el('span', { class: `tfg-lic tfg-lic--${found.family || 'unreviewed'}`, title: found.raw || found.label }, found.label);
+    // The text of the atlas license, when the Archive holds it
+    const texts = state.data.atlases.find((a) => a.family === family)?.license?.texts || [];
+    const url = texts.map((t) => pages.licenses?.[`${t.scope}:${t.id}`]).find(Boolean);
+    return url ? el('a', { href: url, class: 'tfg-atlas__lictext', title: `Read the text of ${texts[0].id}` }, badge) : badge;
   }
   if (found?.status === 'unrecorded') {
     return el('span', { class: 'tfg-atlas__lic is-unrecorded', title: 'TemplateFlow does not record a license for this atlas: check its publications.' },
@@ -1393,7 +1481,9 @@ function atlasCard(atlas, previous) {
   const groups = atlasGroups(family);
   const card = el('li', { class: 'tfg-atlas', dataset: { family } },
     el('div', { class: 'tfg-atlas__head' },
-      el('b', { class: 'tfg-atlas__id' }, family),
+      pages.atlases?.[family]
+        ? el('a', { class: 'tfg-atlas__id', href: pages.atlases[family], title: `The page of ${family}` }, family)
+        : el('b', { class: 'tfg-atlas__id' }, family),
       el('small', {}, `${groups.length} variant${groups.length === 1 ? '' : 's'}`),
       familyLicense(family)),
     meta.Name && meta.Name !== family ? el('p', { class: 'tfg-atlas__name' }, String(meta.Name)) : null);

@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/MNI152NLin2009cAsym.json"
+     data-tfg-pages="{&#34;atlases&#34;:{&#34;DiFuMo&#34;:&#34;atlases/DiFuMo/&#34;,&#34;HOCPA&#34;:&#34;atlases/HOCPA/&#34;,&#34;HOCPAL&#34;:&#34;atlases/HOCPAL/&#34;,&#34;HOSPA&#34;:&#34;atlases/HOSPA/&#34;,&#34;MASSP20&#34;:&#34;atlases/MASSP20/&#34;,&#34;MIAL67ThalamicNuclei&#34;:&#34;atlases/MIAL67ThalamicNuclei/&#34;,&#34;Schaefer2018&#34;:&#34;atlases/Schaefer2018/&#34;},&#34;licenses&#34;:{&#34;archive:CC-BY-4.0&#34;:&#34;../../licenses/CC-BY-4.0/&#34;}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,19 +760,16 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">MNI152NLin2009cAsym</h1>
+        <span class="tfg-version tfg-version--legacy" title="Not migrated to TemplateFlow 2.0 yet: file names and metadata of TemplateFlow 1.x">TemplateFlow 1.x</span>
       </div>
       <p class="tfg-head__name">ICBM 152 Nonlinear Asymmetrical template version 2009c</p>
     </div>
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span></span>
       </button>
-      <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
-  <li class="is-yes">✓ Modify &amp; share</li>
-  <li class="is-yes">✓ Commercial use</li>
-<li class="is-req">Attribution required</li></ul>
-</div>
+      <div data-tfg-license-perms></div>
       <ul class="tfg-lic-assets" data-tfg-license-assets hidden></ul>
       <p class="tfg-offscreen" aria-live="polite" data-tfg-license-live></p>
     </div>
@@ -759,17 +850,18 @@ T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm, 3 mm, 4 mm    </li>
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL</dd><dt>Curators</dt><dd>Ciric R, Markiewicz CJ, Esteban O</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL</dd><dt>Curators</dt><dd>Ciric R, Markiewicz CJ, Esteban O</dd>      <dt id="license">License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
-<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span>
+<br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 TemplateFlow records
 <b>MIAL67ThalamicNuclei</b> (CC BY 4.0).
         The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Homo sapiens</em></dd><dt>RRID</dt><dd><a href="https://scicrunch.org/resolver/RRID:SCR_008796" rel="noopener">RRID:SCR_008796</a></dd>      <dt>Atlases</dt>
-      <dd><button type="button" class="tfg-chip" data-focus-family="DiFuMo">DiFuMo <small>10</small></button> <button type="button" class="tfg-chip" data-focus-family="HOCPA">HOCPA <small>6</small></button> <button type="button" class="tfg-chip" data-focus-family="HOCPAL">HOCPAL <small>6</small></button> <button type="button" class="tfg-chip" data-focus-family="HOSPA">HOSPA <small>7</small></button> <button type="button" class="tfg-chip" data-focus-family="MASSP20">MASSP20 <small>1</small></button> <button type="button" class="tfg-chip" data-focus-family="MIAL67ThalamicNuclei">MIAL67ThalamicNuclei <small>2</small></button> <button type="button" class="tfg-chip" data-focus-family="Schaefer2018">Schaefer2018 <small>32</small></button> </dd>
+      <dd><button type="button" class="tfg-chip" data-focus-family="DiFuMo">DiFuMo <small>10</small></button> <button type="button" class="tfg-chip" data-focus-family="HOCPA">HOCPA <small>6</small></button> <button type="button" class="tfg-chip" data-focus-family="HOCPAL">HOCPAL <small>6</small></button> <button type="button" class="tfg-chip" data-focus-family="HOSPA">HOSPA <small>7</small></button> <button type="button" class="tfg-chip" data-focus-family="MASSP20">MASSP20 <small>1</small></button> <button type="button" class="tfg-chip" data-focus-family="MIAL67ThalamicNuclei">MIAL67ThalamicNuclei <small>2</small></button> <button type="button" class="tfg-chip" data-focus-family="Schaefer2018">Schaefer2018 <small>32</small></button>         <br><span class="tfg-muted">Each atlas has its own page:
+<a href="atlases/DiFuMo/">DiFuMo</a>, <a href="atlases/HOCPA/">HOCPA</a>, <a href="atlases/HOCPAL/">HOCPAL</a>, <a href="atlases/HOSPA/">HOSPA</a>, <a href="atlases/MASSP20/">MASSP20</a>, <a href="atlases/MIAL67ThalamicNuclei/">MIAL67ThalamicNuclei</a>, <a href="atlases/Schaefer2018/">Schaefer2018</a>.</span></dd>
     </dl>
 
     <h3>Resolutions</h3>
@@ -813,26 +905,28 @@ TemplateFlow records
     </details>
   </section>
 
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL (2011). Unbiased average age-appropriate atlases for pediatric studies. NeuroImage, 54(1), 313-327.        <a href="https://doi.org/10.1016/j.neuroimage.2010.07.033" rel="noopener">doi:10.1016/j.neuroimage.2010.07.033</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Fonov_2011, title={Unbiased average age-appropriate atlases for pediatric studies}, volume={54}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2010.07.033}, DOI={10.1016/j.neuroimage.2010.07.033}, number={1}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, Vladimir and Evans, Alan C. and Botteron, Kelly and Almli, C. Robert and McKinstry, Robert C. and Collins, D. Louis}, year={2011}, month=Jan, pages={313–327} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Fonov V, Evans A, McKinstry R, Almli C, Collins D (2009). Unbiased nonlinear average age-appropriate brain templates from birth to adulthood. NeuroImage, 47, S102.        <a href="https://doi.org/10.1016/S1053-8119(09)70884-5" rel="noopener">doi:10.1016/S1053-8119(09)70884-5</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Fonov_2009, title={Unbiased nonlinear average age-appropriate brain templates from birth to adulthood}, volume={47}, ISSN={1053-8119}, url={https://doi.org/10.1016/S1053-8119(09)70884-5}, DOI={10.1016/s1053-8119(09)70884-5}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, VS and Evans, AC and McKinstry, RC and Almli, CR and Collins, DL}, year={2009}, month=July, pages={S102} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Collins DL, Zijdenbos AP, Baaré WFC, Evans AC (1999). ANIMAL+INSECT: Improved Cortical Structure Segmentation. Lecture Notes in Computer Science, 210-223.        <a href="https://doi.org/10.1007/3-540-48714-X_16" rel="noopener">doi:10.1007/3-540-48714-X_16</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@inbook{Collins_1999, title={ANIMAL+INSECT: Improved Cortical Structure Segmentation}, ISBN={9783540487142}, ISSN={0302-9743}, url={https://doi.org/10.1007/3-540-48714-X_16}, DOI={10.1007/3-540-48714-x_16}, booktitle={Information Processing in Medical Imaging}, publisher={Springer Berlin Heidelberg}, author={Collins, D. Louis and Zijdenbos, Alex P. and Baaré, Wim F. C. and Evans, Alan C.}, year={1999}, pages={210–223} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
-    <h3>Links</h3>
-    <ul class="tfg-links">
-<li><a href="http://nist.mni.mcgill.ca/?p=904" rel="noopener">http://nist.mni.mcgill.ca/?p=904</a></li>    </ul>
+  <li>
+Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL (2011). Unbiased average age-appropriate atlases for pediatric studies. NeuroImage, 54(1), 313-327.    <a href="https://doi.org/10.1016/j.neuroimage.2010.07.033" rel="noopener">doi:10.1016/j.neuroimage.2010.07.033</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Fonov_2011, title={Unbiased average age-appropriate atlases for pediatric studies}, volume={54}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2010.07.033}, DOI={10.1016/j.neuroimage.2010.07.033}, number={1}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, Vladimir and Evans, Alan C. and Botteron, Kelly and Almli, C. Robert and McKinstry, Robert C. and Collins, D. Louis}, year={2011}, month=Jan, pages={313–327} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Fonov V, Evans A, McKinstry R, Almli C, Collins D (2009). Unbiased nonlinear average age-appropriate brain templates from birth to adulthood. NeuroImage, 47, S102.    <a href="https://doi.org/10.1016/S1053-8119(09)70884-5" rel="noopener">doi:10.1016/S1053-8119(09)70884-5</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Fonov_2009, title={Unbiased nonlinear average age-appropriate brain templates from birth to adulthood}, volume={47}, ISSN={1053-8119}, url={https://doi.org/10.1016/S1053-8119(09)70884-5}, DOI={10.1016/s1053-8119(09)70884-5}, journal={NeuroImage}, publisher={Elsevier BV}, author={Fonov, VS and Evans, AC and McKinstry, RC and Almli, CR and Collins, DL}, year={2009}, month=July, pages={S102} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Collins DL, Zijdenbos AP, Baaré WFC, Evans AC (1999). ANIMAL+INSECT: Improved Cortical Structure Segmentation. Lecture Notes in Computer Science, 210-223.    <a href="https://doi.org/10.1007/3-540-48714-X_16" rel="noopener">doi:10.1007/3-540-48714-X_16</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@inbook{Collins_1999, title={ANIMAL+INSECT: Improved Cortical Structure Segmentation}, ISBN={9783540487142}, ISSN={0302-9743}, url={https://doi.org/10.1007/3-540-48714-X_16}, DOI={10.1007/3-540-48714-x_16}, booktitle={Information Processing in Medical Imaging}, publisher={Springer Berlin Heidelberg}, author={Collins, D. Louis and Zijdenbos, Alex P. and Baaré, Wim F. C. and Evans, Alan C.}, year={1999}, pages={210–223} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="http://nist.mni.mcgill.ca/?p=904" rel="noopener">http://nist.mni.mcgill.ca/?p=904</a></li></ul>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
-      <p>When you use <b>MNI152NLin2009cAsym</b>, please cite the publications above (its license requires attribution), and TemplateFlow:</p>
+      <p>When you use <b>MNI152NLin2009cAsym</b>, please cite the publications above, and TemplateFlow:</p>
       <p class="tfg-cite__tf">
         Ciric R, Thompson WH, Lorenz R, Goncalves M, MacNicol EE, Markiewicz CJ, et al. (2022). TemplateFlow: FAIR-sharing of multi-scale, multi-species brain models. Nature Methods, 19(12), 1568-1571.
         <a href="https://doi.org/10.1038/s41592-022-01681-2" rel="noopener">doi:10.1038/s41592-022-01681-2</a>
@@ -849,22 +943,58 @@ Collins DL, Zijdenbos AP, Baaré WFC, Evans AC (1999). ANIMAL+INSECT: Improved C
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of MNI152NLin2009cAsym
 tflow.ls(&#39;MNI152NLin2009cAsym&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MNI152NLin2009cAsym&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNI152NLin2009cAsym&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of MNI152NLin2009cAsym
 tflow.ls(&#39;MNI152NLin2009cAsym&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MNI152NLin2009cAsym&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNI152NLin2009cAsym&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0: their snippets use those names.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of MNI152NLin2009cAsym
+tflow.ls(&#39;MNI152NLin2009cAsym&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNI152NLin2009cAsym&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNI152NLin2009cAsym&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of MNI152NLin2009cAsym
+tflow.ls(&#39;MNI152NLin2009cAsym&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNI152NLin2009cAsym&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNI152NLin2009cAsym&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
@@ -881,7 +1011,7 @@ datalad get tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz</c
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the MNI152NLin2009cAsym template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span> </p>
+    <p><span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span> </p>
 <pre class="tfg-pre" tabindex="0">Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
 Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is 
 hereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make 
@@ -965,7 +1095,7 @@ subjects or patients resulting from the use or misuse of this software package.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

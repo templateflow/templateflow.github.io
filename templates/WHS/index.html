@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/WHS.json"
+     data-tfg-pages="{&#34;atlases&#34;:{&#34;Osen2019&#34;:&#34;atlases/Osen2019/&#34;},&#34;licenses&#34;:{&#34;archive:CC-BY-4.0&#34;:&#34;../../licenses/CC-BY-4.0/&#34;}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,18 +760,19 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">WHS</h1>
+        <span class="tfg-version" title="File names and metadata follow TemplateFlow 2.0">TemplateFlow 2.0</span>
       </div>
       <p class="tfg-head__name">Waxholm Space atlas of the Sprague Dawley rat brain</p>
     </div>
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-4.0">CC BY-NC-SA 4.0</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span></span>
       </button>
       <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
-  <li class="is-no">✗ Commercial use</li>
-<li class="is-req">Attribution required</li><li class="is-req">Share-alike</li></ul>
+  <li class="is-yes">✓ Commercial use</li>
+<li class="is-req">Attribution required</li></ul>
 </div>
       <ul class="tfg-lic-assets" data-tfg-license-assets hidden></ul>
       <p class="tfg-offscreen" aria-live="polite" data-tfg-license-live></p>
@@ -687,7 +782,7 @@
   <ul class="tfg-facts">
     <li><span class="tfg-k">Species</span> <em>Rattus norvegicus</em> (Rat)</li>
     <li><span class="tfg-k">Data</span>
-T2star<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
+T2starw<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
 <li><span class="tfg-k">Updated</span> <time datetime="2026-12-10T20:56:55+01:00">2026-12-10</time></li>  </ul>
 
   <div class="tfg-workspace">
@@ -731,8 +826,8 @@ T2star<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
 
     <aside class="tfg-files" aria-label="Atlases and files">
       <div class="tfg-ptabs" role="tablist" aria-label="Panel">
-        <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>2</small></button>
-        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>32</small></button>
+        <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>1</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>35</small></button>
       </div>
       <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
         <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
@@ -740,7 +835,7 @@ T2star<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">32 files &middot; 2.0 GB</p>
+<p class="tfg-hint tfg-files__total">35 files &middot; 1.0 GB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -752,22 +847,23 @@ T2star<span class="tfg-sep">&middot;</span>0.0390625 mm, 0.1 mm    </li>
 
   <nav class="tfg-tabs" aria-label="Sections">
     <a href="#overview">Overview</a>
-    <a href="#publications">Publications</a>
+<a href="#about">About</a>    <a href="#publications">Publications</a>
     <a href="#get-it">Get it</a>
   </nav>
 
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Papp EA, Leergaard TB, Calabrese E, Johnson GA, Bjaalie JG</dd><dt>Curators</dt><dd>MacNicol E, Esteban O</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Papp EA, Leergaard TB, Calabrese E, Johnson GA, Bjaalie JG</dd><dt>Curators</dt><dd>MacNicol E, Esteban O</dd>      <dt id="license">License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-4.0">CC BY-NC-SA 4.0</span>
-<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC-BY-NC-SA-4.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-BY-4.0&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span>
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Rattus norvegicus</em></dd>      <dt>Atlases</dt>
-      <dd><button type="button" class="tfg-chip" data-focus-family="Osen2019">Osen2019 <small>4</small></button> <button type="button" class="tfg-chip" data-focus-family="v3">v3 <small>8</small></button> </dd>
+      <dd><button type="button" class="tfg-chip" data-focus-family="Osen2019">Osen2019 <small>5</small></button>         <br><span class="tfg-muted">Each atlas has its own page:
+<a href="atlases/Osen2019/">Osen2019</a>.</span></dd>
     </dl>
 
     <h3>Resolutions</h3>
@@ -822,22 +918,188 @@ data bit for bit.
     </details>
   </section>
 
+  <section id="about" class="tfg-section">
+    <h2>About this template</h2>
+    <div class="tfg-md"><p>The Waxholm Space (WHS) reference of the rat brain: MRI of the brain of a single adult male Sprague
+Dawley rat, scanned ex vivo in its skull at the Duke Center for In Vivo Microscopy, on which the WHS
+rat brain atlas is delineated (Papp et al., 2014). The atlas team, at the Neural Systems Laboratory
+of the University of Oslo, distributes the images and every version of the atlas in their NITRC
+project https://www.nitrc.org/projects/whs-sd-atlas/. TemplateFlow holds the T2*-weighted image, at
+its original 39 μm and at 0.1 mm, version 3 of the atlas (Osen et al., 2019), and brain masks and
+tissue images. TemplateFlow's RESILIENT templates were registered to this reference to carry the
+atlas's tissue classes to them (MacNicol et al., 2022); its other rat template, Fischer344, is
+independent of it.</p>
+<h3>Participants</h3>
+<p>One animal: an adult male Sprague Dawley rat (Charles River), 80 days old and weighing 397.6 g (Papp
+et al., 2014). It was perfused through the heart with saline and ProHance, a gadolinium contrast
+agent, then with ProHance in buffered formalin, to "increase MRI signal to noise ratio while
+preserving the tissue". The Duke University Institutional Animal Care and Use Committee approved the
+procedures.</p>
+<p>The specimen was scanned on a 7 T small-animal system (Magnex Scientific) in a 30 mm solenoid coil.
+The T2*-weighted image is a 3D gradient echo: TR 50 ms, TE 8.3 ms, two excitations, flip angle 60°,
+matrix 1024 × 512 × 512 over 40 × 20 × 20 mm, 39 μm isotropic. Diffusion-weighted
+images (78 μm), which TemplateFlow does not hold, were acquired in the same session.</p>
+<h3>Methods</h3>
+<p>The reference is one specimen, not an average. After reconstruction, every volume was registered to
+the T2-weighted b0 image with a 9-parameter affine transform of ANTs, to correct the linear part of
+eddy-current distortions, and the diffusion images were resampled without interpolation to the
+39 μm voxels of the T2*-weighted image. A brain mask was made by thresholding the diffusion-weighted
+volume (Papp et al., 2014).</p>
+<p>Waxholm Space, developed for the rodent brain by the INCF Digital Atlasing Task Force, "employs a
+continuous three-dimensional Cartesian coordinate system, with its origin set at the decussation of
+the anterior commissure". It is defined in the flat skull position, from which the reference
+deviates by 4°; Papp et al. (2014) also located bregma and lambda in the reference. Version 1.01 of
+the images (Papp et al., 2015) turned every volume from the orientation of the acquisition to RAS,
+without changing the delineations, and wrote the metric coordinates of the WHS origin into the NIfTI
+headers, so that coordinates read off the images are WHS coordinates in millimetres. TemplateFlow's
+<code>res-1</code> grid is that of version 1.01.</p>
+<h3>Atlases</h3>
+<p>Osen2019 is version 3 (v3.00, released in May 2019) of the WHS rat brain atlas, drawn by hand on the
+reference from its MRI and diffusion contrast. It builds on the 76 structures of version 1 (Papp et
+al., 2014) and the hippocampal region of version 2 (Kjonigsen et al., 2015), adding 40 structures of
+the auditory system and revising 10, "altogether 118 anatomical delineations" (Osen et al., 2019).
+The atlas team has since released v3.01 (October 2021), which sets to 0 the 165 voxels of label 44,
+presumably a remnant of the "inner ear" of version 2, which TemplateFlow keeps, and version 4
+(Kleven et al., 2023), with 222 structures. TemplateFlow keeps v3.00; version 4 is to come as a
+separate atlas. <a href="atlases/Osen2019/">docs/atlases/Osen2019.md</a> describes how it was made and
+its files.</p>
+<h3>Files</h3>
+<p>The <code>res-1</code> images come from the atlas team's NITRC project, on the grid of version 1.01: the
+T2*-weighted image (<code>WHS_SD_rat_T2star_v1.01.nii.gz</code>), the atlas (<code>WHS_SD_rat_atlas_v3.nii.gz</code>) and
+the brain mask of version 2 (<code>WHS_SD_v2_brainmask_bin.nii.gz</code>); the others are not files of the
+NITRC project. Oscar Esteban added them, with the <code>res-2</code> files at 0.1 mm, on 2020-03-03 (tpl-WHS
+commits a5727cb and 011e9a4). Three brain masks were added then:</p>
+<ul>
+<li><code>desc-v2brain_mask</code> (formerly <code>atlas-v3_desc-brain</code>) equals <code>WHS_SD_v2_brainmask_bin</code> in every
+  voxel. It holds the same voxels as the non-zero part of the authors' v1.01 brain mask, so it is
+  presumably the thresholded diffusion mask of Papp et al. (2014); it was not made from version 3.</li>
+<li><code>atlas-Osen2019_desc-brain_mask</code> (formerly <code>atlas-v3_desc-origBrain</code>) was made from the labels of
+  version 3: it holds at least 87% of the voxels of 103 structures and at most 0.03% of 16 others
+  (the nerves, the spinal cord, the inner ear, a few tracts, the periventricular gray and the
+  central canal), and lies within the union of the 103 with its holes filled. The exact steps are
+  not recorded.</li>
+<li><code>desc-brain_mask</code> contains all of the <code>atlas-Osen2019</code> mask, with the same extent, plus 2,550,120
+  voxels: parts of structures that mask leaves out (descending corticofugal pathways, periventricular
+  gray, optic tract and chiasm) and voxels with no label. How it was made is not recorded.</li>
+</ul>
+<p>The three <code>res-2</code> brain masks are the <code>res-1</code> masks resampled to 0.1 mm, by a method that was not
+recorded (they agree with nearest-neighbour or linear resampling in 99.5% to 99.97% of voxels). On
+2020-05-12 Oscar Esteban added, for nirodents, "a registration mask, by heavily dilating the
+original brain mask" and "a probabilistic brain mask to allow better brain extraction"
+(nipreps/nirodents#30). Both follow the <code>res-2</code> <code>desc-brain_mask</code> (the first contains it, the second
+is 0.96 to 1 inside it), but the dilation and smoothing are not recorded. The brain extraction of
+nirodents (https://github.com/nipreps/nirodents) asks TemplateFlow, with no atlas, for the
+<code>desc-brain</code> <code>probseg</code> (or else the <code>desc-brain</code> <code>mask</code>) and the <code>desc-BrainCerebellumExtraction</code>
+<code>mask</code>. In TemplateFlow 2.0 the masks keep their names and the probseg becomes
+<code>label-brain_probseg</code>, which client 26.0 still returns for the old query, with a FutureWarning
+(clients 25.x read the old names). Its registration target is the image of the suffix the user
+passes, <code>T2star</code> for WHS: client 26.0 returns <code>T2starw</code> for it, with the same warning.</p>
+<p><code>res-2_desc-tissues_dseg</code> (formerly <code>atlas-v3_dseg</code>, although it is not the atlas) is a tissue image
+made from version 3: its structures in the classes of RESILIENT's tissue labels, 1 gray matter, 2
+white matter and 3 CSF. It is not RESILIENT's image: those labels cover the forebrain and midbrain,
+while this one also labels the cerebellum and brainstem (1) and the fourth ventricle (3). Its class
+list is not recorded; a class per structure of version 3 reproduces 99.4% of its voxels. The <code>res-1</code>
+<code>desc-cerebrum</code> images hold RESILIENT's region lists instead, from Eilidh MacNicol's
+<code>scripts/cerebrum_dseg.py</code> (February 2020), from the forebrain and midbrain: 46 gray matter
+structures (1), and 22 white matter structures and the ventricular system (2; the script would give
+the ventricles 3).</p>
+<p>In December 2026 (see <code>CHANGES</code>), the two T2*-weighted images were written again, as float32, with
+the values of <code>WHS_SD_rat_T2star_v1.01.nii.gz</code> (10.2 to 32,766): <code>res-1</code> voxel for voxel, <code>res-2</code> as
+its trilinear sample at the centres of the 0.1 mm voxels (<code>scripts/restore_t2star.py</code>). The copies
+of 2020 held those values cut to int16 without rounding. TemplateFlow 2.0 names the two images
+<code>T2starw</code> (formerly <code>T2star</code>, which BIDS 1.11 replaces with <code>T2starw</code> or <code>T2starmap</code>). Every image
+now carries NIfTI sform and qform codes 5 (template) instead of 4 (MNI152)
+(<code>scripts/set_xform_codes.py</code>); the other images keep their data.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>res-1</code> <code>T2starw</code></td>
+<td>The T2*-weighted reference, at 0.039 mm (512 × 1024 × 512 voxels)</td>
+</tr>
+<tr>
+<td><code>res-2</code> <code>T2starw</code></td>
+<td>The same at 0.1 mm (200 × 400 × 200 voxels), made by TemplateFlow</td>
+</tr>
+<tr>
+<td><code>res-{1,2}</code> <code>desc-v2brain_mask</code></td>
+<td>Brain mask of atlas version 2</td>
+</tr>
+<tr>
+<td><code>atlas-Osen2019</code> <code>res-{1,2}</code> <code>desc-brain_mask</code></td>
+<td>Brain mask made from the atlas labels</td>
+</tr>
+<tr>
+<td><code>res-{1,2}</code> <code>desc-brain_mask</code></td>
+<td>Brain mask larger than the <code>atlas-Osen2019</code> one (above)</td>
+</tr>
+<tr>
+<td><code>res-2</code> <code>desc-BrainCerebellumExtraction_mask</code>, <code>label-brain_probseg</code></td>
+<td>Registration mask and probabilistic brain mask, for brain extraction</td>
+</tr>
+<tr>
+<td><code>res-2</code> <code>desc-tissues_dseg</code></td>
+<td>Tissue image: 1 GM, 2 WM, 3 CSF (<code>tpl-WHS_desc-tissues_dseg.tsv</code>)</td>
+</tr>
+<tr>
+<td><code>atlas-Osen2019</code> <code>res-1</code> <code>dseg</code>, <code>desc-cerebrum_dseg</code>, <code>desc-cerebrum_mask</code></td>
+<td>The atlas, and its forebrain and midbrain classes (above)</td>
+</tr>
+</tbody>
+</table>
+<h3>License</h3>
+<p>The template and its atlas are distributed under CC BY 4.0 (<code>CC-BY-4.0</code>, in <code>LICENSE</code>): "The atlas
+is shared under the CC BY 4.0 licence", says the NITRC project's page. That page gave CC BY-NC-SA
+4.0 in 2019 and 2020, when TemplateFlow copied the files, and CC BY-SA 4.0 in January 2022; the
+release notes of v4.01 and the link of the citation page still give CC BY-SA 4.0. Before
+TemplateFlow 2.0, TemplateFlow gave the license as "CC-by-nc-sa-4.0 International", with the text of
+CC BY-NC-SA 4.0. The atlas team asks users to name the atlas by its RRID (SCR_017124) and version,
+and to cite Kleven et al. (2023) with the publication of the version they use.</p>
+<h3>References</h3>
+<ul>
+<li>Kjonigsen LJ, Lillehaug S, Bjaalie JG, Witter MP, Leergaard TB (2015). Waxholm Space atlas of the
+  rat brain hippocampal region: Three-dimensional delineations based on magnetic resonance and
+  diffusion tensor imaging. NeuroImage 108:441-449. https://doi.org/10.1016/j.neuroimage.2014.12.080</li>
+<li>Kleven H, Bjerke IE, Clascá F, Groenewegen HJ, Bjaalie JG, Leergaard TB (2023). Waxholm Space
+  atlas of the rat brain: a 3D atlas supporting data analysis and integration. Nat Methods
+  20(11):1822-1829. https://doi.org/10.1038/s41592-023-02034-3</li>
+<li>MacNicol E, Wright P, Kim E, Brusini I, Esteban O, Simmons C, Turkheimer FE, Cash D (2022).
+  Age-Specific Adult Rat Brain MRI Templates and Tissue Probability Maps. Front Neuroinform
+  15:669049. https://doi.org/10.3389/fninf.2021.669049</li>
+<li>Osen KK, Imad J, Wennberg AE, Papp EA, Leergaard TB (2019). Waxholm Space atlas of the rat brain
+  auditory system: Three-dimensional delineations based on structural and diffusion tensor magnetic
+  resonance imaging. NeuroImage 199:38-56. https://doi.org/10.1016/j.neuroimage.2019.05.016</li>
+<li>Papp EA, Leergaard TB, Calabrese E, Johnson GA, Bjaalie JG (2014). Waxholm Space atlas of the
+  Sprague Dawley rat brain. NeuroImage 97:374-386. https://doi.org/10.1016/j.neuroimage.2014.04.001</li>
+<li>Papp EA, Leergaard TB, Calabrese E, Johnson GA, Bjaalie JG (2015). Addendum to "Waxholm Space atlas
+  of the Sprague Dawley rat brain" [NeuroImage 97 (2014) 374-386]. NeuroImage 105:561-562.
+  https://doi.org/10.1016/j.neuroimage.2014.10.017</li>
+</ul></div>
+    <p class="tfg-muted">From the template's README.md.</p>
+  </section>
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Papp EA, Leergaard TB, Calabrese E, Johnson GA, Bjaalie JG (2014). Waxholm Space atlas of the Sprague Dawley rat brain. NeuroImage, 97, 374-386.        <a href="https://doi.org/10.1016/j.neuroimage.2014.04.001" rel="noopener">doi:10.1016/j.neuroimage.2014.04.001</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Papp_2014, title={Waxholm Space atlas of the Sprague Dawley rat brain}, volume={97}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2014.04.001}, DOI={10.1016/j.neuroimage.2014.04.001}, journal={NeuroImage}, publisher={Elsevier BV}, author={Papp, Eszter A. and Leergaard, Trygve B. and Calabrese, Evan and Johnson, G. Allan and Bjaalie, Jan G.}, year={2014}, month=Aug, pages={374–386} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Papp EA, Leergaard TB, Calabrese E, Allan Johnson G, Bjaalie JG (2015). Addendum to “Waxholm Space atlas of the Sprague Dawley rat brain” [NeuroImage 97 (2014) 374-386]. NeuroImage, 105, 561-562.        <a href="https://doi.org/10.1016/j.neuroimage.2014.10.017" rel="noopener">doi:10.1016/j.neuroimage.2014.10.017</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Papp_2015, title={Addendum to “Waxholm Space atlas of the Sprague Dawley rat brain” [NeuroImage 97 (2014) 374-386]}, volume={105}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2014.10.017}, DOI={10.1016/j.neuroimage.2014.10.017}, journal={NeuroImage}, publisher={Elsevier BV}, author={Papp, Eszter A. and Leergaard, Trygve B. and Calabrese, Evan and Allan Johnson, G. and Bjaalie, Jan G.}, year={2015}, month=Jan, pages={561–562} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Kjonigsen LJ, Lillehaug S, Bjaalie JG, Witter MP, Leergaard TB (2015). Waxholm Space atlas of the rat brain hippocampal region: Three-dimensional delineations based on magnetic resonance and diffusion tensor imaging. NeuroImage, 108, 441-449.        <a href="https://doi.org/10.1016/j.neuroimage.2014.12.080" rel="noopener">doi:10.1016/j.neuroimage.2014.12.080</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Kjonigsen_2015, title={Waxholm Space atlas of the rat brain hippocampal region: Three-dimensional delineations based on magnetic resonance and diffusion tensor imaging}, volume={108}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2014.12.080}, DOI={10.1016/j.neuroimage.2014.12.080}, journal={NeuroImage}, publisher={Elsevier BV}, author={Kjonigsen, Lisa J. and Lillehaug, Sveinung and Bjaalie, Jan G. and Witter, Menno P. and Leergaard, Trygve B.}, year={2015}, month=Mar, pages={441–449} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Osen KK, Imad J, Wennberg AE, Papp EA, Leergaard TB (2019). Waxholm Space atlas of the rat brain auditory system: Three-dimensional delineations based on structural and diffusion tensor magnetic resonance imaging. NeuroImage, 199, 38-56.        <a href="https://doi.org/10.1016/j.neuroimage.2019.05.016" rel="noopener">doi:10.1016/j.neuroimage.2019.05.016</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Osen_2019, title={Waxholm Space atlas of the rat brain auditory system: Three-dimensional delineations based on structural and diffusion tensor magnetic resonance imaging}, volume={199}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2019.05.016}, DOI={10.1016/j.neuroimage.2019.05.016}, journal={NeuroImage}, publisher={Elsevier BV}, author={Osen, Kirsten K. and Imad, Jala and Wennberg, Arvind E. and Papp, Eszter A. and Leergaard, Trygve B.}, year={2019}, month=Oct, pages={38–56} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
+  <li>
+Papp EA, Leergaard TB, Calabrese E, Johnson GA, Bjaalie JG (2014). Waxholm Space atlas of the Sprague Dawley rat brain. NeuroImage, 97, 374-386.    <a href="https://doi.org/10.1016/j.neuroimage.2014.04.001" rel="noopener">doi:10.1016/j.neuroimage.2014.04.001</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Papp_2014, title={Waxholm Space atlas of the Sprague Dawley rat brain}, volume={97}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2014.04.001}, DOI={10.1016/j.neuroimage.2014.04.001}, journal={NeuroImage}, publisher={Elsevier BV}, author={Papp, Eszter A. and Leergaard, Trygve B. and Calabrese, Evan and Johnson, G. Allan and Bjaalie, Jan G.}, year={2014}, month=Aug, pages={374–386} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Papp EA, Leergaard TB, Calabrese E, Allan Johnson G, Bjaalie JG (2015). Addendum to “Waxholm Space atlas of the Sprague Dawley rat brain” [NeuroImage 97 (2014) 374-386]. NeuroImage, 105, 561-562.    <a href="https://doi.org/10.1016/j.neuroimage.2014.10.017" rel="noopener">doi:10.1016/j.neuroimage.2014.10.017</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Papp_2015, title={Addendum to “Waxholm Space atlas of the Sprague Dawley rat brain” [NeuroImage 97 (2014) 374-386]}, volume={105}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2014.10.017}, DOI={10.1016/j.neuroimage.2014.10.017}, journal={NeuroImage}, publisher={Elsevier BV}, author={Papp, Eszter A. and Leergaard, Trygve B. and Calabrese, Evan and Allan Johnson, G. and Bjaalie, Jan G.}, year={2015}, month=Jan, pages={561–562} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Kjonigsen LJ, Lillehaug S, Bjaalie JG, Witter MP, Leergaard TB (2015). Waxholm Space atlas of the rat brain hippocampal region: Three-dimensional delineations based on magnetic resonance and diffusion tensor imaging. NeuroImage, 108, 441-449.    <a href="https://doi.org/10.1016/j.neuroimage.2014.12.080" rel="noopener">doi:10.1016/j.neuroimage.2014.12.080</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Kjonigsen_2015, title={Waxholm Space atlas of the rat brain hippocampal region: Three-dimensional delineations based on magnetic resonance and diffusion tensor imaging}, volume={108}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2014.12.080}, DOI={10.1016/j.neuroimage.2014.12.080}, journal={NeuroImage}, publisher={Elsevier BV}, author={Kjonigsen, Lisa J. and Lillehaug, Sveinung and Bjaalie, Jan G. and Witter, Menno P. and Leergaard, Trygve B.}, year={2015}, month=Mar, pages={441–449} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Osen KK, Imad J, Wennberg AE, Papp EA, Leergaard TB (2019). Waxholm Space atlas of the rat brain auditory system: Three-dimensional delineations based on structural and diffusion tensor magnetic resonance imaging. NeuroImage, 199, 38-56.    <a href="https://doi.org/10.1016/j.neuroimage.2019.05.016" rel="noopener">doi:10.1016/j.neuroimage.2019.05.016</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Osen_2019, title={Waxholm Space atlas of the rat brain auditory system: Three-dimensional delineations based on structural and diffusion tensor magnetic resonance imaging}, volume={199}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2019.05.016}, DOI={10.1016/j.neuroimage.2019.05.016}, journal={NeuroImage}, publisher={Elsevier BV}, author={Osen, Kirsten K. and Imad, Jala and Wennberg, Arvind E. and Papp, Eszter A. and Leergaard, Trygve B.}, year={2019}, month=Oct, pages={38–56} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -860,39 +1122,75 @@ Osen KK, Imad J, Wennberg AE, Papp EA, Leergaard TB (2019). Waxholm Space atlas 
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of WHS
 tflow.ls(&#39;WHS&#39;)
+
 # Download the image shown in the viewer
-tflow.get(&#39;WHS&#39;, resolution=1, suffix=&#39;T2star&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+tflow.get(&#39;WHS&#39;, resolution=1, suffix=&#39;T2starw&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;WHS&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of WHS
 tflow.ls(&#39;WHS&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;WHS&#39;, resolution=1, suffix=&#39;T2starw&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;WHS&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (11 files of WHS had another name): their snippets use those names. 3 files are new in TemplateFlow 2.0 and need the client 26.0.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of WHS
+tflow.ls(&#39;WHS&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;WHS&#39;, resolution=1, suffix=&#39;T2star&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;WHS&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of WHS
+tflow.ls(&#39;WHS&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;WHS&#39;, resolution=1, suffix=&#39;T2star&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;WHS&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
     <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-WHS
-datalad get tpl-WHS/tpl-WHS_res-1_T2star.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
+datalad get tpl-WHS/tpl-WHS_res-1_T2starw.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-WHS
-datalad get tpl-WHS/tpl-WHS_res-1_T2star.nii.gz</code></pre></div>
+datalad get tpl-WHS/tpl-WHS_res-1_T2starw.nii.gz</code></pre></div>
   </section>
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the WHS template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-4.0">CC BY-NC-SA 4.0</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">https://creativecommons.org/licenses/by-nc-sa/4.0/</a></p>
+    <p><span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
 <pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC-BY-4.0
 
 Attribution 4.0 International
@@ -1367,7 +1665,7 @@ Creative Commons may be contacted at creativecommons.org.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

@@ -2,158 +2,338 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://www.templateflow.org/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/contributing/guidelines/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/contributing/naming/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/contributing/submission/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/usage/archive/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/usage/citing/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/usage/client/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/usage/versions/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/dhcpAsym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/dhcpSym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/dhcpVol/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/Fischer344/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/Fischer344/atlases/Goerzen2020/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/fsaverage/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/fsaverage/atlases/brainnetome/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/fsaverage/atlases/Desikan2006/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/fsaverage/atlases/Destrieux2005/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/fsaverage/atlases/Destrieux2009/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/fsaverage/atlases/Lausanne2018/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/fsaverage/atlases/Sabuncu2011/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/fsaverage/atlases/Schaefer2018/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/fsaverage/atlases/Yeo2011/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/fsLR/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI152Lin/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI152NLin2009aAsym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI152NLin2009aSym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI152NLin2009bAsym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI152NLin2009bSym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI152NLin2009cAsym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin2009cAsym/atlases/DiFuMo/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin2009cAsym/atlases/HOCPA/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin2009cAsym/atlases/HOCPAL/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin2009cAsym/atlases/HOSPA/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin2009cAsym/atlases/MASSP20/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin2009cAsym/atlases/MIAL67ThalamicNuclei/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin2009cAsym/atlases/Schaefer2018/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI152NLin2009cSym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin2009cSym/atlases/CerebrA/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/Buckner2011/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/Diedrichsen2009/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/DiFuMo/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/HCP/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/HOCPA/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/HOCPAL/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/HOSPA/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/Schaefer2018/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI152NLin6Sym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI305/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNIColin27/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNIInfant/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNIPediatricAsym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MouseIn/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MouseIn/atlases/CCFv3/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/NKI/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/NMT31Sym/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/NMT31Sym/atlases/CHARM/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/NMT31Sym/atlases/D99/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/NMT31Sym/atlases/SARM/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/NMT31Sym/docs/NMTv2-README/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/NMT31Sym/licenses/LicenseRef-D99/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/OASIS30ANTs/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/onavg/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/PNC/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/RESILIENT/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/SUIT/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/SUIT/atlases/Buckner2011/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/SUIT/atlases/Diedrichsen2009/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/UNCInfant/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/UNCInfant/atlases/AAL/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/VALiDATe29/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/VALiDATe29/atlases/VALiDATe/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/WHS/</loc>
-         <lastmod>2026-12-13</lastmod>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/WHS/atlases/Osen2019/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/atlases/Buckner2011/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/atlases/Diedrichsen2009/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/atlases/HOCPA/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/atlases/HOCPAL/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/atlases/HOSPA/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/atlases/Schaefer2018/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/licenses/CC-BY-4.0/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/licenses/CC-BY-SA-4.0/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/licenses/CC0-1.0/</loc>
+         <lastmod>2026-12-14</lastmod>
     </url>
 </urlset>

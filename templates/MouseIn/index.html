@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/MouseIn.json"
+     data-tfg-pages="{&#34;atlases&#34;:{&#34;CCFv3&#34;:&#34;atlases/CCFv3/&#34;},&#34;licenses&#34;:{&#34;archive:CC-BY-SA-4.0&#34;:&#34;../../licenses/CC-BY-SA-4.0/&#34;}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,17 +760,18 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">MouseIn</h1>
+        <span class="tfg-version" title="File names and metadata follow TemplateFlow 2.0">TemplateFlow 2.0</span>
       </div>
       <p class="tfg-head__name">In Vivo MP2RAGE Templates of the C57Bl6/J Mouse Brain</p>
     </div>
     <div class="tfg-head__license" data-tfg-license>
       <button type="button" class="tfg-lic-button" data-dialog="tfg-license" title="Read the license">
         <span class="tfg-lic-button__k" data-tfg-license-k>Template license</span>
-        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-SA-4.0">CC BY-NC-SA 4.0</span></span>
+        <span data-tfg-license-badge><span class="tfg-lic tfg-lic--share-alike" title="CC-BY-SA-4.0">CC BY-SA 4.0</span></span>
       </button>
       <div data-tfg-license-perms><ul class="tfg-perms" aria-label="What the license allows">
   <li class="is-yes">✓ Modify &amp; share</li>
-  <li class="is-no">✗ Commercial use</li>
+  <li class="is-yes">✓ Commercial use</li>
 <li class="is-req">Attribution required</li><li class="is-req">Share-alike</li></ul>
 </div>
       <ul class="tfg-lic-assets" data-tfg-license-assets hidden></ul>
@@ -687,7 +782,7 @@
   <ul class="tfg-facts">
     <li><span class="tfg-k">Species</span> <em>Mus musculus</em> (Mouse)</li>
     <li><span class="tfg-k">Data</span>
-T2w, T1map<span class="tfg-sep">&middot;</span>0.15 mm, 0.025 mm, 0.15 mm    </li>
+T2w, T1map, UNIT1, MP2RAGE<span class="tfg-sep">&middot;</span>0.15 mm, 0.025 mm, 0.15 mm    </li>
 <li><span class="tfg-k">Updated</span> <time datetime="2026-12-10T20:55:05+01:00">2026-12-10</time></li>  </ul>
 
   <div class="tfg-workspace">
@@ -732,7 +827,7 @@ T2w, T1map<span class="tfg-sep">&middot;</span>0.15 mm, 0.025 mm, 0.15 mm    </l
     <aside class="tfg-files" aria-label="Atlases and files">
       <div class="tfg-ptabs" role="tablist" aria-label="Panel">
         <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>1</small></button>
-        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>28</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>31</small></button>
       </div>
       <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
         <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
@@ -740,7 +835,7 @@ T2w, T1map<span class="tfg-sep">&middot;</span>0.15 mm, 0.025 mm, 0.15 mm    </l
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">28 files &middot; 564.6 MB</p>
+<p class="tfg-hint tfg-files__total">31 files &middot; 558.5 MB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -752,22 +847,23 @@ T2w, T1map<span class="tfg-sep">&middot;</span>0.15 mm, 0.025 mm, 0.15 mm    </l
 
   <nav class="tfg-tabs" aria-label="Sections">
     <a href="#overview">Overview</a>
-    <a href="#publications">Publications</a>
+<a href="#about">About</a>    <a href="#publications">Publications</a>
     <a href="#get-it">Get it</a>
   </nav>
 
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Kim E, MacNicol E, Cash D</dd><dt>Curators</dt><dd>MacNicol E, Kim E</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Kim E, MacNicol E, Cash D</dd><dt>Curators</dt><dd>MacNicol E, Kim E</dd>      <dt id="license">License</dt>
       <dd>
-        <span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-SA-4.0">CC BY-NC-SA 4.0</span>
-<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC-BY-NC-SA-4.0</a><br><span class="tfg-note">template_description.json says CC BY-NC-SA 4.0, but the LICENSE file is CC BY-SA 4.0 (no NonCommercial clause). The stricter terms are shown until this is resolved.</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-BY-SA-4.0&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+        <span class="tfg-lic tfg-lic--share-alike" title="CC-BY-SA-4.0">CC BY-SA 4.0</span>
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC-BY-SA-4.0</a>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Mus musculus</em></dd>      <dt>Atlases</dt>
-      <dd><button type="button" class="tfg-chip" data-focus-family="CCFv3">CCFv3 <small>5</small></button> </dd>
+      <dd><button type="button" class="tfg-chip" data-focus-family="CCFv3">CCFv3 <small>3</small></button>         <br><span class="tfg-muted">Each atlas has its own page:
+<a href="atlases/CCFv3/">CCFv3</a>.</span></dd>
     </dl>
 
     <h3>Resolutions</h3>
@@ -846,12 +942,154 @@ Populated contents after NIfTI sanitizing by the TF Manager.
     </details>
   </section>
 
+  <section id="about" class="tfg-section">
+    <h2>About this template</h2>
+    <div class="tfg-md"><p>A multi-contrast in vivo template of the adult C57Bl6/J mouse brain, made from MP2RAGE scans of 53
+wild-type mice at 0.15 mm: a T1-weighted image (UNIT1), a T1 map and the two inversion images, with
+tissue probability maps, brain and CSF masks, and two groupings of the regions of the Allen Mouse
+Brain Common Coordinate Framework (CCFv3), into 71 and 87 labels. Eugene Kim, Eilidh MacNicol,
+Jemeen Sreedharan and Diana Cash, of King's College London, describe it in an abstract of the ISMRM
+2022 meeting (Kim et al., 2022), its only description. The authors distribute it in Eilidh
+MacNicol's OSF project https://osf.io/szyqe/ (doi:10.17605/OSF.IO/SZYQE), where they added a pseudo
+T2-weighted image in 2026. It is TemplateFlow's only mouse template. Its <code>res-2</code> images are not
+another resolution of the template but the T1 map and UNIT1 in the space of the Allen CCFv3.</p>
+<h3>Participants</h3>
+<p>The template was "created from 53 wild-type C57Bl6/J mice (23 females) ranging from 12 to 56 weeks
+of age", scanned in vivo with MP2RAGE at 0.15 mm isotropic resolution on a 9.4 T Bruker BioSpec
+94/20, with an 86 mm volume resonator and a 2x2 phased array receiver coil (Kim et al., 2022). The
+abstract does not give the timing of the MP2RAGE sequence (inversion times, repetition time, flip
+angles), the anaesthesia, the imaging site or the ethics approval.</p>
+<h3>Methods</h3>
+<p>"T1w images and T1 relaxation time maps were generated from the MP2RAGE images. Additionally, bias
+field correction was applied to the two inversion time images (TI-1 and TI-2). These four sets of
+images were used to create the multi-contrast MouseIn template" (Kim et al., 2022). No source
+states the registration software, the averaging scheme, the number of iterations or whether the
+template is symmetric.</p>
+<p>The CCFv3 (Wang et al., 2020) was registered to the template, and its labels were combined into
+gray matter, white matter and CSF, the priors of the tissue probability maps: "Individual subject
+TPMs were created and averaged to produce the final MouseIn TPMs". The three maps are non-zero
+exactly in the brain mask, where they sum to 1. The 71 regions (below) are CCFv3 parcellations
+"combined into 71 larger regions and transformed to MouseIn space". No source says how the brain
+mask and the CSF mask were drawn; of the thresholds tried, the CSF probability map above 0.9 comes
+closest to the CSF mask (Dice 0.89).</p>
+<p>Eilidh MacNicol writes that "the values in the T1 maps are quantitative (&lt; 4 seconds) and the values
+of the UNIT1 images range between -0.5 and 0.5" (templateflow/templateflow#140). The T1 map has a
+median of 1.69 in the brain mask and 3.37 in the CSF mask, and reaches 4.26; every value of the
+template's UNIT1 in the brain mask is negative (-0.50 to -0.02).</p>
+<p>Only the T1 map and the UNIT1 image "were transformed to the Allen Brain Atlas space (CCFv3)"
+(templateflow/templateflow#140), on the 25 µm grid of the CCFv3 and masked to the brain, whose
+extent there matches the CCFv3 annotation (Dice 0.94). The UNIT1 in that space runs from 0 to 0.45:
+its values match the template's UNIT1 plus 0.5, an inference from the values that no source states.</p>
+<p>Kim et al. (2022) registered the T1 maps of a separate cohort, 57 mice of a knock-in model and their
+littermates, to a study-specific template, to MouseIn and to the ex vivo DSURQE template. The
+median correlation between co-registered images was slightly lower with MouseIn than with DSURQE
+but varied less, and the morphometric results with the two in vivo templates were closer to each
+other than to those with DSURQE. They conclude that "The in vivo MouseIn template may be a more
+suitable alternative to pre-existing ex vivo templates for in vivo mouse neuroimaging studies."</p>
+<h3>Atlases</h3>
+<p>The atlas CCFv3 holds the regions of the Allen CCFv3 (Wang et al., 2020), registered to the
+template, in two groupings by the template's authors, each region covering both hemispheres: seg-v1,
+71 regions (Kim et al., 2022), named <code>atlas-CCFv3_desc-DC</code> until TemplateFlow 2.0, and seg-v2, 87
+regions, each with an abbreviation and a brain part, which they added to their OSF project on
+2026-05-18 as <code>desc-DChv2</code>. The authors do not say what "DC" and "DChv2" stand for, nor how they
+made seg-v2. <a href="atlases/CCFv3/">docs/atlases/CCFv3.md</a> describes the two groupings, their files
+and terms.</p>
+<h3>Files</h3>
+<p>Except two images and the two region tables, which come from the authors' files of 2026 (below), the
+files are those the authors uploaded to their OSF project on 2021-11-10. TemplateFlow first added
+them on 2021-12-15 (templateflow/templateflow#110), with every image except the masks, the labels
+and the probability maps cut to int16: the T1 maps held only the whole numbers 0 to 4, and the UNIT1
+images only 0. After Eilidh MacNicol reported it (templateflow/templateflow#140), Oscar Esteban
+replaced the damaged images on 2022-04-14 with the authors' values (tpl-MouseIn commit 59491a0) and
+swapped the names <code>res-1</code> and <code>res-2</code>, so that <code>res-1</code> is the template's grid and <code>res-2</code> the CCFv3
+space. <code>CHANGES</code> does not record that replacement. The <code>res</code> blocks of <code>template_description.json</code>
+were not swapped then, and in both the x and y origins had the signs opposite to those of the images
+(presumably written in ITK's LPS convention). TemplateFlow 2.0 writes the blocks from the images,
+and gives the brain mask its own <code>res-3</code>: its x origin is 0.0042 mm off that of the other 0.15 mm
+images, and it lacks their small oblique terms, as in the authors' file. The two images that the
+authors added in 2026 share that grid (below).</p>
+<p>In December 2026 (tpl-MouseIn commit 95013d7; see <code>CHANGES</code>), the three tissue probability maps were
+written again from the authors' files (<code>scripts/restore_probsegs.py</code>), as int16 with <code>scl_slope</code> =
+max / 32767 and <code>scl_inter</code> 0, so they read as the authors' values within 1.5e-05 and sum to 1
+within 0.00005. The copies of 2021 and 2022 had each been divided by its own maximum (0.999982,
+0.977779 and 0.9489526), so that the three summed to up to 1.052. The 71 regions of seg-v1 are
+stored as int16 instead of uint8, unchanged (<code>scripts/set_storage.py</code>). Every image now carries
+NIfTI sform and qform codes 5 (template) instead of 4 (MNI152) (<code>scripts/set_xform_codes.py</code>); the
+other images keep their data.</p>
+<p>The same commit added the two images that the authors uploaded on 2026-05-18, which lie on the grid
+of their brain mask and so share its <code>res-3</code> (<code>scripts/add_osf_files.py</code>): their pseudo T2-weighted
+image (<code>desc-pseudo_T2w</code> there, float32, 0 to 56.29), as <code>res-3_T2w</code>, int16 with <code>scl_slope</code> = max /
+32767 (0.0017), so it reads as their values within 0.00086; and the 87 regions of seg-v2, as int16
+with the same labels, with their table. No source says how the pseudo T2-weighted image was made; in
+it, CSF is brighter than gray matter, and gray matter than white matter (medians 37.5 in the CSF
+mask, 26.9 and 19.7 where the gray and white matter probabilities exceed 0.8).</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>res-1</code> <code>UNIT1</code>, <code>T1map</code></td>
+<td>The T1-weighted image and the T1 map, with the head, at 0.15 mm (108 × 108 × 64 voxels)</td>
+</tr>
+<tr>
+<td><code>inv-1</code>, <code>inv-2</code> <code>res-1</code> <code>MP2RAGE</code></td>
+<td>The first and second inversion images, bias corrected</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>label-{GM,WM,CSF}_probseg</code></td>
+<td>Tissue probability maps</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>desc-CSF_mask</code></td>
+<td>CSF mask</td>
+</tr>
+<tr>
+<td><code>atlas-CCFv3</code> <code>seg-v1</code> <code>res-1</code> <code>dseg</code></td>
+<td>The 71 regions of seg-v1 (above)</td>
+</tr>
+<tr>
+<td><code>res-3</code> <code>desc-brain_mask</code>, <code>T2w</code>; <code>atlas-CCFv3</code> <code>seg-v2</code> <code>res-3</code> <code>dseg</code></td>
+<td>On a 0.15 mm grid of their own: the brain mask, the authors' pseudo T2-weighted image (made in a way no source records), and the 87 regions of seg-v2 (above)</td>
+</tr>
+<tr>
+<td><code>res-2</code> <code>desc-brain_T1map</code>, <code>desc-brain_UNIT1</code></td>
+<td>T1 map and UNIT1 (apparently plus 0.5, see Methods) in the CCFv3 space, brain only, at 0.025 mm (456 × 528 × 320 voxels)</td>
+</tr>
+</tbody>
+</table>
+<h3>License</h3>
+<p>The template is distributed under CC BY-SA 4.0 (<code>CC-BY-SA-4.0</code>, in <code>LICENSE</code>, the license file of
+the authors' OSF project, whose license setting points to "the file named license.txt", presumably
+this file); the abstract states that "All resources are openly available under a Creative Commons
+Attribution-ShareAlike license". The <code>template_description.json</code> of the authors and of TemplateFlow
+before 2.0 said "CC-by-nc-sa-4.0 International", which the license file and the abstract do not
+support. The regions and the priors of the probability maps were made from the Allen CCFv3, and the
+<code>res-2</code> images are in its space; the Allen Institute distributes the CCFv3 under its terms of use
+(see <a href="atlases/CCFv3/">docs/atlases/CCFv3.md</a>).</p>
+<h3>References</h3>
+<ul>
+<li>Kim E, MacNicol E, Sreedharan J, Cash D (2022). Evaluation of a new, openly accessible in vivo
+  MP2RAGE mouse brain template for registration and morphometric analysis. Proc Intl Soc Mag Reson
+  Med 30:2012. https://doi.org/10.58530/2022/2012</li>
+<li>Wang Q, Ding SL, Li Y, Royall J, Feng D, Lesnar P, Graddis N, Naeemi M, Facer B, Ho A, Dolbeare T,
+  Blanchard B, Dee N, Wakeman W, Hirokawa KE, Szafer A, Sunkin SM, Oh SW, Bernard A, Phillips JW,
+  Hawrylycz M, Koch C, Zeng H, Harris JA, Ng L (2020). The Allen Mouse Brain Common Coordinate
+  Framework: A 3D Reference Atlas. Cell 181(4):936-953.e20. https://doi.org/10.1016/j.cell.2020.04.007</li>
+</ul></div>
+    <p class="tfg-muted">From the template's README.md.</p>
+  </section>
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <p class="tfg-muted">No publication with a DOI is listed for this template.</p>
-    <h3>Links</h3>
-    <ul class="tfg-links">
-<li><a href="https://osf.io/szyqe/" rel="noopener">https://osf.io/szyqe/</a></li>    </ul>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="https://osf.io/szyqe/" rel="noopener">https://osf.io/szyqe/</a></li></ul>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -866,22 +1104,58 @@ Populated contents after NIfTI sanitizing by the TF Manager.
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of MouseIn
 tflow.ls(&#39;MouseIn&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MouseIn&#39;, resolution=3, suffix=&#39;T2w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MouseIn&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of MouseIn
 tflow.ls(&#39;MouseIn&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MouseIn&#39;, resolution=3, suffix=&#39;T2w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MouseIn&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (7 files of MouseIn had another name): their snippets use those names. 3 files are new in TemplateFlow 2.0 and need the client 26.0.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of MouseIn
+tflow.ls(&#39;MouseIn&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MouseIn&#39;, resolution=3, suffix=&#39;T2w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MouseIn&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of MouseIn
+tflow.ls(&#39;MouseIn&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MouseIn&#39;, resolution=3, suffix=&#39;T2w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MouseIn&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
@@ -898,8 +1172,8 @@ datalad get tpl-MouseIn/tpl-MouseIn_res-3_T2w.nii.gz</code></pre></div>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the MouseIn template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
-    <p><span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-SA-4.0">CC BY-NC-SA 4.0</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">https://creativecommons.org/licenses/by-nc-sa/4.0/</a></p>
-<p class="tfg-note">template_description.json says CC BY-NC-SA 4.0, but the LICENSE file is CC BY-SA 4.0 (no NonCommercial clause). The stricter terms are shown until this is resolved.</p><pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC-BY-SA-4.0
+    <p><span class="tfg-lic tfg-lic--share-alike" title="CC-BY-SA-4.0">CC BY-SA 4.0</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">https://creativecommons.org/licenses/by-sa/4.0/</a></p>
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC-BY-SA-4.0
 
 Attribution-ShareAlike 4.0 International
 
@@ -1405,7 +1679,7 @@ Creative Commons may be contacted at creativecommons.org.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

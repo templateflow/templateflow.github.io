@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/SUIT.json"
+     data-tfg-pages="{&#34;atlases&#34;:{&#34;Buckner2011&#34;:&#34;atlases/Buckner2011/&#34;,&#34;Diedrichsen2009&#34;:&#34;atlases/Diedrichsen2009/&#34;},&#34;licenses&#34;:{}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,6 +760,7 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">SUIT</h1>
+        <span class="tfg-version" title="File names and metadata follow TemplateFlow 2.0">TemplateFlow 2.0</span>
       </div>
       <p class="tfg-head__name">Spatially Unbiased Infratentorial Template (SUIT)</p>
     </div>
@@ -732,7 +827,7 @@ T1w, surfaces<span class="tfg-sep">&middot;</span>1 mm    </li>
     <aside class="tfg-files" aria-label="Atlases and files">
       <div class="tfg-ptabs" role="tablist" aria-label="Panel">
         <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>2</small></button>
-        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>29</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>34</small></button>
       </div>
       <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
         <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
@@ -740,7 +835,7 @@ T1w, surfaces<span class="tfg-sep">&middot;</span>1 mm    </li>
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">29 files &middot; 8.2 MB</p>
+<p class="tfg-hint tfg-files__total">34 files &middot; 4.4 MB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -752,22 +847,23 @@ T1w, surfaces<span class="tfg-sep">&middot;</span>1 mm    </li>
 
   <nav class="tfg-tabs" aria-label="Sections">
     <a href="#overview">Overview</a>
-    <a href="#publications">Publications</a>
+<a href="#about">About</a>    <a href="#publications">Publications</a>
     <a href="#get-it">Get it</a>
   </nav>
 
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Diedrichsen J</dd><dt>Curators</dt><dd>Diedrichsen J, Esteban O</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Diedrichsen J</dd><dt>Curators</dt><dd>Diedrichsen J, Esteban O</dd>      <dt id="license">License</dt>
       <dd>
         <span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-NC-3.0">CC BY-NC 3.0</span>
-<a href="https://creativecommons.org/licenses/by-nc/3.0/" rel="noopener">CC-BY-NC-3.0</a><br><span class="tfg-note">The LICENSE file states CC BY-NC 3.0 Unported and also includes a permissive &#34;for any purpose&#34; paragraph; the NonCommercial terms are shown.</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-BY-NC-3.0&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+<a href="https://creativecommons.org/licenses/by-nc/3.0/" rel="noopener">CC-BY-NC-3.0</a>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Homo sapiens</em></dd>      <dt>Atlases</dt>
-      <dd><button type="button" class="tfg-chip" data-focus-family="Buckner2011">Buckner2011 <small>8</small></button> <button type="button" class="tfg-chip" data-focus-family="Diedrichsen2009">Diedrichsen2009 <small>3</small></button> </dd>
+      <dd><button type="button" class="tfg-chip" data-focus-family="Buckner2011">Buckner2011 <small>6</small></button> <button type="button" class="tfg-chip" data-focus-family="Diedrichsen2009">Diedrichsen2009 <small>3</small></button>         <br><span class="tfg-muted">Each atlas has its own page:
+<a href="atlases/Buckner2011/">Buckner2011</a>, <a href="atlases/Diedrichsen2009/">Diedrichsen2009</a>.</span></dd>
     </dl>
 
     <h3>Resolutions</h3>
@@ -845,19 +941,182 @@ Populated contents after NIfTI sanitizing by the TF Manager.
     </details>
   </section>
 
+  <section id="about" class="tfg-section">
+    <h2>About this template</h2>
+    <div class="tfg-md"><p>A T1-weighted template of the human cerebellum and brainstem, the average of the MRI scans of 20
+young adults, built by Diedrichsen (2006). It preserves the anatomical detail of the cerebellum much
+better than the MNI whole-brain template, and it is spatially unbiased with respect to the affine
+alignment to MNI space: on average, each structure lies where it would after affine alignment to the
+ICBM152 template. The Diedrichsen lab, now at Western University, distributes it with a flat map of
+the cerebellum (Diedrichsen &amp; Zotow, 2015) and cerebellar atlases in its GitHub repository
+(https://github.com/DiedrichsenLab/cerebellar_atlases), and in its SUIT toolbox
+(https://github.com/jdiedrichsen/suit). That repository also holds cerebellar-only versions of
+MNI152NLin6Asym and MNI152NLin2009cSym; TemplateFlow's MNI152NLin6Asym also holds the two
+parcellations of Buckner2011 and the maximum-probability map of Diedrichsen2009.</p>
+<h3>The lab's README</h3>
+<p>The lab describes the template in <code>tpl-SUIT/README.md</code> of its repository, which was also the
+README of this template in TemplateFlow until version 2.0:</p>
+<blockquote>
+<p>The SUIT template is a cerebellar-only template developed by the Diedrichsen lab (Western University). 
+The template is based on the scans from 20 healthy, young individuals. </p>
+<p>Additional, we have developed a flatmap representation for data visualization. Note that this is based only on a outer hull surface appropriate for visualization of functional data - not an attempt of a complete unfolding of the cerebellum. </p>
+<p>For use of the template and flat map, please cite: </p>
+<p>Diedrichsen, J. (2006). A spatially unbiased atlas template of the human cerebellum.
+Neuroimage.  33(1, 127-138.</p>
+<p>Diedrichsen, J. &amp; Zotow, E. (2015). Surface-based display of volume-averaged cerebellar data. PLoS One, 7, e0133402.</p>
+<p>For more information, please see: https://www.diedrichsenlab.org/imaging/suit.htm</p>
+</blockquote>
+<p>Both its citations have slips: the 2006 article is in NeuroImage 33(1):127-138, and the 2015
+article, "Surface-Based Display of Volume-Averaged Cerebellar Imaging Data", in volume 10 of PLOS
+ONE (see References).</p>
+<h3>Participants</h3>
+<p>20 neurologically healthy adults (11 women, 9 men), aged 22 to 45 years (mean 27.25)
+(Diedrichsen, 2006). Each had a T1-weighted MPRAGE scan on a 3 T Philips Intera: 1 mm isotropic
+voxels, field of view 256 × 256 × 150 mm, TR 8.25 ms, lasting 575 s, with the SENSE factor set
+to 1 (k-space fully sampled). The Johns Hopkins School of Medicine Internal Review Board approved
+the study. Another 16 adults (6 women, 10 men, aged 18 to 29, mean 23.8) served for
+cross-validation.</p>
+<h3>Methods</h3>
+<p>Each scan was aligned to the ICBM152 template with a 12-parameter affine transform. The cerebellum
+and brainstem were isolated with an automated algorithm, corrected by hand where necessary, and
+the scan was multiplied by the resulting probability map. These images were normalized
+nonlinearly (cosine basis functions; SPM2 and the deformations toolbox) to the cerebellum of the
+colin27 brain, a single individual. The average of the 20 deformations defined the new space,
+unbiased with respect to the group; each scan was resampled into it (trilinear interpolation) and
+the images were averaged. This was repeated twice, each time with the new average as the target.
+The template measures 14.1 × 9.5 × 8.7 cm; normalization to it uses basis functions down to a
+cutoff of 1 cm (Diedrichsen, 2006).</p>
+<p>The same paper made a second version, SUIT*, unbiased with respect to the nonlinear normalization
+to the ICBM152 template, and recommends SUIT, "because it most closely represents the average size
+and geometry of the cerebellum". No source says which of the two the lab's file is; as the only
+template the lab distributes, it is presumably SUIT.</p>
+<p>Average coordinates in SUIT can be treated as average MNI coordinates (Diedrichsen, 2006). For a
+given brain, though, normalizations to SUIT and to the MNI template can differ by up to 1 cm, about
+5 mm on average, according to the lab's SUIT page (https://www.diedrichsenlab.org/imaging/suit.htm),
+which advises normalizing data and atlas with the same algorithm. The affine alignment had enlarged
+the 20 brains by 8% along x, 6% along y and 19% along z on average, so the template is slightly
+larger than the average cerebellum. Compared with normalization to the MNI whole-brain template,
+normalization to SUIT reduced the spread of individual fissures by 60% and increased peak t values
+and the activated volume in the cerebellar cortex by 5 to 15% (Diedrichsen, 2006).</p>
+<p>For the flat map, the scans of the same 20 participants were aligned to SUIT and averaged with
+Dartel into sharper grey and white matter templates. Surfaces were reconstructed on them with
+FreeSurfer, and the outer one, "a hull around the average grey matter body", was inflated and
+flattened with Caret (Diedrichsen &amp; Zotow, 2015). It is meant to display data averaged in
+volumetric group space.</p>
+<h3>Atlases</h3>
+<p>Diedrichsen2009, the probabilistic atlas of the cerebellum (Diedrichsen et al., 2009), labels 28
+lobular compartments, drawn by hand on the scans of 20 other young adults, and the deep cerebellar
+nuclei (6 labels), drawn on 7 T scans of 23 participants (Diedrichsen et al., 2011): one
+probability map per label and a maximum-probability map.
+<a href="atlases/Diedrichsen2009/">docs/atlases/Diedrichsen2009.md</a> describes SUIT's copy;
+<a href="../../atlases/Diedrichsen2009/"><code>tf::docs/atlases/Diedrichsen2009.md</code></a>, in the TemplateFlow Archive, describes how the atlas was
+made and evaluated.</p>
+<p>Buckner2011 assigns each cerebellar voxel to the cerebral network, out of 7 or 17, with the most
+similar resting-state connectivity, from 1,000 participants (Buckner et al., 2011), in the version
+the lab aligned to SUIT; each parcellation comes with a map of the confidence of the assignment.
+<a href="atlases/Buckner2011/">docs/atlases/Buckner2011.md</a> describes SUIT's copy, and
+<a href="../../atlases/Buckner2011/"><code>tf::docs/atlases/Buckner2011.md</code></a> the atlas. Both atlases are also mapped onto the flat map.</p>
+<h3>Files</h3>
+<p>TemplateFlow took the files from the lab's repository in April 2024 (commit 3617b24), whose data
+files have not changed since, apart from the name of the T1w. The atlas volumes keep the lab's
+values, in RAS orientation, labels as int16 without scaling (uint8 until December 2026;
+<code>scripts/set_storage.py</code>) and probabilities as float32. The copy of the T1w
+made then held only the integer part of the lab's values: 330 distinct values instead of 30,893,
+and the 57,707 voxels below 1 had become 0. In December 2026 it was replaced by the lab's file at
+commit 6857dfa, as the lab stores it: int16 with <code>scl_slope</code> 0.0100635 and <code>scl_inter</code> 0, values
+from 0 to 329.75 (<code>scripts/copy_t1w.py</code>). The same fix added two entries missing from the label
+tables of the GIFTI files and corrected slips of the lab's tables (<code>CHANGES</code> lists each), and set
+the NIfTI sform and qform codes of every image to 5 (template) instead of 4 (MNI152): SUIT space
+is not MNI-152 space.
+The three GIFTI label files store their labels as int32, the type the GIFTI format sets for
+label files, instead of the lab's uint8 (December 2026, <code>scripts/set_label_int32.py</code>); their
+values are the same.</p>
+<p>In TemplateFlow 2.0, the confidence maps of Buckner2011, formerly <code>stat-confidence_dseg</code>, are
+<code>stat-confidence_statmap</code>: silhouette values from -1 to 1, not labels. <code>stat</code> and <code>statmap</code> are
+TemplateFlow names, from the BIDS extension proposal BEP041 and from nilearn. The file the lab
+names <code>tpl-SUIT_sulc.shape.gii</code> is <code>curv.shape.gii</code> here: its GIFTI metadata names its data
+"Folding (Mean Curvature)", and the lab's software shows it as the grey underlay of the flat map.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>res-1</code> <code>T1w</code></td>
+<td>The template, at 1 mm (141 × 95 × 87 voxels)</td>
+</tr>
+<tr>
+<td><code>flat.surf.gii</code></td>
+<td>The flat map: 28,935 vertices, 56,588 triangles</td>
+</tr>
+<tr>
+<td><code>curv.shape.gii</code></td>
+<td>Mean curvature of the folded cerebellar surface, at each vertex of the flat map</td>
+</tr>
+<tr>
+<td><code>atlas-Buckner2011_seg-{7n,17n}</code>: <code>res-1_dseg</code>, <code>dseg.tsv</code>, <code>dseg.label.gii</code></td>
+<td>The networks, in the volume and on the flat map, and their table</td>
+</tr>
+<tr>
+<td><code>atlas-Buckner2011_seg-{7n,17n}_res-1_stat-confidence_statmap</code></td>
+<td>Confidence (silhouette) of each voxel's assignment</td>
+</tr>
+<tr>
+<td><code>atlas-Diedrichsen2009</code>: <code>res-1_dseg</code>, <code>res-1_probseg</code>, <code>dseg.tsv</code>, <code>probseg.tsv</code>, <code>dseg.label.gii</code></td>
+<td>Maximum-probability map, 34 probability maps, their tables, the lobules on the flat map</td>
+</tr>
+</tbody>
+</table>
+<p>The lab's repository also holds four deformations to SUIT from its cerebellar-only MNI templates
+(<code>tpl-SUIT_from-*_xfm.nii</code>), which TemplateFlow does not distribute (templateflow/tpl-SUIT#2).</p>
+<h3>License</h3>
+<p>The template and both atlases are distributed under the Creative Commons Attribution-NonCommercial
+3.0 Unported License (<code>CC-BY-NC-3.0</code>). <code>LICENSE</code> keeps the lab's text, which grants it for "The
+SUIT template, associated files and atlases", as the lab's download page does for all its data
+sets; the same text then grants permission "to use, copy, modify, and distribute this software
+and its documentation for any purpose and without fee", provided that the copyright notice
+appears in all copies. The lab's other sources differ. The README at the root of its repository
+said, when TemplateFlow took the files in April 2024 (commit 3617b24), that the atlases were
+under CC BY-ND (Attribution - No derivatives); since September 2026, it says that they are under
+CC BY, unless their paper says otherwise. The lab's Python package SUITPy
+(https://github.com/DiedrichsenLab/SUITPy), under the MIT License, ships the flat map and its
+curvature file with the same bytes as TemplateFlow's, and does not say whether that license
+covers them.</p>
+<h3>References</h3>
+<ul>
+<li>Buckner RL, Krienen FM, Castellanos A, Diaz JC, Yeo BTT (2011). The organization of the human
+  cerebellum estimated by intrinsic functional connectivity. J Neurophysiol 106(5):2322-2345.
+  https://doi.org/10.1152/jn.00339.2011</li>
+<li>Diedrichsen J (2006). A spatially unbiased atlas template of the human cerebellum. NeuroImage
+  33(1):127-138. https://doi.org/10.1016/j.neuroimage.2006.05.056</li>
+<li>Diedrichsen J, Balsters JH, Flavell J, Cussans E, Ramnani N (2009). A probabilistic MR atlas of
+  the human cerebellum. NeuroImage 46(1):39-46. https://doi.org/10.1016/j.neuroimage.2009.01.045</li>
+<li>Diedrichsen J, Maderwald S, Küper M, Thürling M, Rabe K, Gizewski ER, Ladd ME, Timmann D (2011).
+  Imaging the deep cerebellar nuclei: A probabilistic atlas and normalization procedure.
+  NeuroImage 54(3):1786-1794. https://doi.org/10.1016/j.neuroimage.2010.10.035</li>
+<li>Diedrichsen J, Zotow E (2015). Surface-Based Display of Volume-Averaged Cerebellar Imaging Data.
+  PLoS One 10(7):e0133402. https://doi.org/10.1371/journal.pone.0133402</li>
+</ul></div>
+    <p class="tfg-muted">From the template's README.md.</p>
+  </section>
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Diedrichsen J (2006). A spatially unbiased atlas template of the human cerebellum. NeuroImage, 33(1), 127-138.        <a href="https://doi.org/10.1016/j.neuroimage.2006.05.056" rel="noopener">doi:10.1016/j.neuroimage.2006.05.056</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Diedrichsen_2006, title={A spatially unbiased atlas template of the human cerebellum}, volume={33}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2006.05.056}, DOI={10.1016/j.neuroimage.2006.05.056}, number={1}, journal={NeuroImage}, publisher={Elsevier BV}, author={Diedrichsen, Jörn}, year={2006}, month=Oct, pages={127–138} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Diedrichsen J, Zotow E (2015). Surface-Based Display of Volume-Averaged Cerebellar Imaging Data. PLOS ONE, 10(7), e0133402.        <a href="https://doi.org/10.1371/journal.pone.0133402" rel="noopener">doi:10.1371/journal.pone.0133402</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Diedrichsen_2015, title={Surface-Based Display of Volume-Averaged Cerebellar Imaging Data}, volume={10}, ISSN={1932-6203}, url={https://doi.org/10.1371/journal.pone.0133402}, DOI={10.1371/journal.pone.0133402}, number={7}, journal={PLOS ONE}, publisher={Public Library of Science (PLoS)}, author={Diedrichsen, Jörn and Zotow, Ewa}, editor={Sugihara, Izumi}, year={2015}, month=July, pages={e0133402} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
-    <h3>Links</h3>
-    <ul class="tfg-links">
-<li><a href="http://www.diedrichsenlab.org/imaging/suit.htm" rel="noopener">http://www.diedrichsenlab.org/imaging/suit.htm</a></li>    </ul>
+  <li>
+Diedrichsen J (2006). A spatially unbiased atlas template of the human cerebellum. NeuroImage, 33(1), 127-138.    <a href="https://doi.org/10.1016/j.neuroimage.2006.05.056" rel="noopener">doi:10.1016/j.neuroimage.2006.05.056</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Diedrichsen_2006, title={A spatially unbiased atlas template of the human cerebellum}, volume={33}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2006.05.056}, DOI={10.1016/j.neuroimage.2006.05.056}, number={1}, journal={NeuroImage}, publisher={Elsevier BV}, author={Diedrichsen, Jörn}, year={2006}, month=Oct, pages={127–138} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Diedrichsen J, Zotow E (2015). Surface-Based Display of Volume-Averaged Cerebellar Imaging Data. PLOS ONE, 10(7), e0133402.    <a href="https://doi.org/10.1371/journal.pone.0133402" rel="noopener">doi:10.1371/journal.pone.0133402</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Diedrichsen_2015, title={Surface-Based Display of Volume-Averaged Cerebellar Imaging Data}, volume={10}, ISSN={1932-6203}, url={https://doi.org/10.1371/journal.pone.0133402}, DOI={10.1371/journal.pone.0133402}, number={7}, journal={PLOS ONE}, publisher={Public Library of Science (PLoS)}, author={Diedrichsen, Jörn and Zotow, Ewa}, editor={Sugihara, Izumi}, year={2015}, month=July, pages={e0133402} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="http://www.diedrichsenlab.org/imaging/suit.htm" rel="noopener">http://www.diedrichsenlab.org/imaging/suit.htm</a></li></ul>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -876,32 +1135,68 @@ Diedrichsen J, Zotow E (2015). Surface-Based Display of Volume-Averaged Cerebell
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of SUIT
 tflow.ls(&#39;SUIT&#39;)
+
 # Download the image shown in the viewer
-tflow.get(&#39;SUIT&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+tflow.get(&#39;SUIT&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;SUIT&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of SUIT
 tflow.ls(&#39;SUIT&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;SUIT&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;SUIT&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (8 files of SUIT had another name): their snippets use those names. 5 files are new in TemplateFlow 2.0 and need the client 26.0.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of SUIT
+tflow.ls(&#39;SUIT&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;SUIT&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;SUIT&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of SUIT
+tflow.ls(&#39;SUIT&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;SUIT&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;SUIT&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
     <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-SUIT
-datalad get tpl-SUIT/tpl-SUIT_T1w.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
+datalad get tpl-SUIT/tpl-SUIT_res-1_T1w.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-SUIT
-datalad get tpl-SUIT/tpl-SUIT_T1w.nii.gz</code></pre></div>
+datalad get tpl-SUIT/tpl-SUIT_res-1_T1w.nii.gz</code></pre></div>
   </section>
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>
@@ -909,7 +1204,7 @@ datalad get tpl-SUIT/tpl-SUIT_T1w.nii.gz</code></pre></div>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the SUIT template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
     <p><span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-NC-3.0">CC BY-NC 3.0</span> <a href="https://creativecommons.org/licenses/by-nc/3.0/" rel="noopener">https://creativecommons.org/licenses/by-nc/3.0/</a></p>
-<p class="tfg-note">The LICENSE file states CC BY-NC 3.0 Unported and also includes a permissive &#34;for any purpose&#34; paragraph; the NonCommercial terms are shown.</p><pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC-BY-NC-3.0
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC-BY-NC-3.0
 
 Copyright (C) 2006-2023 Diedrichsenlab, Western University, London, Ontario, Canada
 
@@ -1001,7 +1296,7 @@ use or misuse of this software package.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

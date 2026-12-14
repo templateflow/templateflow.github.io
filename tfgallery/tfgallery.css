@@ -176,6 +176,7 @@
 .tfg-lic--attribution { background: #1565c0; }
 .tfg-lic--share-alike { background: #6a1b9a; }
 .tfg-lic--noncommercial { background: #bf360c; }
+.tfg-lic--restricted { background: #b71c1c; }
 .tfg-lic--unreviewed { background: #757575; }
 /* Files in view carry a different license than the template */
 .tfg-lic--mixed { background: #9a6700; }
@@ -229,6 +230,19 @@
 .tfg-cohort select { font-size: 0.85rem; font-weight: 700; padding: 0.2em 0.4em; }
 .md-typeset .tfg-head__name { margin: 0.2em 0 0; font-size: 1rem; color: var(--tfg-muted); }
 .md-typeset .tfg-crumbs { margin: 0 0 0.3em; font-size: 0.75rem; }
+.md-typeset .tfg-review { margin: 0.4em 0 0; font-size: 0.8rem; }
+.tfg-review__tag, .tfg-card__review {
+  display: inline-block;
+  border-radius: 0.25rem;
+  padding: 0.05em 0.5em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #5c4400;
+  background: #fff3cd;
+  border: 1px solid #f0d68a;
+  margin-right: 0.4em;
+}
+.tfg-card__review { margin: 0.3em 0 0 0.3em; }
 .tfg-head__license { max-width: 28rem; }
 .tfg-facts {
   display: flex;
@@ -665,3 +679,56 @@
 .tfg-legend { margin-right: 1em; }
 .tfg-legend--mni::before { background: var(--tfg-mni); }
 .tfg-legend--other::before { background: var(--tfg-other); }
+
+/* Which TemplateFlow the template follows (2.0, or 1.x until it migrates) */
+.tfg-version {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border: 1px solid currentColor;
+  border-radius: 1em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #1565c0;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.tfg-version--legacy { color: #616161; }
+
+/* --- Python client tabs (Get it) ------------------------------------------------------ */
+.tfg-client__tabs { display: flex; gap: 0.2rem; border-bottom: 1px solid var(--tfg-border); margin-bottom: 0.6rem; }
+.tfg-client__tabs [role="tab"] {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tfg-muted);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.45em 0.8em 0.35em;
+  cursor: pointer;
+}
+.tfg-client__tabs [role="tab"][aria-selected="true"] { color: var(--md-default-fg-color); border-bottom-color: var(--tfg-accent); }
+.tfg-client__tabs [role="tab"]:hover { color: var(--md-default-fg-color); }
+.tfg-tag--na { border-style: dotted; color: var(--tfg-muted); cursor: help; }
+.tfg-tag--na:hover { border-color: var(--tfg-border); color: var(--tfg-muted); }
+
+/* --- Validation of templates under review --------------------------------------------- */
+.md-typeset .tfg-review__validation .tfg-k { margin-right: 0.3em; }
+.md-typeset .tfg-review__validation.has-errors { color: #b71c1c; }
+
+/* --- Atlas cards: links to the atlas page and the license text ------------------------- */
+.md-typeset .tfg a.tfg-atlas__id { font-weight: 700; color: inherit; text-decoration: underline dotted; }
+.md-typeset .tfg a.tfg-atlas__id:hover { color: var(--tfg-accent); }
+.tfg-atlas__head .tfg-atlas__lictext { margin-left: auto; }
+
+/* --- Rendered Markdown (READMEs, atlas pages) ------------------------------------------ */
+.md-typeset .tfg-md { max-width: 48rem; }
+.md-typeset .tfg-md table { font-size: 0.75rem; display: block; overflow-x: auto; }
+.md-typeset .tfg-md code { word-break: break-word; }
+
+/* --- Atlas, document and license pages -------------------------------------------------- */
+.md-typeset .tfg-page__title { margin: 0.2em 0 0.1em; }
+.md-typeset .tfg-page .tfg-dl { max-width: 48rem; }
+.md-typeset ul.tfg-page__files { font-size: 0.75rem; }
+.md-typeset ul.tfg-page__files li { margin: 0.15em 0; }
+.md-typeset ul.tfg-page__files a { margin-left: 0.4em; }

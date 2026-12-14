@@ -91,9 +91,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -225,6 +223,95 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -240,8 +327,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -337,6 +426,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -503,6 +595,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -680,11 +775,11 @@
     </label>
     <label>Modality
       <select name="modality"><option value="">All</option>
-<option value="PD">PD</option><option value="Surface">Surface</option><option value="T1map">T1map</option><option value="T1w">T1w</option><option value="T2map">T2map</option><option value="T2star">T2star</option><option value="T2w">T2w</option>      </select>
+<option value="MP2RAGE">MP2RAGE</option><option value="PD">PD</option><option value="PDw">PDw</option><option value="Surface">Surface</option><option value="T1map">T1map</option><option value="T1w">T1w</option><option value="T2map">T2map</option><option value="T2starw">T2starw</option><option value="T2w">T2w</option><option value="UNIT1">UNIT1</option>      </select>
     </label>
     <label>License
       <select name="license"><option value="">All</option>
-<option value="public-domain">Public domain</option><option value="permissive">Permissive</option><option value="attribution">Attribution</option><option value="noncommercial">Noncommercial</option><option value="unreviewed">Unreviewed</option>      </select>
+<option value="public-domain">Public domain</option><option value="permissive">Permissive</option><option value="attribution">Attribution</option><option value="share-alike">Share alike</option><option value="noncommercial">Noncommercial</option><option value="unreviewed">Unreviewed</option>      </select>
     </label>
     <label class="tfg-check"><input type="checkbox" name="atlases" value="1"> Has atlases</label>
     <output class="tfg-count" aria-live="polite"></output>
@@ -757,9 +852,9 @@ No atlases &middot; 9 cohorts          </span>
     <article class="tfg-card"
              data-species="Rat"
              data-modality="T2w"
-             data-license="noncommercial"
-             data-atlases="2"
-             data-search="fischer344 mri-derived neuroanatomical atlas of the fischer 344 rat brain rattus norvegicus rat goerzen d fowler c devenyi ga germann j madularu d chakravarty mm near j goerzen2020 v4">
+             data-license="attribution"
+             data-atlases="1"
+             data-search="fischer344 mri-derived neuroanatomical atlas of the fischer 344 rat brain rattus norvegicus rat goerzen d fowler c devenyi ga germann j madularu d chakravarty mm near j goerzen2020">
       <a class="tfg-card__link" href="Fischer344/">
         <span class="tfg-card__thumb">
 <img src="_data/thumbs/Fischer344.webp" alt="" loading="lazy" width="200" height="200">        </span>
@@ -770,8 +865,8 @@ No atlases &middot; 9 cohorts          </span>
             Rat &middot;
 T2w          </span>
           <span class="tfg-card__meta">
-2 atlases          </span>
-          <span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-4.0">CC BY-NC-SA 4.0</span>
+1 atlas          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span>
         </span>
       </a>
     </article>
@@ -799,7 +894,7 @@ T1w, Surfaces          </span>
     <article class="tfg-card"
              data-species="Human"
              data-modality="Surface"
-             data-license="unreviewed"
+             data-license="permissive"
              data-atlases="0"
              data-search="fslr hcp pipelines&#39; fslr template homo sapiens human coalson ts glasser mf harms mp van essen dc ">
       <a class="tfg-card__link" href="fsLR/">
@@ -813,13 +908,13 @@ T1w, Surfaces          </span>
 Surfaces          </span>
           <span class="tfg-card__meta">
 No atlases          </span>
-          <span class="tfg-lic tfg-lic--unreviewed" title="LicenseRef-HCPpipelines">License unclear</span>
+          <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HCPpipelines">HCP Pipelines license</span>
         </span>
       </a>
     </article>
     <article class="tfg-card"
              data-species="Human"
-             data-modality="T1w T2w PD"
+             data-modality="T1w T2w PD PDw"
              data-license="permissive"
              data-atlases="0"
              data-search="mni152lin linear icbm average brain (icbm152) stereotaxic registration model homo sapiens human evans ac fox pt lancaster j zilles k woods r paus t simpson g pike b holmes c collins dl thompson p macdonald d iacoboni m schormann t amunts k palomero-gallagher n geyer s parsons l narr k kabani n legoualher g boomsma d cannon t kawashima r mazoyer b ">
@@ -831,7 +926,7 @@ No atlases          </span>
           <span class="tfg-card__name">Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model</span>
           <span class="tfg-card__meta">
             Human &middot;
-T1w, T2w, PD          </span>
+T1w, T2w, PD, PDw          </span>
           <span class="tfg-card__meta">
 No atlases          </span>
           <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
@@ -840,7 +935,7 @@ No atlases          </span>
     </article>
     <article class="tfg-card"
              data-species="Human"
-             data-modality="T1w T2w"
+             data-modality="T1w T2w PDw"
              data-license="permissive"
              data-atlases="0"
              data-search="mni152nlin2009aasym icbm 152 nonlinear asymmetrical template version 2009a homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl ">
@@ -852,7 +947,7 @@ No atlases          </span>
           <span class="tfg-card__name">ICBM 152 Nonlinear Asymmetrical template version 2009a</span>
           <span class="tfg-card__meta">
             Human &middot;
-T1w, T2w          </span>
+T1w, T2w, PDw          </span>
           <span class="tfg-card__meta">
 No atlases          </span>
           <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
@@ -861,7 +956,7 @@ No atlases          </span>
     </article>
     <article class="tfg-card"
              data-species="Human"
-             data-modality="T1w T2w T2map"
+             data-modality="T1w T2w PDw T2map"
              data-license="permissive"
              data-atlases="0"
              data-search="mni152nlin2009asym icbm 152 nonlinear symmetrical template version 2009a homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl ">
@@ -873,7 +968,7 @@ No atlases          </span>
           <span class="tfg-card__name">ICBM 152 Nonlinear Symmetrical template version 2009a</span>
           <span class="tfg-card__meta">
             Human &middot;
-T1w, T2w, T2map          </span>
+T1w, T2w, PDw, T2map          </span>
           <span class="tfg-card__meta">
 No atlases          </span>
           <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
@@ -882,7 +977,7 @@ No atlases          </span>
     </article>
     <article class="tfg-card"
              data-species="Human"
-             data-modality="T1w T2w"
+             data-modality="T1w T2w PDw"
              data-license="permissive"
              data-atlases="0"
              data-search="mni152nlin2009basym icbm 152 nonlinear asymmetrical template version 2009b homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl ">
@@ -894,7 +989,7 @@ No atlases          </span>
           <span class="tfg-card__name">ICBM 152 Nonlinear Asymmetrical template version 2009b</span>
           <span class="tfg-card__meta">
             Human &middot;
-T1w, T2w          </span>
+T1w, T2w, PDw          </span>
           <span class="tfg-card__meta">
 No atlases          </span>
           <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
@@ -903,7 +998,7 @@ No atlases          </span>
     </article>
     <article class="tfg-card"
              data-species="Human"
-             data-modality="T1w T2w"
+             data-modality="T1w T2w PDw"
              data-license="permissive"
              data-atlases="0"
              data-search="mni152nlin2009bsym icbm 152 nonlinear symmetrical template version 2009b homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl ">
@@ -915,7 +1010,7 @@ No atlases          </span>
           <span class="tfg-card__name">ICBM 152 Nonlinear Symmetrical template version 2009b</span>
           <span class="tfg-card__meta">
             Human &middot;
-T1w, T2w          </span>
+T1w, T2w, PDw          </span>
           <span class="tfg-card__meta">
 No atlases          </span>
           <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
@@ -925,7 +1020,7 @@ No atlases          </span>
     <article class="tfg-card"
              data-species="Human"
              data-modality="T1w T2w PD"
-             data-license="permissive"
+             data-license="unreviewed"
              data-atlases="7"
              data-search="mni152nlin2009casym icbm 152 nonlinear asymmetrical template version 2009c homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl difumo hocpa hocpal hospa massp20 mial67thalamicnuclei schaefer2018">
       <a class="tfg-card__link" href="MNI152NLin2009cAsym/">
@@ -939,7 +1034,7 @@ No atlases          </span>
 T1w, T2w, PD          </span>
           <span class="tfg-card__meta">
 7 atlases          </span>
-          <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
+          <span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span>
         </span>
       </a>
     </article>
@@ -947,8 +1042,8 @@ T1w, T2w, PD          </span>
              data-species="Human"
              data-modality="T1w T2w PD"
              data-license="permissive"
-             data-atlases="2"
-             data-search="mni152nlin2009csym icbm 152 nonlinear symmetrical template version 2009c homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl cereba cerebra">
+             data-atlases="1"
+             data-search="mni152nlin2009csym icbm 152 nonlinear symmetrical template version 2009c homo sapiens human fonov v evans ac botteron k almli cr mckinstry rc collins dl cerebra">
       <a class="tfg-card__link" href="MNI152NLin2009cSym/">
         <span class="tfg-card__thumb">
 <img src="_data/thumbs/MNI152NLin2009cSym.webp" alt="" loading="lazy" width="200" height="200">        </span>
@@ -959,7 +1054,7 @@ T1w, T2w, PD          </span>
             Human &middot;
 T1w, T2w, PD          </span>
           <span class="tfg-card__meta">
-2 atlases          </span>
+1 atlas          </span>
           <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
         </span>
       </a>
@@ -1092,8 +1187,8 @@ No atlases &middot; 6 cohorts          </span>
     </article>
     <article class="tfg-card"
              data-species="Mouse"
-             data-modality="T2w T1map"
-             data-license="noncommercial"
+             data-modality="T2w T1map UNIT1 MP2RAGE"
+             data-license="share-alike"
              data-atlases="1"
              data-search="mousein in vivo mp2rage templates of the c57bl6/j mouse brain mus musculus mouse kim e macnicol e cash d ccfv3">
       <a class="tfg-card__link" href="MouseIn/">
@@ -1104,10 +1199,10 @@ No atlases &middot; 6 cohorts          </span>
           <span class="tfg-card__name">In Vivo MP2RAGE Templates of the C57Bl6/J Mouse Brain</span>
           <span class="tfg-card__meta">
             Mouse &middot;
-T2w, T1map          </span>
+T2w, T1map, UNIT1, MP2RAGE          </span>
           <span class="tfg-card__meta">
 1 atlas          </span>
-          <span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-SA-4.0">CC BY-NC-SA 4.0</span>
+          <span class="tfg-lic tfg-lic--share-alike" title="CC-BY-SA-4.0">CC BY-SA 4.0</span>
         </span>
       </a>
     </article>
@@ -1220,8 +1315,8 @@ No atlases          </span>
              data-species="Rat"
              data-modality="T1w T1map"
              data-license="attribution"
-             data-atlases="1"
-             data-search="resilient age-specific adult rat brain mri templates and tissue probability maps rattus norvegicus rat macnicol e wright p kim e brusini i esteban o simmons c turkheimer fe cash d whs">
+             data-atlases="0"
+             data-search="resilient age-specific adult rat brain mri templates and tissue probability maps rattus norvegicus rat macnicol e wright p kim e brusini i esteban o simmons c turkheimer fe cash d ">
       <a class="tfg-card__link" href="RESILIENT/">
         <span class="tfg-card__thumb">
 <img src="_data/thumbs/RESILIENT.webp" alt="" loading="lazy" width="200" height="200">        </span>
@@ -1232,7 +1327,7 @@ No atlases          </span>
             Rat &middot;
 T1w, T1map          </span>
           <span class="tfg-card__meta">
-1 atlas &middot; 4 cohorts          </span>
+No atlases &middot; 4 cohorts          </span>
           <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span>
         </span>
       </a>
@@ -1260,7 +1355,7 @@ T1w, Surfaces          </span>
     </article>
     <article class="tfg-card"
              data-species="Human"
-             data-modality="T1w"
+             data-modality="T1w T2w"
              data-license="attribution"
              data-atlases="1"
              data-search="uncinfant unc infant 0-1-2 atlases homo sapiens human shi f yap pt wu g jia h gilmore jh lin w shen d aal">
@@ -1272,7 +1367,7 @@ T1w, Surfaces          </span>
           <span class="tfg-card__name">UNC Infant 0-1-2 Atlases</span>
           <span class="tfg-card__meta">
             Human &middot;
-T1w          </span>
+T1w, T2w          </span>
           <span class="tfg-card__meta">
 1 atlas &middot; 3 cohorts          </span>
           <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span>
@@ -1281,7 +1376,7 @@ T1w          </span>
     </article>
     <article class="tfg-card"
              data-species="Squirrel monkey"
-             data-modality="T1w T2w PD"
+             data-modality="T1w T2starw PD"
              data-license="attribution"
              data-atlases="1"
              data-search="validate29 the validate29 mri based multi-channel atlas of the squirrel monkey brain saimiri sciureus, saimiri boliviensis squirrel monkey schilling kg gao y stepniewska i wu tl wang f landman ba gore jc chen lm anderson aw validate">
@@ -1293,7 +1388,7 @@ T1w          </span>
           <span class="tfg-card__name">The VALiDATe29 MRI Based Multi-Channel Atlas of the Squirrel Monkey Brain</span>
           <span class="tfg-card__meta">
             Squirrel monkey &middot;
-T1w, T2w, PD          </span>
+T1w, T2starw, PD          </span>
           <span class="tfg-card__meta">
 1 atlas          </span>
           <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span>
@@ -1302,10 +1397,10 @@ T1w, T2w, PD          </span>
     </article>
     <article class="tfg-card"
              data-species="Rat"
-             data-modality="T2star"
-             data-license="noncommercial"
-             data-atlases="2"
-             data-search="whs waxholm space atlas of the sprague dawley rat brain rattus norvegicus rat papp ea leergaard tb calabrese e johnson ga bjaalie jg osen2019 v3">
+             data-modality="T2starw"
+             data-license="attribution"
+             data-atlases="1"
+             data-search="whs waxholm space atlas of the sprague dawley rat brain rattus norvegicus rat papp ea leergaard tb calabrese e johnson ga bjaalie jg osen2019">
       <a class="tfg-card__link" href="WHS/">
         <span class="tfg-card__thumb">
 <img src="_data/thumbs/WHS.webp" alt="" loading="lazy" width="200" height="200">        </span>
@@ -1314,10 +1409,10 @@ T1w, T2w, PD          </span>
           <span class="tfg-card__name">Waxholm Space atlas of the Sprague Dawley rat brain</span>
           <span class="tfg-card__meta">
             Rat &middot;
-T2star          </span>
+T2starw          </span>
           <span class="tfg-card__meta">
-2 atlases          </span>
-          <span class="tfg-lic tfg-lic--noncommercial" title="CC-BY-4.0">CC BY-NC-SA 4.0</span>
+1 atlas          </span>
+          <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span>
         </span>
       </a>
     </article>
@@ -1383,7 +1478,7 @@ T2star          </span>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["tabs"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

@@ -1,7 +1,8 @@
 // niivue wrapper for template profile pages: layers, label tables, view state.
 import { fileUrl } from './util.js';
 
-const ANAT = new Set(['T1w', 'T2w', 'T2star', 'T1map', 'PD', 'T2map', 'FLAIR', 'PDT2', 'T1rho']);
+const ANAT = new Set(['T1w', 'T2w', 'T2star', 'T2starw', 'T1map', 'PD', 'PDw', 'T2map', 'T2starmap',
+  'FLAIR', 'PDT2', 'T1rho', 'R1map', 'R2map', 'R2starmap', 'PDmap', 'MTsat', 'UNIT1', 'angio']);
 const VIEWS = {
   mpr: 'sliceTypeMultiplanar',
   ax: 'sliceTypeAxial',
@@ -9,7 +10,7 @@ const VIEWS = {
   sag: 'sliceTypeSagittal',
   '3d': 'sliceTypeRender',
 };
-export const MESH_PREFERENCE = ['midthickness', 'inflated', 'veryinflated', 'pial', 'white', 'sphere'];
+export const MESH_PREFERENCE = ['midthickness', 'inflated', 'veryinflated', 'pial', 'white', 'sphere', 'flat'];
 export const COLORMAPS = ['gray', 'bone', 'hot', 'warm', 'cool', 'plasma', 'viridis', 'inferno',
   'red', 'green', 'blue', 'winter'];
 
@@ -25,6 +26,7 @@ function volumeStyle(file, isBase) {
   if (file.suffix === 'dseg') return { colormap: 'gray', opacity: 0.6 };
   if (file.suffix === 'probseg') return { colormap: 'warm', opacity: 0.75 };
   if (file.suffix === 'mask') return { colormap: 'green', opacity: 0.4 };
+  if (file.suffix === 'statmap') return { colormap: 'warm', opacity: 0.75 };
   if (isBase) return { colormap: 'gray', opacity: 1 };
   return { colormap: ANAT.has(file.suffix) ? 'gray' : 'plasma', opacity: 0.5 };
 }
@@ -323,6 +325,12 @@ export class Viewer {
       const max = vol.global_max ?? vol.cal_max ?? 1;
       vol.cal_min = file.suffix === 'mask' ? 0.5 : 0.05 * max;
       vol.cal_max = file.suffix === 'mask' ? Math.max(1, max) : max;
+    }
+    // Statistical maps without negative values (e.g. confidence): the zeros stay transparent
+    if (file.suffix === 'statmap' && (vol.global_min ?? 0) >= 0) {
+      const max = vol.global_max ?? vol.cal_max ?? 1;
+      vol.cal_min = 0.05 * max;
+      vol.cal_max = max;
     }
     if (options.cal_min !== undefined) vol.cal_min = options.cal_min;
     if (options.cal_max !== undefined) vol.cal_max = options.cal_max;

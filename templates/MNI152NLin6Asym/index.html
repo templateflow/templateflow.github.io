@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/MNI152NLin6Asym.json"
+     data-tfg-pages="{&#34;atlases&#34;:{&#34;Buckner2011&#34;:&#34;atlases/Buckner2011/&#34;,&#34;Diedrichsen2009&#34;:&#34;atlases/Diedrichsen2009/&#34;,&#34;DiFuMo&#34;:&#34;atlases/DiFuMo/&#34;,&#34;HCP&#34;:&#34;atlases/HCP/&#34;,&#34;HOCPA&#34;:&#34;atlases/HOCPA/&#34;,&#34;HOCPAL&#34;:&#34;atlases/HOCPAL/&#34;,&#34;HOSPA&#34;:&#34;atlases/HOSPA/&#34;,&#34;Schaefer2018&#34;:&#34;atlases/Schaefer2018/&#34;},&#34;licenses&#34;:{}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,6 +760,7 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">MNI152NLin6Asym</h1>
+        <span class="tfg-version tfg-version--legacy" title="Not migrated to TemplateFlow 2.0 yet: file names and metadata of TemplateFlow 1.x">TemplateFlow 1.x</span>
       </div>
       <p class="tfg-head__name">FSL&#39;s MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain Stereotaxic Registration Model</p>
     </div>
@@ -736,7 +831,7 @@ T1w, T2w<span class="tfg-sep">&middot;</span>1 mm, 2 mm, 0.5 mm, 0.7 mm, 0.8 mm,
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">133 files &middot; 6.1 GB</p>
+<p class="tfg-hint tfg-files__total">133 files &middot; 4.5 GB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -755,15 +850,16 @@ T1w, T2w<span class="tfg-sep">&middot;</span>1 mm, 2 mm, 0.5 mm, 0.7 mm, 0.8 mm,
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Janke AL</dd><dt>Curators</dt><dd>Esteban O, Goncalves M</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Janke AL</dd><dt>Curators</dt><dd>Esteban O, Goncalves M</dd>      <dt id="license">License</dt>
       <dd>
         <span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span>
-<br><span class="tfg-note">template_description.json says &#34;See LICENSE file&#34;, but the template has no LICENSE file.</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+<br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Homo sapiens</em></dd><dt>RRID</dt><dd><a href="https://scicrunch.org/resolver/RRID:SCR_002823" rel="noopener">RRID:SCR_002823</a></dd>      <dt>Atlases</dt>
-      <dd><button type="button" class="tfg-chip" data-focus-family="Buckner2011">Buckner2011 <small>2</small></button> <button type="button" class="tfg-chip" data-focus-family="Diedrichsen2009">Diedrichsen2009 <small>1</small></button> <button type="button" class="tfg-chip" data-focus-family="DiFuMo">DiFuMo <small>5</small></button> <button type="button" class="tfg-chip" data-focus-family="HCP">HCP <small>3</small></button> <button type="button" class="tfg-chip" data-focus-family="HOCPA">HOCPA <small>8</small></button> <button type="button" class="tfg-chip" data-focus-family="HOCPAL">HOCPAL <small>8</small></button> <button type="button" class="tfg-chip" data-focus-family="HOSPA">HOSPA <small>8</small></button> <button type="button" class="tfg-chip" data-focus-family="Schaefer2018">Schaefer2018 <small>32</small></button> </dd>
+      <dd><button type="button" class="tfg-chip" data-focus-family="Buckner2011">Buckner2011 <small>2</small></button> <button type="button" class="tfg-chip" data-focus-family="Diedrichsen2009">Diedrichsen2009 <small>1</small></button> <button type="button" class="tfg-chip" data-focus-family="DiFuMo">DiFuMo <small>5</small></button> <button type="button" class="tfg-chip" data-focus-family="HCP">HCP <small>3</small></button> <button type="button" class="tfg-chip" data-focus-family="HOCPA">HOCPA <small>8</small></button> <button type="button" class="tfg-chip" data-focus-family="HOCPAL">HOCPAL <small>8</small></button> <button type="button" class="tfg-chip" data-focus-family="HOSPA">HOSPA <small>8</small></button> <button type="button" class="tfg-chip" data-focus-family="Schaefer2018">Schaefer2018 <small>32</small></button>         <br><span class="tfg-muted">Each atlas has its own page:
+<a href="atlases/Buckner2011/">Buckner2011</a>, <a href="atlases/Diedrichsen2009/">Diedrichsen2009</a>, <a href="atlases/DiFuMo/">DiFuMo</a>, <a href="atlases/HCP/">HCP</a>, <a href="atlases/HOCPA/">HOCPA</a>, <a href="atlases/HOCPAL/">HOCPAL</a>, <a href="atlases/HOSPA/">HOSPA</a>, <a href="atlases/Schaefer2018/">Schaefer2018</a>.</span></dd>
     </dl>
 
     <h3>Resolutions</h3>
@@ -802,16 +898,18 @@ none is recorded for this template's files.        The viewer shows when the fil
 
   </section>
 
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Evans AC, Janke AL, Collins DL, Baillet S (2012). Brain templates and atlases. NeuroImage, 62(2), 911-922.        <a href="https://doi.org/10.1016/j.neuroimage.2012.01.024" rel="noopener">doi:10.1016/j.neuroimage.2012.01.024</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Evans_2012, title={Brain templates and atlases}, volume={62}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2012.01.024}, DOI={10.1016/j.neuroimage.2012.01.024}, number={2}, journal={NeuroImage}, publisher={Elsevier BV}, author={Evans, Alan C. and Janke, Andrew L. and Collins, D. Louis and Baillet, Sylvain}, year={2012}, month=Aug, pages={911–922} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
-    <h3>Links</h3>
-    <ul class="tfg-links">
-<li><a href="https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Atlases" rel="noopener">https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Atlases</a></li>    </ul>
+  <li>
+Evans AC, Janke AL, Collins DL, Baillet S (2012). Brain templates and atlases. NeuroImage, 62(2), 911-922.    <a href="https://doi.org/10.1016/j.neuroimage.2012.01.024" rel="noopener">doi:10.1016/j.neuroimage.2012.01.024</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Evans_2012, title={Brain templates and atlases}, volume={62}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2012.01.024}, DOI={10.1016/j.neuroimage.2012.01.024}, number={2}, journal={NeuroImage}, publisher={Elsevier BV}, author={Evans, Alan C. and Janke, Andrew L. and Collins, D. Louis and Baillet, Sylvain}, year={2012}, month=Aug, pages={911–922} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Atlases" rel="noopener">https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Atlases</a></li></ul>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -828,22 +926,58 @@ Evans AC, Janke AL, Collins DL, Baillet S (2012). Brain templates and atlases. N
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of MNI152NLin6Asym
 tflow.ls(&#39;MNI152NLin6Asym&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MNI152NLin6Asym&#39;, resolution=3, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNI152NLin6Asym&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of MNI152NLin6Asym
 tflow.ls(&#39;MNI152NLin6Asym&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MNI152NLin6Asym&#39;, resolution=3, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNI152NLin6Asym&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0: their snippets use those names.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of MNI152NLin6Asym
+tflow.ls(&#39;MNI152NLin6Asym&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNI152NLin6Asym&#39;, resolution=3, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNI152NLin6Asym&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of MNI152NLin6Asym
+tflow.ls(&#39;MNI152NLin6Asym&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNI152NLin6Asym&#39;, resolution=3, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNI152NLin6Asym&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
@@ -861,7 +995,7 @@ datalad get tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-03_T1w.nii.gz</code></pr
     <p class="tfg-dialog__title" id="tfg-license-title">License of the MNI152NLin6Asym template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
     <p><span class="tfg-lic tfg-lic--unreviewed" title="See LICENSE file">License unclear</span> </p>
-<p class="tfg-note">template_description.json says &#34;See LICENSE file&#34;, but the template has no LICENSE file.</p><p class="tfg-muted">This template has no LICENSE file. Its metadata states: &ldquo;See LICENSE file&rdquo;.</p>  </dialog>
+<p class="tfg-muted">This template has no LICENSE file. Its metadata states: &ldquo;See LICENSE file&rdquo;.</p>  </dialog>
 
   <dialog class="tfg-dialog" id="tfg-preview" aria-labelledby="tfg-preview-title" data-search-exclude>
     <form method="dialog" class="tfg-dialog__close"><button aria-label="Close">&times;</button></form>
@@ -937,7 +1071,7 @@ datalad get tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-03_T1w.nii.gz</code></pr
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

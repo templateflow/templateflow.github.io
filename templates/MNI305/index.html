@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/MNI305.json"
+     data-tfg-pages="{&#34;atlases&#34;:{},&#34;licenses&#34;:{}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,6 +760,7 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">MNI305</h1>
+        <span class="tfg-version" title="File names and metadata follow TemplateFlow 2.0">TemplateFlow 2.0</span>
       </div>
       <p class="tfg-head__name">MNI Average Brain (305 MRI) Stereotaxic Registration Model</p>
     </div>
@@ -732,7 +827,7 @@ T1w<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>8 &middot; 10.6 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>8 &middot; 5.3 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -743,17 +838,17 @@ T1w<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
 
   <nav class="tfg-tabs" aria-label="Sections">
     <a href="#overview">Overview</a>
-    <a href="#publications">Publications</a>
+<a href="#about">About</a>    <a href="#publications">Publications</a>
     <a href="#get-it">Get it</a>
   </nav>
 
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Collins DL, Neelin P, Peters TM, Evans AC</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Collins DL, Neelin P, Peters TM, Evans AC</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt id="license">License</dt>
       <dd>
         <span class="tfg-lic tfg-lic--permissive" title="LicenseRef-HPND-MNI">MNI license</span>
-<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br><span class="tfg-muted">As stated in template_description.json: &ldquo;LicenseRef-HPND-MNI&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+<br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
@@ -803,19 +898,95 @@ Populated contents after NIfTI sanitizing by the TF Manager.
     </details>
   </section>
 
+  <section id="about" class="tfg-section">
+    <h2>About this template</h2>
+    <div class="tfg-md"><p>An average of the T1-weighted MRI scans of 305 young adults, registered linearly to an
+approximation of the stereotaxic space of the Talairach and Tournoux atlas, built at the
+Montreal Neurological Institute (MNI) by Evans et al. (1992, 1993). It defined the MNI space,
+and it is the model to which the MNI's linear registration program <code>mritotal</code>
+(Collins et al., 1994) registers brains by default
+(https://nist.mni.mcgill.ca/mni-average-brain-305-mri/).</p>
+<h3>Participants</h3>
+<p>305 young, normal, right-handed adults (239 men, 66 women; age 23.4 ± 4.1 years), from a
+database of MRI scans of volunteers at the MNI, scanned on a Philips Gyroscan 1.5 T:
+T1-weighted spin echo, TR 400 ms, TE 30 ms, 64 contiguous transverse slices of 2 mm, on a
+256 × 256 matrix (Evans et al., 1993).</p>
+<h3>Methods</h3>
+<p>The average was built in two stages (Evans et al., 1993). First, landmarks identified by hand
+on each scan (the anterior and posterior commissures and the extent of the brain) defined a
+linear transformation of nine parameters (three translations, three rotations and three scales)
+into Talairach space; the scans were resampled, normalized to the same mean intensity and
+averaged. Second, each original scan was registered automatically to that first average, by
+multi-scale cross-correlation with the same nine parameters (Collins et al., 1994), and the
+registered scans were averaged again, which reduced the subjectivity of the landmarks and
+sharpened the average. The average was computed on a grid of 256 × 256 × 160 voxels of
+0.67 × 0.86 × 0.75 mm, then resampled at 1 mm.</p>
+<p>Because the registration is linear, the anatomical differences that remain between brains blur
+the average, which is somewhat larger than most individual brains. The MNI notes that its Z
+coordinate is about +3.5 mm relative to that of the Talairach atlas.</p>
+<p>Colin Holmes made the brain mask semi-automatically. Its holes are filled, so it is one
+connected volume that includes non-brain tissue such as the CSF of the ventricles. The MNI's
+registration package (<code>mni_autoreg</code>) needs the head mask for nonlinear registration.</p>
+<h3>Files</h3>
+<p>The files come from the MNI's NIfTI distribution (<code>mni305_lin_nifti.zip</code>). The masks are the
+MNI's, stored as uint8. The T1w is stored as int16 with a scaling slope (<code>scl_slope</code> 0.00338,
+<code>scl_inter</code> 0; <code>scripts/rescale_t1w.py</code>), so it reads as the MNI's values, 0 to 110.8, within
+0.0017. The copy added to TemplateFlow in 2022 had only 111 distinct intensities, because its
+values had been truncated to whole numbers before rescaling; it was replaced in December 2026.
+The NIfTI sform and qform codes of all three files are 4.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>res-1</code> <code>T1w</code></td>
+<td>The average, at 1 mm (172 × 220 × 156 voxels)</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>desc-brain_mask</code></td>
+<td>Brain mask, including the CSF of the ventricles</td>
+</tr>
+<tr>
+<td><code>res-2</code> <code>desc-head_mask</code></td>
+<td>Head mask, at 2 mm (86 × 111 × 79 voxels)</td>
+</tr>
+</tbody>
+</table>
+<h3>License</h3>
+<p>The template is distributed under the MNI's copyright notice (<code>LicenseRef-HPND-MNI</code>, in <code>LICENSE</code>).</p>
+<h3>References</h3>
+<ul>
+<li>Collins DL, Neelin P, Peters TM, Evans AC (1994). Automatic 3D intersubject registration of MR
+  volumetric data in standardized Talairach space. J Comput Assist Tomogr 18(2):192-205.
+  https://doi.org/10.1097/00004728-199403000-00005</li>
+<li>Evans AC, Marrett S, Neelin P, Collins DL, Worsley KJ, Dai W, Milot S, Meyer E, Bub D (1992).
+  Anatomical mapping of functional activation in stereotactic coordinate space. NeuroImage
+  1(1):43-53. https://doi.org/10.1016/1053-8119(92)90006-9</li>
+<li>Evans AC, Collins DL, Mills SR, Brown ED, Kelly RL, Peters TM (1993). 3D statistical
+  neuroanatomical models from 305 MRI volumes. In: IEEE Conference Record, Nuclear Science
+  Symposium and Medical Imaging Conference, pp 1813-1817. https://doi.org/10.1109/NSSMIC.1993.373602</li>
+</ul></div>
+    <p class="tfg-muted">From the template's README.md.</p>
+  </section>
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Collins DL, Neelin P, Peters TM, Evans AC (1994). Automatic 3D Intersubject Registration of MR Volumetric Data in Standardized Talairach Space. Journal of Computer Assisted Tomography, 18(2), 192-205.        <a href="https://doi.org/10.1097/00004728-199403000-00005" rel="noopener">doi:10.1097/00004728-199403000-00005</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Collins_1994, title={Automatic 3D Intersubject Registration of MR Volumetric Data in Standardized Talairach Space}, volume={18}, ISSN={0363-8715}, url={https://doi.org/10.1097/00004728-199403000-00005}, DOI={10.1097/00004728-199403000-00005}, number={2}, journal={Journal of Computer Assisted Tomography}, publisher={Ovid Technologies (Wolters Kluwer Health)}, author={Collins, D. Louis and Neelin, Peter and Peters, Terrence M. and Evans, Alan C.}, year={1994}, month=Mar, pages={192–205} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Evans AC, Collins DL, Mills SR, Brown ED, Kelly RL, Peters TM (2005). 3D statistical neuroanatomical models from 305 MRI volumes. 1993 IEEE Conference Record Nuclear Science Symposium and Medical Imaging Conference, 1813-1817.        <a href="https://doi.org/10.1109/NSSMIC.1993.373602" rel="noopener">doi:10.1109/NSSMIC.1993.373602</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@inproceedings{Evans, series={NSSMIC-93}, title={3D statistical neuroanatomical models from 305 MRI volumes}, url={https://doi.org/10.1109/NSSMIC.1993.373602}, DOI={10.1109/nssmic.1993.373602}, booktitle={1993 IEEE Conference Record Nuclear Science Symposium and Medical Imaging Conference}, publisher={IEEE}, author={Evans, A.C. and Collins, D.L. and Mills, S.R. and Brown, E.D. and Kelly, R.L. and Peters, T.M.}, pages={1813–1817}, collection={NSSMIC-93} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
-    <h3>Links</h3>
-    <ul class="tfg-links">
-<li><a href="https://www.mcgill.ca/bic/software/tools-data-analysis/anatomical-mri/atlases/mni-305" rel="noopener">https://www.mcgill.ca/bic/software/tools-data-analysis/anatomical-mri/atlases/mni-305</a></li>    </ul>
+  <li>
+Collins DL, Neelin P, Peters TM, Evans AC (1994). Automatic 3D Intersubject Registration of MR Volumetric Data in Standardized Talairach Space. Journal of Computer Assisted Tomography, 18(2), 192-205.    <a href="https://doi.org/10.1097/00004728-199403000-00005" rel="noopener">doi:10.1097/00004728-199403000-00005</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Collins_1994, title={Automatic 3D Intersubject Registration of MR Volumetric Data in Standardized Talairach Space}, volume={18}, ISSN={0363-8715}, url={https://doi.org/10.1097/00004728-199403000-00005}, DOI={10.1097/00004728-199403000-00005}, number={2}, journal={Journal of Computer Assisted Tomography}, publisher={Ovid Technologies (Wolters Kluwer Health)}, author={Collins, D. Louis and Neelin, Peter and Peters, Terrence M. and Evans, Alan C.}, year={1994}, month=Mar, pages={192–205} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Evans AC, Collins DL, Mills SR, Brown ED, Kelly RL, Peters TM (2005). 3D statistical neuroanatomical models from 305 MRI volumes. 1993 IEEE Conference Record Nuclear Science Symposium and Medical Imaging Conference, 1813-1817.    <a href="https://doi.org/10.1109/NSSMIC.1993.373602" rel="noopener">doi:10.1109/NSSMIC.1993.373602</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@inproceedings{Evans, series={NSSMIC-93}, title={3D statistical neuroanatomical models from 305 MRI volumes}, url={https://doi.org/10.1109/NSSMIC.1993.373602}, DOI={10.1109/nssmic.1993.373602}, booktitle={1993 IEEE Conference Record Nuclear Science Symposium and Medical Imaging Conference}, publisher={IEEE}, author={Evans, A.C. and Collins, D.L. and Mills, S.R. and Brown, E.D. and Kelly, R.L. and Peters, T.M.}, pages={1813–1817}, collection={NSSMIC-93} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="https://www.mcgill.ca/bic/software/tools-data-analysis/anatomical-mri/atlases/mni-305" rel="noopener">https://www.mcgill.ca/bic/software/tools-data-analysis/anatomical-mri/atlases/mni-305</a></li></ul>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -834,32 +1005,68 @@ Evans AC, Collins DL, Mills SR, Brown ED, Kelly RL, Peters TM (2005). 3D statist
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of MNI305
 tflow.ls(&#39;MNI305&#39;)
+
 # Download the image shown in the viewer
-tflow.get(&#39;MNI305&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+tflow.get(&#39;MNI305&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNI305&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of MNI305
 tflow.ls(&#39;MNI305&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNI305&#39;, resolution=1, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNI305&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (3 files of MNI305 had another name): their snippets use those names.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of MNI305
+tflow.ls(&#39;MNI305&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;MNI305&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;MNI305&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of MNI305
+tflow.ls(&#39;MNI305&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;MNI305&#39;, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;MNI305&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
     <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-MNI305
-datalad get tpl-MNI305/tpl-MNI305_T1w.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
+datalad get tpl-MNI305/tpl-MNI305_res-1_T1w.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-MNI305
-datalad get tpl-MNI305/tpl-MNI305_T1w.nii.gz</code></pre></div>
+datalad get tpl-MNI305/tpl-MNI305_res-1_T1w.nii.gz</code></pre></div>
   </section>
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>
@@ -957,7 +1164,7 @@ this software package.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/NMT31Sym.json"
+     data-tfg-pages="{&#34;atlases&#34;:{&#34;CHARM&#34;:&#34;atlases/CHARM/&#34;,&#34;D99&#34;:&#34;atlases/D99/&#34;,&#34;SARM&#34;:&#34;atlases/SARM/&#34;},&#34;licenses&#34;:{&#34;archive:CC0-1.0&#34;:&#34;../../licenses/CC0-1.0/&#34;,&#34;template:LicenseRef-D99&#34;:&#34;licenses/LicenseRef-D99/&#34;}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,6 +760,7 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">NMT31Sym</h1>
+        <span class="tfg-version" title="File names and metadata follow TemplateFlow 2.0">TemplateFlow 2.0</span>
       </div>
       <p class="tfg-head__name">The NIMH Macaque Template v2 (NMT v2)</p>
     </div>
@@ -732,7 +827,7 @@ T1w, surfaces<span class="tfg-sep">&middot;</span>0.25 mm, 0.5 mm    </li>
     <aside class="tfg-files" aria-label="Atlases and files">
       <div class="tfg-ptabs" role="tablist" aria-label="Panel">
         <button type="button" role="tab" id="tfg-tab-atlases" aria-controls="tfg-pane-atlases" aria-selected="true">Atlases <small>3</small></button>
-        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>936</small></button>
+        <button type="button" role="tab" id="tfg-tab-files" aria-controls="tfg-pane-files" aria-selected="false" tabindex="-1">Files <small>927</small></button>
       </div>
       <div class="tfg-pane tfg-pane--atlases" role="tabpanel" id="tfg-pane-atlases" aria-labelledby="tfg-tab-atlases">
         <p class="tfg-hint tfg-atlases__scope" data-tfg-atlas-scope></p>
@@ -740,7 +835,7 @@ T1w, surfaces<span class="tfg-sep">&middot;</span>0.25 mm, 0.5 mm    </li>
       </div>
       <div class="tfg-pane tfg-pane--files" role="tabpanel" id="tfg-pane-files" aria-labelledby="tfg-tab-files" hidden>
         <div class="tfg-files__head">
-<p class="tfg-hint tfg-files__total">936 files &middot; 1.2 GB</p>
+<p class="tfg-hint tfg-files__total">927 files &middot; 610.9 MB</p>
           <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
@@ -752,22 +847,25 @@ T1w, surfaces<span class="tfg-sep">&middot;</span>0.25 mm, 0.5 mm    </li>
 
   <nav class="tfg-tabs" aria-label="Sections">
     <a href="#overview">Overview</a>
-    <a href="#publications">Publications</a>
+<a href="#about">About</a>    <a href="#publications">Publications</a>
     <a href="#get-it">Get it</a>
   </nav>
 
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Jung B, Taylor PA, Seidlitz J, Sponheim C, Perkins P, Ungerleider LG, Glen D, Messinger A</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Jung B, Taylor PA, Seidlitz J, Sponheim C, Perkins P, Ungerleider LG, Glen D, Messinger A</dd><dt>Curators</dt><dd>Esteban O</dd>      <dt id="license">License</dt>
       <dd>
         <span class="tfg-lic tfg-lic--public-domain" title="CC0-1.0">CC0 1.0</span>
-<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0-1.0</a><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC0-1.0&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0-1.0</a>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
-none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
+TemplateFlow records
+<b>D99</b> (D99 terms).
+        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
 <dt>Species</dt><dd><em>Macaca mulatta</em></dd><dt>Funding</dt><dd>NIMH ZICMH002899; NIMH ZICMH002888</dd>      <dt>Atlases</dt>
-      <dd><button type="button" class="tfg-chip" data-focus-family="CHARM">CHARM <small>359</small></button> <button type="button" class="tfg-chip" data-focus-family="D99">D99 <small>2</small></button> <button type="button" class="tfg-chip" data-focus-family="SARM">SARM <small>524</small></button> </dd>
+      <dd><button type="button" class="tfg-chip" data-focus-family="CHARM">CHARM <small>345</small></button> <button type="button" class="tfg-chip" data-focus-family="D99">D99 <small>2</small></button> <button type="button" class="tfg-chip" data-focus-family="SARM">SARM <small>510</small></button>         <br><span class="tfg-muted">Each atlas has its own page:
+<a href="atlases/CHARM/">CHARM</a>, <a href="atlases/D99/">D99</a>, <a href="atlases/SARM/">SARM</a>.</span></dd>
     </dl>
 
     <h3>Resolutions</h3>
@@ -928,19 +1026,199 @@ updates:
     </details>
   </section>
 
+  <section id="about" class="tfg-section">
+    <h2>About this template</h2>
+    <div class="tfg-md"><p>The symmetric NIMH Macaque Template, version 2.0 (Jung et al., 2021): an average of in vivo
+T1-weighted scans of 31 rhesus macaques (<em>Macaca mulatta</em>), in the orientation of the Horsley-Clarke
+stereotaxic apparatus (Horsley &amp; Clarke, 1908) and with its origin at ear bar zero, together with a
+brain mask, a five-class tissue segmentation, other masks, cortical surfaces and three atlases:
+CHARM (cortex), SARM (subcortex) and D99. Jung et al. built it from the scans of the first NMT
+(Seidlitz et al., 2018), and the AFNI team at the National Institute of Mental Health (NIMH)
+distributes it (https://afni.nimh.nih.gov/NMT) as
+https://afni.nimh.nih.gov/pub/dist/atlases/macaque/nmt/NMT_v2.0_sym.tgz, with an asymmetric NMT v2,
+a later NMT v2.1 and the earlier NMT v1 series, which TemplateFlow does not hold. NMT31Sym is
+TemplateFlow's only macaque template.</p>
+<p>AFNI's README of this release, the README of this template until TemplateFlow 2.0, is kept byte for
+byte in <a href="docs/NMTv2-README/">docs/NMTv2-README.md</a>. It gives AFNI's file names and the use of the
+template with AFNI. It predates the papers (it cites Jung et al. and Hartig et al. as preprints,
+Lepage et al. as submitted), and calls the monkeys "adult", where Seidlitz et al. (2018) write
+"juveniles and adults".</p>
+<h3>Participants</h3>
+<p>31 rhesus macaques of the NIMH Central Animal Facility, 25 males and 6 females, the cohort of the
+first NMT. They "were juveniles and adults between 3.2 and 13.2 years old when the anatomical scans
+were collected (average of 5.5 years)" and weighed 6.5 kg on average (Seidlitz et al., 2018); Lepage
+et al. (2021) give 5.2 ± 1.9 years and 6.3 ± 1.7 kg for the same animals. None had undergone an
+invasive brain procedure.</p>
+<p>Each monkey, under isoflurane in the sphinx position, had T1-weighted MDEFT (modified driven
+equilibrium Fourier transform) scans on a 4.7 T Bruker Biospec 47/40 at the NIH MRI Facility, with a
+single-loop coil of 14 or 16.5 cm: field of view 96 × 96 × 70 mm, 0.5 mm isotropic voxels, 40 to 60
+min per scan. Its 1 to 7 scans (2.5 on average) were aligned rigidly and averaged, so each monkey
+entered the template once. No source gives the TR, TE, inversion time or flip angle. Ten other
+macaques, scanned at 3 T in a stereotaxic apparatus, served to orient the template.</p>
+<h3>Methods</h3>
+<p>The first NMT was made with AFNI (Cox, 1996) and ANTs: the subject averages were resampled from 0.5
+to 0.25 mm, aligned rigidly to the D99 subject (Reveley et al., 2017), corrected with N4, and
+averaged by iterative affine and nonlinear registration (ANTs <code>buildtemplateparallel.sh</code>) (Seidlitz
+et al., 2018). For NMT v2, Jung et al. (2021) ran 4 iterations of nonlinear alignment and averaging,
+the last averaging restricted, at each voxel, to the values between the 20th and 80th percentiles,
+to keep outliers out. For this template, each scan also entered mirrored (62 volumes), and the right
+hemisphere was then reflected onto the left, so that the template is exactly symmetric.</p>
+<p>Affine registrations of NMT v1.2 to the ten stereotaxic scans gave a mean pitch of 12.7° (SD 1.5°),
+by which the template was rotated. The origin is ear bar zero, where the midsagittal plane meets the
+interaural line, and the midline lies on a voxel edge. The intensities were capped, corrected with
+N4 (fit to white matter only), capped again and scaled to a maximum of 1024.</p>
+<p>The masks of NMT v1.2 were warped to NMT v2 (AFNI <code>3dQwarp</code>), refined by hand and mirrored from the
+right hemisphere. The tissue segmentation has five classes: CSF, cortical gray matter, subcortical
+gray matter, white matter and "arterial blood vasculature". CIVET-macaque (Lepage et al., 2021) gave
+most of the white matter, gray matter and CSF; the cerebellum and the subcortical gray matter were
+drawn by hand, the latter, outside the cerebellum, from SARM regions; the vessels come from high
+intensities and CIVET-macaque's vessel maps. At <code>res-1</code>, 115,710 voxels outside the brain mask have
+a label (mostly CSF), and 90,204 inside it have none.</p>
+<p>The cortical surfaces (white, pial, midthickness) come from CIVET-macaque: 40,962 vertices per
+hemisphere, with vertex correspondence between white and pial, and semi-inflated versions for
+display. Jung et al. recommend running CIVET-macaque for surface-based analyses. No source says
+which CIVET run they come from (presumably the template's own surfaces, resampled to CIVET's
+standard mesh, "rsl" in AFNI's names). Vertex i of the right surfaces is not the mirror image of
+vertex i of the left (up to 2.9 mm apart), although the volume is symmetric.</p>
+<p>Jung et al. (2021) acknowledge "the Intramural Research Program of the NIMH and NINDS (ZICMH002899
+and ZICMH002888)"; both numbers carry the NIMH's "MH" code, so <code>Funding</code> gives both to the NIMH.</p>
+<h3>Atlases</h3>
+<p>The Cortical Hierarchy Atlas of the Rhesus Macaque (CHARM; Jung et al., 2021) parcellates the cortex
+at six levels, from the four lobes to 134 regions that follow D99.
+<a href="atlases/CHARM/">docs/atlases/CHARM.md</a> describes it, and the 8 hippocampal regions that its
+tables keep although AFNI removed them from the images.</p>
+<p>The Subcortical Atlas of the Rhesus Macaque (SARM; Hartig et al., 2021) parcellates the subcortex at
+six levels, after the nomenclature of the Paxinos atlas of the rhesus monkey brain; it was drawn on
+an ex vivo scan and refined on this template (<a href="atlases/SARM/">docs/atlases/SARM.md</a>).</p>
+<p>The D99 atlas (Reveley et al., 2017), version 1.2a, labels 197 cortical and subcortical regions;
+Jung et al. (2021) warped it to NMT v2 and refined its cortical regions with the cortical gray
+matter. <a href="atlases/D99/">docs/atlases/D99.md</a> describes it and its terms of use.</p>
+<h3>Files</h3>
+<p>The files come from AFNI's <code>NMT_v2.0_sym.tgz</code>, the release its changelog calls directory version 21
+(2020-09-27): <code>res-1</code> is its "full-head" variant (<code>NMT_v2.0_sym_fh/</code>, 0.25 mm) and <code>res-2</code> its
+"low-res" variant (<code>NMT_v2.0_sym_05mm/</code>, 0.5 mm). Jung et al. (2021) find the brain-focused field of
+view of the "low-res" and "standard" variants "likely preferable for most uses of the NMT";
+TemplateFlow does not hold the "standard" variant, at 0.25 mm. AFNI does not say how it made its 0.5
+mm files. Oscar Esteban added the images and tables in December 2021 and the surfaces and meshes in
+March 2022, without recording their source; they hold the data of that release.</p>
+<p>The copies of 2021 held round(1e4 x / P99.9(x)) of AFNI's values x in the T1w images, with different
+factors for the head and brain images, stored CHARM and D99 as uint8 (AFNI's are int16), and
+labelled the coordinates as MNI152 space (NIfTI sform and qform codes 4). In December 2026 (see
+<code>CHANGES</code>), the T1w images were written again with AFNI's integers (1 to 1025 for the head, 0 to
+1024 for the brain; <code>scl_slope</code> 1), all images given codes 5 (template), as AFNI writes them, and
+the 18 segmentations that were uint8 (CHARM, D99, tissues) stored as int16, labels unchanged; the
+note in <code>LICENSE</code> now names this template's archive, not the asymmetric one.</p>
+<p>TemplateFlow 2.0 renames the atlas levels <code>scale-1</code> to <code>scale-6</code> (were <code>desc-level1</code> to
+<code>desc-level6</code>), the tissue segmentation <code>desc-tissues</code>, and the 831 meshes <code>_boundary.surf.gii</code>,
+without the region index (<code>desc-k&lt;N&gt;</code>) that 827 of their former names held (all but the four lobes
+of CHARM's level 1), whose suffix <code>.label.gii</code> was a misnomer. It removes the 5D images
+<code>atlas-CHARM_dseg</code> and <code>atlas-SARM_dseg</code> and their tables, whose six volumes equal the level images,
+converts AFNI's tables to BIDS columns, adds a table for the tissue segmentation, and corrects two
+fields of <code>template_description.json</code>: the SARM preprint's DOI, which had lost its last digit
+(templateflow/templateflow#207), and <code>Funding</code>, which gave ZICMH002888 to the NINDS and now gives
+both numbers to the NIMH.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>res-1</code> <code>T1w</code></td>
+<td>The template at 0.25 mm, full head (400 × 400 × 300 voxels)</td>
+</tr>
+<tr>
+<td><code>res-2</code> <code>T1w</code></td>
+<td>The template at 0.5 mm, brain-focused field of view (128 × 156 × 100 voxels)</td>
+</tr>
+<tr>
+<td><code>desc-brain_T1w</code></td>
+<td>The template, skull-stripped</td>
+</tr>
+<tr>
+<td><code>desc-brain_mask</code></td>
+<td>Brain mask, cerebellum included</td>
+</tr>
+<tr>
+<td><code>desc-tissues_dseg</code></td>
+<td>Tissue segmentation (<code>tpl-NMT31Sym_desc-tissues_dseg.tsv</code>)</td>
+</tr>
+<tr>
+<td><code>desc-GM_mask</code></td>
+<td>Cortical gray matter (AFNI: "cortical sheet mask")</td>
+</tr>
+<tr>
+<td><code>desc-cerebellum_mask</code>, <code>desc-ventricles_mask</code></td>
+<td>The cerebellum; "some of the ventricles"</td>
+</tr>
+<tr>
+<td><code>desc-hemi_mask</code></td>
+<td>Hemispheres, 1 and 2; no source says which is which: by their coordinates, 1 is the right hemisphere and 2 the left</td>
+</tr>
+<tr>
+<td><code>hemi-{L,R}_{white,pial,midthickness}.surf.gii</code></td>
+<td>Cortical surfaces; <code>desc-inf300</code>: semi-inflated (no source says what 300 counts)</td>
+</tr>
+<tr>
+<td><code>atlas-CHARM</code>, <code>atlas-SARM</code> (<code>scale-1</code> to <code>scale-6</code>), <code>atlas-D99</code></td>
+<td>The atlases: images, tables, and boundary meshes of CHARM and SARM regions</td>
+</tr>
+</tbody>
+</table>
+<h3>License</h3>
+<p>The template, CHARM and SARM are distributed under CC0 1.0 (<code>CC0-1.0</code>, in <code>LICENSE</code>), as
+TemplateFlow has distributed them since 2021 (<code>template_description.json</code> said "Public Domain" until
+TemplateFlow 2.0). This is TemplateFlow's choice: AFNI's pages and the NMT v2 package state no
+license or terms for them. <code>LICENSE</code> adds TemplateFlow's note that the template derives from work of
+US Government employees, with a public domain notice adapted from AFNI's
+(https://github.com/afni/afni).</p>
+<p>D99 is under <code>LicenseRef-D99</code> (<code>docs/licenses/LicenseRef-D99.txt</code>), from the README of D99 version
+1.2a, the version Jung et al. (2021) warped
+(https://afni.nimh.nih.gov/pub/dist/atlases/macaque/D99_Saleem/archive/macaqueatlas_1.2a/README.txt):
+"Note the atlas dataset may not be modified or redistributed without prior consent from the
+authors." The NMT v2 package states no terms for it.</p>
+<h3>References</h3>
+<ul>
+<li>Cox RW (1996). AFNI: Software for Analysis and Visualization of Functional Magnetic Resonance
+  Neuroimages. Comput Biomed Res 29(3):162-173. https://doi.org/10.1006/cbmr.1996.0014</li>
+<li>Hartig R, Glen D, Jung B, Logothetis NK, Paxinos G, Garza-Villarreal EA, Messinger A, Evrard HC
+  (2021). The Subcortical Atlas of the Rhesus Macaque (SARM) for neuroimaging. NeuroImage
+  235:117996. https://doi.org/10.1016/j.neuroimage.2021.117996</li>
+<li>Horsley V, Clarke RH (1908). The structure and functions of the cerebellum examined by a new
+  method. Brain 31(1):45-124. https://doi.org/10.1093/brain/31.1.45</li>
+<li>Jung B, Taylor PA, Seidlitz J, Sponheim C, Perkins P, Ungerleider LG, Glen D, Messinger A (2021).
+  A comprehensive macaque fMRI pipeline and hierarchical atlas. NeuroImage 235:117997.
+  https://doi.org/10.1016/j.neuroimage.2021.117997</li>
+<li>Lepage C, Wagstyl K, Jung B, Seidlitz J, Sponheim C, Ungerleider L, Wang X, Evans AC, Messinger A
+  (2021). CIVET-Macaque: An automated pipeline for MRI-based cortical surface generation and
+  cortical thickness in macaques. NeuroImage 227:117622.
+  https://doi.org/10.1016/j.neuroimage.2020.117622</li>
+<li>Reveley C, Gruslys A, Ye FQ, Glen D, Samaha J, Russ BE, Saad Z, Seth AK, Leopold DA, Saleem KS
+  (2017). Three-Dimensional Digital Template Atlas of the Macaque Brain. Cereb Cortex
+  27(9):4463-4477. https://doi.org/10.1093/cercor/bhw248</li>
+<li>Seidlitz J, Sponheim C, Glen D, Ye FQ, Saleem KS, Leopold DA, Ungerleider L, Messinger A (2018). A
+  population MRI brain template and analysis tools for the macaque. NeuroImage 170:121-131.
+  https://doi.org/10.1016/j.neuroimage.2017.04.063</li>
+</ul></div>
+    <p class="tfg-muted">From the template's README.md.</p>
+  </section>
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Jung B, Taylor PA, Seidlitz J, Sponheim C, Perkins P, Ungerleider LG, et al. (2021). A comprehensive macaque fMRI pipeline and hierarchical atlas. NeuroImage, 235, 117997.        <a href="https://doi.org/10.1016/j.neuroimage.2021.117997" rel="noopener">doi:10.1016/j.neuroimage.2021.117997</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Jung_2021, title={A comprehensive macaque fMRI pipeline and hierarchical atlas}, volume={235}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2021.117997}, DOI={10.1016/j.neuroimage.2021.117997}, journal={NeuroImage}, publisher={Elsevier BV}, author={Jung, Benjamin and Taylor, Paul A. and Seidlitz, Jakob and Sponheim, Caleb and Perkins, Pierce and Ungerleider, Leslie G. and Glen, Daniel and Messinger, Adam}, year={2021}, month=July, pages={117997} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Hartig R, Glen D, Jung B, Logothetis NK, Paxinos G, Garza-Villarreal EA, et al. (2020). Subcortical Atlas of the Rhesus Macaque (SARM) for Magnetic Resonance Imaging. openRxiv.        <a href="https://doi.org/10.1101/2020.09.16.300053" rel="noopener">doi:10.1101/2020.09.16.300053</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Hartig_2020, title={Subcortical Atlas of the Rhesus Macaque (SARM) for Magnetic Resonance Imaging}, url={https://doi.org/10.1101/2020.09.16.300053}, DOI={10.1101/2020.09.16.300053}, publisher={openRxiv}, author={Hartig, Renée and Glen, Daniel and Jung, Benjamin and Logothetis, Nikos K. and Paxinos, George and Garza-Villarreal, Eduardo A. and Messinger, Adam and Evrard, Henry C.}, year={2020}, month=Sept }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Reveley C, Gruslys A, Ye FQ, Glen D, Samaha J, E. Russ B, et al. (2016). Three-Dimensional Digital Template Atlas of the Macaque Brain. Cerebral Cortex.        <a href="https://doi.org/10.1093/cercor/bhw248" rel="noopener">doi:10.1093/cercor/bhw248</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Reveley_2016, title={Three-Dimensional Digital Template Atlas of the Macaque Brain}, ISSN={1460-2199}, url={https://doi.org/10.1093/cercor/bhw248}, DOI={10.1093/cercor/bhw248}, journal={Cerebral Cortex}, publisher={Oxford University Press (OUP)}, author={Reveley, Colin and Gruslys, Audrūnas and Ye, Frank Q. and Glen, Daniel and Samaha, Jason and E. Russ, Brian and Saad, Ziad and K. Seth, Anil and Leopold, David A. and Saleem, Kadharbatcha S.}, year={2016}, month=Aug }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
+  <li>
+Jung B, Taylor PA, Seidlitz J, Sponheim C, Perkins P, Ungerleider LG, et al. (2021). A comprehensive macaque fMRI pipeline and hierarchical atlas. NeuroImage, 235, 117997.    <a href="https://doi.org/10.1016/j.neuroimage.2021.117997" rel="noopener">doi:10.1016/j.neuroimage.2021.117997</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Jung_2021, title={A comprehensive macaque fMRI pipeline and hierarchical atlas}, volume={235}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2021.117997}, DOI={10.1016/j.neuroimage.2021.117997}, journal={NeuroImage}, publisher={Elsevier BV}, author={Jung, Benjamin and Taylor, Paul A. and Seidlitz, Jakob and Sponheim, Caleb and Perkins, Pierce and Ungerleider, Leslie G. and Glen, Daniel and Messinger, Adam}, year={2021}, month=July, pages={117997} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Hartig R, Glen D, Jung B, Logothetis NK, Paxinos G, Garza-Villarreal EA, et al. (2020). Subcortical Atlas of the Rhesus Macaque (SARM) for Magnetic Resonance Imaging. openRxiv.    <a href="https://doi.org/10.1101/2020.09.16.300053" rel="noopener">doi:10.1101/2020.09.16.300053</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Hartig_2020, title={Subcortical Atlas of the Rhesus Macaque (SARM) for Magnetic Resonance Imaging}, url={https://doi.org/10.1101/2020.09.16.300053}, DOI={10.1101/2020.09.16.300053}, publisher={openRxiv}, author={Hartig, Renée and Glen, Daniel and Jung, Benjamin and Logothetis, Nikos K. and Paxinos, George and Garza-Villarreal, Eduardo A. and Messinger, Adam and Evrard, Henry C.}, year={2020}, month=Sept }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Reveley C, Gruslys A, Ye FQ, Glen D, Samaha J, E. Russ B, et al. (2016). Three-Dimensional Digital Template Atlas of the Macaque Brain. Cerebral Cortex.    <a href="https://doi.org/10.1093/cercor/bhw248" rel="noopener">doi:10.1093/cercor/bhw248</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Reveley_2016, title={Three-Dimensional Digital Template Atlas of the Macaque Brain}, ISSN={1460-2199}, url={https://doi.org/10.1093/cercor/bhw248}, DOI={10.1093/cercor/bhw248}, journal={Cerebral Cortex}, publisher={Oxford University Press (OUP)}, author={Reveley, Colin and Gruslys, Audrūnas and Ye, Frank Q. and Glen, Daniel and Samaha, Jason and E. Russ, Brian and Saad, Ziad and K. Seth, Anil and Leopold, David A. and Saleem, Kadharbatcha S.}, year={2016}, month=Aug }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -961,22 +1239,58 @@ Reveley C, Gruslys A, Ye FQ, Glen D, Samaha J, E. Russ B, et al. (2016). Three-D
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of NMT31Sym
 tflow.ls(&#39;NMT31Sym&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;NMT31Sym&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;NMT31Sym&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of NMT31Sym
 tflow.ls(&#39;NMT31Sym&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;NMT31Sym&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;NMT31Sym&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (859 files of NMT31Sym had another name): their snippets use those names. 9 files are new in TemplateFlow 2.0 and need the client 26.0.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of NMT31Sym
+tflow.ls(&#39;NMT31Sym&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;NMT31Sym&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;NMT31Sym&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of NMT31Sym
+tflow.ls(&#39;NMT31Sym&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;NMT31Sym&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;NMT31Sym&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
@@ -1222,7 +1536,7 @@ Please cite the authors in any work or product based on this material.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

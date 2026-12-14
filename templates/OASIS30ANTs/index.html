@@ -87,9 +87,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -221,6 +219,93 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/archive/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -236,8 +321,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
       
@@ -325,6 +412,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -491,6 +581,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -659,6 +752,7 @@
 
 <div class="tfg tfg-profile" id="tfg-profile"
      data-tfg-data="../_data/OASIS30ANTs.json"
+     data-tfg-pages="{&#34;atlases&#34;:{},&#34;licenses&#34;:{}}"
      data-tfg-niivue="https://cdn.jsdelivr.net/npm/@niivue/niivue@0.69.0/+esm">
 
   <header class="tfg-head">
@@ -666,6 +760,7 @@
       <p class="tfg-crumbs"><a href="../">Templates</a> /</p>
       <div class="tfg-head__idrow">
         <h1 class="tfg-head__id">OASIS30ANTs</h1>
+        <span class="tfg-version" title="File names and metadata follow TemplateFlow 2.0">TemplateFlow 2.0</span>
       </div>
       <p class="tfg-head__name">OASIS30 - Generated with ANTs for MICCAI 2012</p>
     </div>
@@ -732,7 +827,7 @@ T1w<span class="tfg-sep">&middot;</span>1 mm    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>27 &middot; 111.4 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>24 &middot; 55.7 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -743,21 +838,21 @@ T1w<span class="tfg-sep">&middot;</span>1 mm    </li>
 
   <nav class="tfg-tabs" aria-label="Sections">
     <a href="#overview">Overview</a>
-    <a href="#publications">Publications</a>
+<a href="#about">About</a>    <a href="#publications">Publications</a>
     <a href="#get-it">Get it</a>
   </nav>
 
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Avants BB, Tustison NJ</dd>      <dt>License</dt>
+<dt>Authors</dt><dd>Avants BB, Tustison NJ</dd>      <dt id="license">License</dt>
       <dd>
         <span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span>
-<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a><br><span class="tfg-note">The template has no LICENSE file; the license comes from template_description.json.</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;CC-BY-4.0&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
         <p class="tfg-muted tfg-lic-scope">This is the license of the template. Atlases and other files may carry their own:
 none is recorded for this template's files.        The viewer shows when the files in view carry a different or unrecorded license.</p>
       </dd>
-<dt>Species</dt><dd><em>Homo sapiens</em></dd>    </dl>
+<dt>Species</dt><dd><em>Homo sapiens</em></dd><dt>Participants</dt><dd>30</dd>    </dl>
 
     <h3>Resolutions</h3>
     <div class="tfg-table-wrap">
@@ -805,19 +900,186 @@ fields).
     </details>
   </section>
 
+  <section id="about" class="tfg-section">
+    <h2>About this template</h2>
+    <div class="tfg-md"><p>A T1-weighted average of the head of the 35 OASIS-1 scans, of 30 adults, used by the MICCAI 2012
+Grand Challenge and Workshop on Multi-Atlas Labeling (Landman &amp; Warfield, 2012), with brain masks, a
+brain probability map, six tissue priors and two tissue label images. Brian Avants and Nicholas
+Tustison built it with ANTs (Advanced Normalization Tools) and distribute it as <code>Oasis.zip</code> (folder
+<code>MICCAI2012-Multi-Atlas-Challenge-Data/</code>) in their figshare record "ANTs/ANTsR Brain Templates"
+(https://doi.org/10.6084/m9.figshare.915436.v2), for use with ANTs and ANTsR. ANTsPyNet
+(https://github.com/ANTsX/ANTsPyNet) downloads the same T1w as its "oasis" template. The sister
+template in TemplateFlow is NKI, from the same record. Until TemplateFlow 2.0, the name of this
+template said "MICCAI 2016", which no source supports.</p>
+<h3>Participants</h3>
+<p>The scans come from OASIS-1 (Marcus et al., 2007), "a cross-sectional collection of 416 subjects
+aged 18 to 96", all right-handed, with 3 or 4 T1-weighted scans per session, and a reliability data
+set of "20 nondemented subjects imaged on a subsequent visit within 90 days of their initial
+session" (https://sites.wustl.edu/oasisbrains/home/oasis-1/). The MICCAI 2012 challenge used 35 of
+its scans, labelled by hand by Neuromorphometrics with the brainCOLOR protocol: 15 as atlases and
+20 for testing (Wang &amp; Yushkevich, 2013). The figshare record lists them with age and sex, 15
+"Training" and 20 "Testing" scans, among which five subjects appear twice ("1st scan", "2nd scan").
+The 30 subjects, 20 women and 10 men, were 18 to 90 years old (median 25, mean 34.3).</p>
+<p><code>tpl-OASIS30ANTs_participants.tsv</code> (formerly <code>template_sample.tsv</code>, one row per scan) has a row per
+subject, with the OASIS-1 identifier, age, sex, and <code>images</code>, the number of the template's images of
+the subject: 2 for the five subjects with two images in the template, from both their OASIS-1
+sessions (MR1 and MR2). The figshare list gives OAS1_0379 and OAS1_0395 as F for their first scan
+and M for their second; the OASIS-1 subject spreadsheet
+(https://sites.wustl.edu/oasisbrains/files/2024/04/oasis_cross-sectional-5708aa0a98d82080.xlsx),
+linked from the OASIS-1 page, gives F for both sessions, and so does the table. The second sessions
+of all five are in the OASIS-1 reliability set
+(https://sites.wustl.edu/oasisbrains/files/2024/04/oasis_cross-sectional-reliability-063c8642b909ee76.xlsx).</p>
+<p>Neuromorphometrics' page on the challenge data
+(http://www.neuromorphometrics.com/2012_MICCAI_Challenge_Data.html) gives another count, "30
+manually labeled MRI brain scans, 25 unique subjects, 5 subjects scanned twice"; as it adds that the
+labels have since been corrected, it may describe a later release. The sources do not say which
+OASIS-1 image of each session (one of its scans, or an image OASIS derived from them) the challenge
+distributed, nor the scanner and sequence, for which Marcus et al. (2007) is the reference.</p>
+<h3>Methods</h3>
+<p>The LaTeX sources of the manuscript of Tustison et al. (2014), in Nicholas Tustison's GitHub
+repository https://github.com/ntustison/KapowskiChronicles, explain in a paragraph commented out of
+the text why the template was built: its first and last authors were asked to provide the
+challenge's "canonical" registrations between all pairs of scans, and produced them through an
+optimal template, to which all scans were warped, built "from the combined 35 testing and training
+OASIS data" (presumably with both scans of the five subjects that have two images in the template).
+The same template served for the OASIS data of their evaluation of cortical thickness. The rest of
+this section also follows those LaTeX sources.</p>
+<p>It was built with the symmetric group normalization of ANTs (SyGN; Avants et al., 2010, 2011a),
+which alternates between estimating the average and registering each image to it; another version
+of the manuscript in the same repository names the script, <code>antsMultivariateTemplateConstruction.sh</code>.
+No source gives the ANTs version or its parameters. The brain probability map was propagated to the
+template by registration of the T1-weighted templates, from a map the sources do not identify.</p>
+<p>As for every template of that evaluation, a labelled subset of the MICCAI 2012 scans, which the
+sources do not clearly identify, was registered to the template and fused with joint label fusion
+(Wang et al., 2013); the resulting labels were condensed to six classes, CSF, cortical gray matter,
+white matter, deep gray matter, brainstem and cerebellum, whose binary masks, smoothed with a
+Gaussian kernel one voxel wide, are the priors. The CSF prior was augmented with the CSF posterior
+of the Atropos segmentation of the template (Avants et al., 2011b), for the extracerebral CSF that
+the labels did not describe, then subtracted from the other five priors, which were limited to the
+range 0 to 1. The priors come from the folder <code>Priors2/</code> of <code>Oasis.zip</code>, dated 2014-01-08, after the
+other files (2013-12-13); an example call in the manuscript sources names <code>Priors/</code>, and no source
+says what changed.</p>
+<p>The two label images are the authors' <code>T_template0_glm_6labelsJointFusion</code> (<code>desc-tissues6_dseg</code>)
+and <code>T_template0_glm_4labelsJointFusion</code> (<code>desc-tissues4_dseg</code>); no source describes them further.
+The six classes are 1 CSF, 2 cortical gray matter, 3 subcortical gray matter, 4 white matter,
+5 brainstem and 6 cerebellum (<code>tpl-OASIS30ANTs_desc-tissues6_dseg.tsv</code>, whose <code>mapping</code> column gives
+their BIDS common labels): labels 3 and 4 swap the order of the priors, as the priors confirm (each
+label has its highest mean probability, 0.59 to 0.94, in the matching prior). The four-class image
+has labels 1 to 4 only: the brainstem and cerebellum of the six-class image are background in it,
+and elsewhere the two images agree in all but about 2,500 voxels. Unlike the NKI template, this one
+has no image of the many fused labels and no brain probability map without the cerebellum.</p>
+<p>No source relates the coordinates to a standard space: they are those of the authors' files, whose
+origin lies just beyond a corner of the grid, outside the head (x from -215 to 0 mm, y from -293 to
+-3 mm, z from -255 to 0 mm); the centroid of the brain mask is at (-109.9, -158.0, -119.4) mm.</p>
+<h3>Files</h3>
+<p>The files come from <code>Oasis.zip</code> (the same file in versions 1 and 2 of the figshare record).
+TemplateFlow's copies, uploaded in October 2018, are in RAS orientation on the authors' world grid
+and hold the authors' values, except the two label images, stored as uint8 with a scale factor
+(<code>scl_slope</code> 4/255 and 6/255): they read up to 0.012 off the labels, and truncating them moved
+labels (in the six-class image, CSF to background and brainstem to white matter). In December 2026
+they were written again from <code>Oasis.zip</code>, as int16 with the authors' integers and without scaling
+(<code>scripts/restore_labels.py</code>), and all 14 images got NIfTI sform and qform codes 5 (template)
+instead of 2 (aligned) (<code>scripts/set_xform_codes.py</code>); the other 12 images keep their data bit for
+bit (see <code>CHANGES</code>). TemplateFlow 2.0 renames <code>desc-4_dseg</code> and <code>desc-6_dseg</code> to
+<code>desc-tissues4_dseg</code> and <code>desc-tissues6_dseg</code>, and <code>label-SCGM_probseg</code> to <code>label-SGM_probseg</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>res-1</code> <code>T1w</code></td>
+<td>The template, at 1 mm (216 × 291 × 256 voxels)</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>desc-brain_T1w</code></td>
+<td>The template, brain only (the authors' <code>T_template0_BrainCerebellum</code>)</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>desc-brain_mask</code></td>
+<td>Brain mask, cerebellum included</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>label-brain_probseg</code></td>
+<td>Brain probability map, cerebellum included</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>desc-BrainCerebellumExtraction_mask</code>, <code>desc-BrainCerebellumRegistration_mask</code></td>
+<td>Larger masks (5.9 and 4.4 million voxels, against 1.3 million in the brain mask), which no source describes</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>label-{CSF,CGM,WM,SGM,BS,CBM}_probseg</code></td>
+<td>The six tissue priors</td>
+</tr>
+<tr>
+<td><code>res-1</code> <code>desc-tissues6_dseg</code>, <code>desc-tissues4_dseg</code></td>
+<td>Six and four tissue classes (above)</td>
+</tr>
+</tbody>
+</table>
+<h3>License</h3>
+<p>The template is distributed under CC BY 4.0 (<code>CC-BY-4.0</code>, in <code>LICENSE</code>), the license of the
+authors' figshare record (its OAI-PMH and DataCite records; figshare's API gives none). The record's
+description, since its version 2 (2018), adds that the MICCAI 2012 challenge data, whose scans the
+template averages, are "released under the Creative Commons Attribution-NonCommercial license (CC
+BY-NC) with no end date", without a version. The scans come from OASIS, whose data use terms
+(https://sites.wustl.edu/oasisbrains/) provide its data "for non-commercial, academic research
+purposes only" and ask that presentations of results derived from OASIS data acknowledge them, for
+OASIS-1 with the following and a citation of Marcus et al. (2007):</p>
+<blockquote>
+<p>Acknowledgments: “Data were provided [in part] by OASIS [insert appropriate OASIS source info]”</p>
+<p>OASIS-1: Cross-Sectional: Principal Investigators: D. Marcus, R, Buckner, J, Csernansky J. Morris; P50 AG05681, P01 AG03991, P01 AG026276, R01 AG021910, P20 MH071616, U24 RR021382</p>
+</blockquote>
+<p>No source says how these terms bear on the template.</p>
+<h3>References</h3>
+<ul>
+<li>Avants BB, Yushkevich P, Pluta J, Minkoff D, Korczykowski M, Detre J, Gee JC (2010). The optimal
+  template effect in hippocampus studies of diseased populations. NeuroImage 49(3):2457-2466.
+  https://doi.org/10.1016/j.neuroimage.2009.09.062</li>
+<li>Avants BB, Tustison NJ, Song G, Cook PA, Klein A, Gee JC (2011a). A reproducible evaluation of
+  ANTs similarity metric performance in brain image registration. NeuroImage 54(3):2033-2044.
+  https://doi.org/10.1016/j.neuroimage.2010.09.025</li>
+<li>Avants BB, Tustison NJ, Wu J, Cook PA, Gee JC (2011b). An open source multivariate framework for
+  n-tissue segmentation with evaluation on public data. Neuroinformatics 9(4):381-400.
+  https://doi.org/10.1007/s12021-011-9109-y</li>
+<li>Avants B, Tustison N (2018). ANTs/ANTsR Brain Templates (v2) [Data set]. figshare.
+  https://doi.org/10.6084/m9.figshare.915436.v2</li>
+<li>Landman B, Warfield S (2012). MICCAI 2012 workshop on multi-atlas labeling. In: MICCAI Grand
+  Challenge and Workshop on Multi-Atlas Labeling. Nice, France: CreateSpace Independent Publishing
+  Platform.</li>
+<li>Marcus DS, Wang TH, Parker J, Csernansky JG, Morris JC, Buckner RL (2007). Open Access Series of
+  Imaging Studies (OASIS): cross-sectional MRI data in young, middle aged, nondemented, and demented
+  older adults. J Cogn Neurosci 19(9):1498-1507. https://doi.org/10.1162/jocn.2007.19.9.1498</li>
+<li>Tustison NJ, Cook PA, Klein A, Song G, Das SR, Duda JT, Kandel BM, van Strien N, Stone JR, Gee JC,
+  Avants BB (2014). Large-scale evaluation of ANTs and FreeSurfer cortical thickness measurements.
+  NeuroImage 99:166-179. https://doi.org/10.1016/j.neuroimage.2014.05.044</li>
+<li>Wang H, Suh JW, Das SR, Pluta JB, Craige C, Yushkevich PA (2013). Multi-atlas segmentation with
+  joint label fusion. IEEE Trans Pattern Anal Mach Intell 35(3):611-623.
+  https://doi.org/10.1109/TPAMI.2012.143</li>
+<li>Wang H, Yushkevich PA (2013). Multi-atlas segmentation with joint label fusion and corrective
+  learning: an open source implementation. Front Neuroinform 7:27.
+  https://doi.org/10.3389/fninf.2013.00027</li>
+</ul></div>
+    <p class="tfg-muted">From the template's README.md.</p>
+  </section>
+
   <section id="publications" class="tfg-section">
     <h2>Publications</h2>
     <ol class="tfg-refs">
-      <li>
-Avants BB, Tustison NJ, Song G, Cook PA, Klein A, Gee JC (2011). A reproducible evaluation of ANTs similarity metric performance in brain image registration. NeuroImage, 54(3), 2033-2044.        <a href="https://doi.org/10.1016/j.neuroimage.2010.09.025" rel="noopener">doi:10.1016/j.neuroimage.2010.09.025</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Avants_2011, title={A reproducible evaluation of ANTs similarity metric performance in brain image registration}, volume={54}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2010.09.025}, DOI={10.1016/j.neuroimage.2010.09.025}, number={3}, journal={NeuroImage}, publisher={Elsevier BV}, author={Avants, Brian B. and Tustison, Nicholas J. and Song, Gang and Cook, Philip A. and Klein, Arno and Gee, James C.}, year={2011}, month=Feb, pages={2033–2044} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-      <li>
-Marcus DS, Wang TH, Parker J, Csernansky JG, Morris JC, Buckner RL (2007). Open Access Series of Imaging Studies (OASIS): Cross-sectional MRI Data in Young, Middle Aged, Nondemented, and Demented Older Adults. Journal of Cognitive Neuroscience, 19(9), 1498-1507.        <a href="https://doi.org/10.1162/jocn.2007.19.9.1498" rel="noopener">doi:10.1162/jocn.2007.19.9.1498</a>
-<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Marcus_2007, title={Open Access Series of Imaging Studies (OASIS): Cross-sectional MRI Data in Young, Middle Aged, Nondemented, and Demented Older Adults}, volume={19}, ISSN={1530-8898}, url={https://doi.org/10.1162/jocn.2007.19.9.1498}, DOI={10.1162/jocn.2007.19.9.1498}, number={9}, journal={Journal of Cognitive Neuroscience}, publisher={MIT Press}, author={Marcus, Daniel S. and Wang, Tracy H. and Parker, Jamie and Csernansky, John G. and Morris, John C. and Buckner, Randy L.}, year={2007}, month=Sept, pages={1498–1507} }" title="Copy to the clipboard">Copy BibTeX</button>      </li>
-    </ol>
-    <h3>Links</h3>
-    <ul class="tfg-links">
-<li><a href="https://figshare.com/articles/ANTs_ANTsR_Brain_Templates/915436" rel="noopener">https://figshare.com/articles/ANTs_ANTsR_Brain_Templates/915436</a></li>    </ul>
+  <li>
+Avants BB, Tustison NJ, Song G, Cook PA, Klein A, Gee JC (2011). A reproducible evaluation of ANTs similarity metric performance in brain image registration. NeuroImage, 54(3), 2033-2044.    <a href="https://doi.org/10.1016/j.neuroimage.2010.09.025" rel="noopener">doi:10.1016/j.neuroimage.2010.09.025</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Avants_2011, title={A reproducible evaluation of ANTs similarity metric performance in brain image registration}, volume={54}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2010.09.025}, DOI={10.1016/j.neuroimage.2010.09.025}, number={3}, journal={NeuroImage}, publisher={Elsevier BV}, author={Avants, Brian B. and Tustison, Nicholas J. and Song, Gang and Cook, Philip A. and Klein, Arno and Gee, James C.}, year={2011}, month=Feb, pages={2033–2044} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Marcus DS, Wang TH, Parker J, Csernansky JG, Morris JC, Buckner RL (2007). Open Access Series of Imaging Studies (OASIS): Cross-sectional MRI Data in Young, Middle Aged, Nondemented, and Demented Older Adults. Journal of Cognitive Neuroscience, 19(9), 1498-1507.    <a href="https://doi.org/10.1162/jocn.2007.19.9.1498" rel="noopener">doi:10.1162/jocn.2007.19.9.1498</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Marcus_2007, title={Open Access Series of Imaging Studies (OASIS): Cross-sectional MRI Data in Young, Middle Aged, Nondemented, and Demented Older Adults}, volume={19}, ISSN={1530-8898}, url={https://doi.org/10.1162/jocn.2007.19.9.1498}, DOI={10.1162/jocn.2007.19.9.1498}, number={9}, journal={Journal of Cognitive Neuroscience}, publisher={MIT Press}, author={Marcus, Daniel S. and Wang, Tracy H. and Parker, Jamie and Csernansky, John G. and Morris, John C. and Buckner, Randy L.}, year={2007}, month=Sept, pages={1498–1507} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="https://figshare.com/articles/ANTs_ANTsR_Brain_Templates/915436" rel="noopener">https://figshare.com/articles/ANTs_ANTsR_Brain_Templates/915436</a></li></ul>
+
 
     <div class="tfg-cite">
       <h3>How to cite</h3>
@@ -836,32 +1098,68 @@ Marcus DS, Wang TH, Parker J, Csernansky JG, Morris JC, Buckner RL (2007). Open 
   <section id="get-it" class="tfg-section">
     <h2>Get it</h2>
     <h3>Python</h3>
-    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a> (<code>pip install templateflow</code>). Every file in the panel has its own snippet.</p>
-    <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+    <p>With the <a href="https://www.templateflow.org/python-client/">TemplateFlow Python client</a>. Every file in the panel has its own snippet, for the client chosen here.</p>
+    <div class="tfg-client" data-tfg-client>
+      <div class="tfg-client__tabs" role="tablist" aria-label="Python client">
+        <button type="button" role="tab" id="tfg-client-26" aria-controls="tfg-client-pane-26" aria-selected="true" data-client="26">26.0 (pre-release)</button>
+        <button type="button" role="tab" id="tfg-client-25" aria-controls="tfg-client-pane-25" aria-selected="false" tabindex="-1" data-client="25">25.x</button>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-26" aria-labelledby="tfg-client-26">
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install --pre templateflow" title="Copy to the clipboard">Copy</button><pre><code>pip install --pre templateflow</code></pre></div>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of OASIS30ANTs
 tflow.ls(&#39;OASIS30ANTs&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;OASIS30ANTs&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;OASIS30ANTs&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
 
 # List the files of OASIS30ANTs
 tflow.ls(&#39;OASIS30ANTs&#39;)
+
 # Download the image shown in the viewer
 tflow.get(&#39;OASIS30ANTs&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
-# The template's metadata
+
+# The template&#39;s metadata
 tflow.get_metadata(&#39;OASIS30ANTs&#39;)</code></pre></div>
+      </div>
+      <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (14 files of OASIS30ANTs had another name): their snippets use those names.</p>
+        <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
+
+# List the files of OASIS30ANTs
+tflow.ls(&#39;OASIS30ANTs&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;OASIS30ANTs&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;OASIS30ANTs&#39;)" title="Copy to the clipboard">Copy</button><pre><code>from templateflow import api as tflow
+
+# List the files of OASIS30ANTs
+tflow.ls(&#39;OASIS30ANTs&#39;)
+
+# Download the image shown in the viewer
+tflow.get(&#39;OASIS30ANTs&#39;, resolution=1, desc=None, suffix=&#39;T1w&#39;, extension=&#39;.nii.gz&#39;)
+
+# The template&#39;s metadata
+tflow.get_metadata(&#39;OASIS30ANTs&#39;)</code></pre></div>
+      </div>
+    </div>
 
     <h3>DataLad</h3>
     <p>The TemplateFlow Archive is a <a href="https://www.datalad.org">DataLad</a> dataset; each template is a subdataset.</p>
     <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-OASIS30ANTs
-datalad get tpl-OASIS30ANTs/tpl-OASIS30ANTs_res-01_T1w.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
+datalad get tpl-OASIS30ANTs/tpl-OASIS30ANTs_res-1_T1w.nii.gz" title="Copy to the clipboard">Copy</button><pre><code>datalad clone https://github.com/templateflow/templateflow.git templateflow
 cd templateflow
 datalad get -n tpl-OASIS30ANTs
-datalad get tpl-OASIS30ANTs/tpl-OASIS30ANTs_res-01_T1w.nii.gz</code></pre></div>
+datalad get tpl-OASIS30ANTs/tpl-OASIS30ANTs_res-1_T1w.nii.gz</code></pre></div>
   </section>
 
   <dialog class="tfg-dialog" id="tfg-license" aria-labelledby="tfg-license-title" data-search-exclude>
@@ -869,7 +1167,7 @@ datalad get tpl-OASIS30ANTs/tpl-OASIS30ANTs_res-01_T1w.nii.gz</code></pre></div>
     <p class="tfg-dialog__title" id="tfg-license-title">License of the OASIS30ANTs template</p>
     <div class="tfg-lic-inview" data-tfg-license-inview hidden></div>
     <p><span class="tfg-lic tfg-lic--attribution" title="CC-BY-4.0">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
-<p class="tfg-note">The template has no LICENSE file; the license comes from template_description.json.</p><pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC-BY-4.0
+<pre class="tfg-pre" tabindex="0">SPDX-License-Identifier: CC-BY-4.0
 
 Attribution 4.0 International
 
@@ -1343,7 +1641,7 @@ Creative Commons may be contacted at creativecommons.org.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

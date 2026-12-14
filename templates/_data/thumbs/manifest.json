@@ -1,7 +1,7 @@
 {
  "Fischer344": {
   "etag": "643fb99adcebe9686ba5c61171f80e61",
-  "source": "tpl-Fischer344_T2w.nii.gz"
+  "source": "tpl-Fischer344_res-1_T2w.nii.gz"
  },
  "MNI152Lin": {
   "etag": "76928d4fddbb642b60a156c0e458e9a2",
@@ -37,15 +37,15 @@
  },
  "MNI152NLin6Sym": {
   "etag": "aae222cdd9d7e7a098f0463266ad3a19",
-  "source": "tpl-MNI152NLin6Sym_res-01_T1w.nii.gz"
+  "source": "tpl-MNI152NLin6Sym_res-1_T1w.nii.gz"
  },
  "MNI305": {
   "etag": "d3c69071bbd88ad94d17f4b2b492927e",
-  "source": "tpl-MNI305_T1w.nii.gz"
+  "source": "tpl-MNI305_res-1_T1w.nii.gz"
  },
  "MNIColin27": {
   "etag": "10762da4bb9b9c8b1597c095834ccff5",
-  "source": "tpl-MNIColin27_T1w.nii.gz"
+  "source": "tpl-MNIColin27_res-1_T1w.nii.gz"
  },
  "MNIInfant": {
   "etag": "458d5cc10ccf191982fc00e856ff209f",
@@ -61,7 +61,7 @@
  },
  "NKI": {
   "etag": "43d5918287f133f9974f58d08753a848",
-  "source": "tpl-NKI_res-01_T1w.nii.gz"
+  "source": "tpl-NKI_res-1_T1w.nii.gz"
  },
  "NMT31Sym": {
   "etag": "3ca5bc9517a848d50283f72cba8585bb",
@@ -69,31 +69,31 @@
  },
  "OASIS30ANTs": {
   "etag": "c43dfa8eb5aa11c3745446c5d27d383b",
-  "source": "tpl-OASIS30ANTs_res-01_T1w.nii.gz"
+  "source": "tpl-OASIS30ANTs_res-1_T1w.nii.gz"
  },
  "PNC": {
   "etag": "786527927299cceab5a7cbf46beff261",
-  "source": "tpl-PNC_res-01_T1w.nii.gz"
+  "source": "tpl-PNC_res-1_T1w.nii.gz"
  },
  "RESILIENT": {
   "etag": "3278ed8ea199c86c89786d8c7a321b52",
-  "source": "cohort-4/tpl-RESILIENT_cohort-4_T1w.nii.gz"
+  "source": "cohort-4/tpl-RESILIENT_cohort-4_res-1_T1w.nii.gz"
  },
  "SUIT": {
   "etag": "6705969a11adff734e647ac94b389190",
-  "source": "tpl-SUIT_T1w.nii.gz"
+  "source": "tpl-SUIT_res-1_T1w.nii.gz"
  },
  "UNCInfant": {
   "etag": "fca7d8e283a57801e6e46dcc9d9beb35",
-  "source": "cohort-3/tpl-UNCInfant_cohort-3_T1w.nii.gz"
+  "source": "cohort-3/tpl-UNCInfant_cohort-3_res-1_T1w.nii.gz"
  },
  "VALiDATe29": {
   "etag": "aeb1b12cd3c0c444c4d2bcca8316d81d",
-  "source": "tpl-VALiDATe29_desc-brain_T1w.nii.gz"
+  "source": "tpl-VALiDATe29_res-1_desc-brain_T1w.nii.gz"
  },
  "WHS": {
   "etag": "2e09f040230a3de6023a154a1161e0ac",
-  "source": "tpl-WHS_res-2_T2star.nii.gz"
+  "source": "tpl-WHS_res-2_T2starw.nii.gz"
  },
  "dhcpAsym": {
   "etag": "83fd341b255cb22d471428d220ee822d",
@@ -105,11 +105,11 @@
  },
  "dhcpVol": {
   "etag": "291c2493271149b5534b285d06cd5d75",
-  "source": "cohort-44/tpl-dhcpVol_cohort-44_T1w.nii.gz"
+  "source": "cohort-44/tpl-dhcpVol_cohort-44_res-1_T1w.nii.gz"
  },
  "fsLR": {
   "etag": "aff7c1769cf4594fa36c115497c5fd39",
-  "source": "tpl-fsLR_den-32k_hemi-L_midthickness.surf.gii"
+  "source": "tpl-fsLR_hemi-L_den-32k_midthickness.surf.gii"
  },
  "fsaverage": {
   "etag": "1d29e40e5183c82349b665505bcc398c",
