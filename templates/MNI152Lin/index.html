@@ -1084,7 +1084,7 @@
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
 T1w, T2w, PD, PDw<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
-<li><span class="tfg-k">Updated</span> <time datetime="2026-12-01T15:30:10+01:00">2026-12-01</time></li>  </ul>
+<li><span class="tfg-k">Updated</span> <time datetime="2026-12-15T09:48:20+01:00">2026-12-15</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -1128,7 +1128,7 @@ T1w, T2w, PD, PDw<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
     <aside class="tfg-files" aria-label="Files">
       <div class="tfg-pane tfg-pane--files">
         <div class="tfg-files__head">
-<h2 class="tfg-h3">Files <small>22 &middot; 36.6 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
+<h2 class="tfg-h3">Files <small>24 &middot; 41.2 MB</small></h2>          <input type="search" class="tfg-files__filter" placeholder="Filter files&hellip;" aria-label="Filter files">
           <p class="tfg-files__scope tfg-hint" data-tfg-scope hidden></p>
           <p class="tfg-files__ref tfg-hint" data-tfg-ref hidden></p>
         </div>
@@ -1146,7 +1146,7 @@ T1w, T2w, PD, PDw<span class="tfg-sep">&middot;</span>1 mm, 2 mm    </li>
   <section id="overview" class="tfg-section">
     <h2>Overview</h2>
     <dl class="tfg-dl">
-<dt>Authors</dt><dd>Evans AC, Fox PT, Lancaster J, Zilles K, Woods R, Paus T, Simpson G, Pike B, Holmes C, Collins DL, Thompson P, MacDonald D, Iacoboni M, Schormann T, Amunts K, Palomero-Gallagher N, Geyer S, Parsons L, Narr K, Kabani N, LeGoualher G, Boomsma D, Cannon T, Kawashima R, Mazoyer B</dd><dt>Curators</dt><dd>Ciric R, Markiewicz CJ, Esteban O</dd>      <dt id="license">License</dt>
+<dt>Authors</dt><dd>Mazziotta JC, Toga AW, Evans AC, Fox PT, Lancaster J, Zilles K, Woods R, Paus T, Simpson G, Pike B, Holmes C, Collins DL, Thompson P, MacDonald D, Iacoboni M, Schormann T, Amunts K, Palomero-Gallagher N, Geyer S, Parsons L, Narr K, Kabani N, LeGoualher G, Boomsma D, Cannon T, Kawashima R, Mazoyer B</dd><dt>Curators</dt><dd>Ciric R, Markiewicz CJ, Esteban O</dd>      <dt id="license">License</dt>
       <dd>
         <span class="tfg-lic tfg-lic--permissive" title="See LICENSE file">MNI license</span>
 <br>Use, copy, modify and distribute for any purpose and without fee, provided the copyright notice appears in all copies.<br>Files with the desc-SPM12 entity (curated from SPM12): <span class="tfg-lic tfg-lic--share-alike" title="GPL-2.0 or later">GPL-2.0 or later</span><br><span class="tfg-muted">As stated in template_description.json: &ldquo;See LICENSE file&rdquo;</span>        <br><button type="button" class="tfg-link" data-dialog="tfg-license">Read the full license</button>
@@ -1177,7 +1177,28 @@ TemplateFlow records
 
     <details class="tfg-details">
       <summary>Changes</summary>
-      <pre class="tfg-pre" tabindex="0">1.1.0 2022-03-24
+      <pre class="tfg-pre" tabindex="0">1.1.1 2026-12-15
+
+  - The SPM12 T1w, T2w, PDw, epi and PET templates are written again from SPM12&#39;s own
+    files (toolbox/OldNorm/{T1,T2,PD,EPI,PET}.nii of SPM12 r7771), with their stored
+    uint8 values and SPM&#39;s scl_slope, so that they read as SPM&#39;s values
+    (scripts/restore_spm12.py). The copies added in 1.1.0 held SPM&#39;s scaled values
+    (0 to 0.87) truncated to whole numbers: every voxel was 0, but for 6 voxels of the
+    PET template at 1. The SPECT template was right and is unchanged.
+  - The res-01 and res-02 T1w, T2w and PD templates are written again from the MNI&#39;s files
+    (icbm_avg_152_{t1,t2,pd}_tal_lin.nii of the MNI&#39;s mni_icbm152_lin_nifti.zip, March
+    2018), on the same 0 to 10000 scale, 1e4 * (x - min) / (max - min) (scripts/normalize.py),
+    but without truncating it to whole numbers (scripts/sanitize.py did): they are stored as
+    int16 with scl_slope = max / 32767 and scl_inter 0 (scripts/restore_anatomicals.py) and
+    read as the scaled values within 0.16. The res-01 files had 9,588 to 9,728 distinct
+    values; now 30,001 to 30,369. The res-02 images are a cubic B-spline interpolation of the
+    MNI&#39;s 1 mm values at the 2 mm voxel centres; before, they were FreeSurfer&#39;s trilinear
+    resampling of the scaled images, truncated the same way, which mixed in zeros along the
+    outer faces of the grid. The brain and head masks are unchanged.
+  - Authors starts with Mazziotta JC and Toga AW, the first two of the 27 authors of
+    https://doi.org/10.1098/rstb.2001.0915, whose list it follows; they were missing.
+
+1.1.0 2022-03-24
 
   - Added SPM12 templates
 
