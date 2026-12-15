@@ -944,7 +944,7 @@ function notice(text) {
 
 // --- License of what is shown --------------------------------------------------------
 // The badge is the template's license. When files in view carry a different license
-// (recorded in their metadata, or curated), it becomes "Licenses in view"; when an atlas
+// (recorded in their metadata), it becomes "Licenses in view"; when an atlas
 // in view has no recorded license, an amber note says so.
 
 let licenseOriginal = null;
@@ -1004,8 +1004,7 @@ function updateLicense() {
     rows.push(el('li', {}, el('span', { class: 'tfg-k' }, 'Template'), ' ', tpl.label));
     for (const [name, a] of different) {
       rows.push(el('li', {}, el('b', {}, name), ': ',
-        a.url ? el('a', { href: a.url, rel: 'noopener' }, a.label) : a.label,
-        a.source === 'curated' ? ' (curated)' : ''));
+        a.url ? el('a', { href: a.url, rel: 'noopener' }, a.label) : a.label));
     }
     for (const [name] of unrecorded) {
       rows.push(el('li', { class: 'is-unrecorded' }, el('b', {}, name), ': license not recorded in TemplateFlow'));
