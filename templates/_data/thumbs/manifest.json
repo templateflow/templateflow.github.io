@@ -24,8 +24,8 @@
   "source": "tpl-MNI152NLin2009bSym_res-1_T1w.nii.gz"
  },
  "MNI152NLin2009cAsym": {
-  "etag": "04e6e6eae189c060ba17478e097c6a24",
-  "source": "tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz"
+  "etag": "fd572b03d10cc9ead895bcc0a183542a",
+  "source": "tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz"
  },
  "MNI152NLin2009cSym": {
   "etag": "3e77a3f0e48abba00b40b36499752b7d",
@@ -112,8 +112,8 @@
   "source": "tpl-fsLR_hemi-L_den-32k_midthickness.surf.gii"
  },
  "fsaverage": {
-  "etag": "1d29e40e5183c82349b665505bcc398c",
-  "source": "tpl-fsaverage_hemi-L_den-41k_pial.surf.gii"
+  "etag": "70c20656f5c54eac4d641e6c322cbc06",
+  "source": "tpl-fsaverage_res-1_T1w.nii.gz"
  },
  "onavg": {
   "etag": "447dc7d9d50eaa17aa30fff28ed587be",

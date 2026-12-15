@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A standardized archive and client of neuroimaging templates">
+        <meta name="description" content="Dictionaries of Functional Modes (DiFuMo)">
       
       
         <meta name="author" content="The NiPreps developers">
@@ -781,30 +781,149 @@
 <div class="tfg tfg-page" id="tfg-page">
   <p class="tfg-crumbs"><a href="../../../">Templates</a> / <a href="../../">MNI152NLin2009cAsym</a> / Atlases /</p>
   <h1 class="tfg-page__title">DiFuMo</h1>
-  <p class="tfg-muted">An atlas of the <a href="../../">MNI152NLin2009cAsym</a> template.</p>
+<p class="tfg-head__name">Dictionaries of Functional Modes (DiFuMo)</p>  <p class="tfg-muted">An atlas of the <a href="../../">MNI152NLin2009cAsym</a> template.</p>
 
   <dl class="tfg-dl">
-    <dt>License</dt>
+<dt>Description</dt><dd>Probabilistic atlases of 64 to 1024 functional modes, trained on millions of fMRI volumes from 27 studies (Dadi et al., 2020).</dd><dt>Authors</dt><dd>Dadi K, Varoquaux G, Machlouzarides-Shalit A, Gorgolewski KJ, Wassermann D, Thirion B, Mensch A</dd><dt>Curators</dt><dd>Esteban O</dd>    <dt>License</dt>
     <dd>
-<p class="tfg-muted">TemplateFlow does not record a license for this atlas: check its publications before you use or share it.</p>
+<p><span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a></p>
+<ul class="tfg-perms" aria-label="What the license allows">
+  <li class="is-yes">✓ Modify &amp; share</li>
+  <li class="is-yes">✓ Commercial use</li>
+<li class="is-req">Attribution required</li></ul>
+
+<p><a href="../../../../licenses/CC-BY-4.0/">Read the text of CC-BY-4.0</a></p>
     </dd>
   </dl>
 
+  <h2>Publications</h2>
+  <ol class="tfg-refs">
+  <li>
+Dadi K, Varoquaux G, Machlouzarides-Shalit A, Gorgolewski KJ, Wassermann D, Thirion B, et al. (2020). Fine-grain atlases of functional modes for fMRI analysis. NeuroImage, 221, 117126.    <a href="https://doi.org/10.1016/j.neuroimage.2020.117126" rel="noopener">doi:10.1016/j.neuroimage.2020.117126</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Dadi_2020, title={Fine-grain atlases of functional modes for fMRI analysis}, volume={221}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2020.117126}, DOI={10.1016/j.neuroimage.2020.117126}, journal={NeuroImage}, publisher={Elsevier BV}, author={Dadi, Kamalaker and Varoquaux, Gaël and Machlouzarides-Shalit, Antonia and Gorgolewski, Krzysztof J. and Wassermann, Demian and Thirion, Bertrand and Mensch, Arthur}, year={2020}, month=Nov, pages={117126} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="https://osf.io/k8w5s/" rel="noopener">https://osf.io/k8w5s/</a></li></ul>
 
+
+  <h2>About this atlas</h2>
+  <div class="tfg-md"><p>DiFuMo (Dadi et al., 2020) is a set of five atlases of 64, 128, 256, 512 and 1024 functional modes:
+soft, non-negative maps of brain regions, which may overlap, learned from fMRI data to extract
+functional signals. In the authors' words, "These dictionaries of functional modes (DiFuMo) are
+trained on millions of fMRI functional brain volumes of total size 2.4TB, spanned over 27 studies
+and many research groups." Each mode is named after the anatomical structure it overlaps most. The
+authors distribute each atlas at 2 mm and at 3 mm, and TemplateFlow holds both, as the authors made
+them.</p>
+<h2>Methods</h2>
+<p>The training data were "BOLD time-series from 25 different task-based fMRI studies and 2 resting
+state studies, adding up to 2 192 functional MRI recording sessions", taken from OpenNeuro (Dadi et
+al., 2020). The authors preprocessed them with fMRIPrep and checked their quality with MRIQC; "All
+the fMRI images are transformed to MNI template space." They learned the modes from a brain mask
+"that intersect the signal from all the resampled images", computed with Nilearn.</p>
+<p>The modes are the dictionary of a matrix factorization: the authors model the data matrix as the
+product of a dictionary of k spatial maps and their loadings, and learn the dictionary with
+stochastic online matrix factorization (SOMF; Mensch et al., 2018). The maps are constrained to be
+non-negative, with an ℓ1 norm of at most 1, and a regularization parameter λ controls their
+sparsity. The authors propose the modes learned with λ = 0.001, "that are spatially localized with
+minimal spatial overlap", for k = 64, 128, 256, 512 and 1024. They used "a subsampling ratio value
+r = 12, run the algorithm on a single epoch, and use a learning rate β = 0.92".</p>
+<p>"We name each mode from the anatomical structure that it most overlaps with. When the overlap was
+weak, a trained neuroanatomist (AMS) looked up the structure in standard classic anatomy references"
+(Dadi et al., 2020). The reference atlases were the Harvard-Oxford, Destrieux, MIST, Johns Hopkins
+University (JHU) and Diedrichsen atlases. The tables of the authors' repository add, for each mode,
+the network of Yeo et al. (2011), out of 7 and out of 17, that it overlaps most, and its overlaps
+with gray-matter, white-matter and CSF maps, to help pick modes in gray matter.</p>
+<h2>Evaluation</h2>
+<p>The authors compared the modes with other functional atlases and with voxel-level analyses in
+"stimuli decoding from 12,334 brain responses, standard GLM analysis of fMRI across sessions and
+individuals, extraction of resting-state functional-connectomes biomarkers for 2,500 individuals,
+data compression and meta-analysis over more than 15,000 statistical maps". They report that
+"Analyses on high-dimensional modes achieve similar statistical performance as at the voxel level,
+but with much reduced computational cost and higher interpretability." (Dadi et al., 2020).</p>
+<h2>Files</h2>
+<ul>
+<li><code>atlas-DiFuMo_scale-{64,128,256,512,1024}_res-5_probseg.nii.gz</code>: the 2 mm maps, one volume per
+  mode in the order of the table: float32, 104 x 123 x 104 voxels of 2 mm, with the first voxel at
+  (-96, -132, -78) mm. The data lie within voxels 13 to 83, 13 to 103 and 7 to 81 (counted from 0).</li>
+<li><code>atlas-DiFuMo_scale-{64,128,256,512,1024}_res-6_probseg.nii.gz</code>: the 3 mm maps, with the same
+  array shape (104 x 123 x 104 voxels, now of 3 mm) and the same first voxel. The grid reaches
+  (213, 234, 231) mm, and the data lie only within voxels 9 to 55, 9 to 69 and 5 to 54 (-69 to 69,
+  -105 to 75 and -63 to 84 mm).</li>
+<li><code>atlas-DiFuMo_scale-{64,128,256,512,1024}_probseg.tsv</code>: one row per mode, with the columns <code>index</code>
+  (the volume, from 1), <code>name</code>, <code>yeo_networks7</code>, <code>yeo_networks17</code>, <code>gm</code>, <code>wm</code> and <code>csf</code>.</li>
+<li><code>atlas-DiFuMo_scale-{64,128,256,512,1024}_probseg.json</code>: the description of these columns, new in
+  TemplateFlow 2.0.</li>
+<li><code>atlas-DiFuMo_description.json</code> and the row <code>atlas-DiFuMo</code> of
+  <code>tpl-MNI152NLin2009cAsym_atlases.tsv</code>: the name, license, authors and references of the atlas.</li>
+</ul>
+<p>TemplateFlow added the images and tables on 2021-08-26 (commits cd7e25c and 7b1b85d). The authors
+share DiFuMo in their OSF project (https://osf.io/k8w5s/), one zip file per dimension (<code>64.zip</code> to
+<code>1024.zip</code>, dated 2021-01-26). Each TemplateFlow image is byte for byte the zip member
+<code>&lt;k&gt;/2mm/maps.nii.gz</code> (res-5) or <code>&lt;k&gt;/3mm/maps.nii.gz</code> (res-6): the files have the same MD5
+checksums. The tables hold the values of the authors' <code>labels_&lt;k&gt;_dictionary.csv</code>, in the same rows
+(the numbers differ only in their decimal text, by at most 1.11e-16). TemplateFlow 2.0 gives the
+columns BIDS-style names (<code>index</code> for <code>Component</code>, <code>name</code> for <code>Difumo_names</code>, then <code>Yeo_networks7</code>,
+<code>Yeo_networks17</code>, <code>GM</code>, <code>WM</code> and <code>CSF</code> in lower case) and removes trailing spaces from some names.
+The authors computed <code>gm</code>, <code>wm</code> and <code>csf</code> as the dot product of each mode with the gray-matter,
+white-matter and CSF probability maps of ICBM152 2009, as Nilearn's <code>fetch_icbm152_2009</code> gives them
+(<code>region_labeling/brain_masks_overlaps.py</code> of their GitHub repository,
+https://github.com/Parietal-INRIA/DiFuMo/blob/361d2f0515c12fda36dcf9d3ba56c9c626e7e01b/region_labeling/brain_masks_overlaps.py);
+their README says: "The values we provide helps to pick on GM regions &gt; 0.3 for fMRI analysis."</p>
+<p>Neither grid is a grid of the template's other images: res-2 has 97 x 115 x 97 voxels from (-96.5,
+-132.5, -78.5) mm and res-3 65 x 77 x 65 voxels from (-97, -133, -79) mm. Until TemplateFlow 2.0,
+the 2 mm and 3 mm maps were nonetheless named <code>res-02</code> and <code>res-03</code>
+(templateflow/tpl-MNI152NLin2009cAsym#19); TemplateFlow 2.0 names them <code>res-5</code> and <code>res-6</code>, and
+<code>template_description.json</code> gives these two grids. The values are those of the dictionary maps, not
+probabilities: they reach at most 0.00607.</p>
+<p>The authors say that their atlases are "sampled to MNI space" (<code>difumo_labels/README.md</code>,
+https://github.com/Parietal-INRIA/DiFuMo/blob/361d2f0515c12fda36dcf9d3ba56c9c626e7e01b/difumo_labels/README.md)
+and do not name the template. Most likely it is this one. Their grids start at (-96, -132, -78) mm,
+the first voxel of this template's 1 mm grid. And they preprocessed the data with fMRIPrep, whose
+documentation said in 2019: "By default, fMRIPrep uses <code>MNI152NLin2009cAsym</code> as
+spatial-standardization reference." (version 1.5.0,
+https://github.com/nipreps/fmriprep/blob/2ee97230e54fa9e13bd801208a5f8d2c777bf520/docs/spaces.rst).
+The paper gives neither the version of fMRIPrep nor its settings.</p>
+<p>Until TemplateFlow 2.0, MNI152NLin6Asym also held five 2 mm DiFuMo images: TemplateFlow's resampling
+of these (2022-01-06), most likely made with the transform
+<code>tpl-MNI152NLin6Asym_from-MNI152NLin2009cAsym_mode-image_xfm.h5</code> (resampling the 64-mode maps with
+it, with linear interpolation, gives images that correlate with TemplateFlow's at r = 0.9985).
+TemplateFlow 2.0 removes them, and that transform too, so DiFuMo stays in this template only.</p>
+<p>The zip of 1024 modes also holds <code>1024/2mm/resampled_maps.nii.gz</code>, an image on the same grid whose
+data reach further (voxels 9 to 88, 9 to 107 and 3 to 85); the authors do not describe it, and
+TemplateFlow does not hold it.</p>
+<h2>License</h2>
+<p>CC BY 4.0 (<code>CC-BY-4.0</code>; text at <a href="../../../../licenses/CC-BY-4.0/"><code>tf::docs/licenses/CC-BY-4.0.txt</code></a>), as TemplateFlow's assertion. The
+authors state no license: not on their OSF project, on its site, in their GitHub repository or in
+the zip files. Nilearn's documentation of its DiFuMo fetcher (version 0.7.1) says "Licence: usage is
+unrestricted for non-commercial research purposes."; that statement is Nilearn's, not the authors'.</p>
+<h2>References</h2>
+<ul>
+<li>Dadi K, Varoquaux G, Machlouzarides-Shalit A, Gorgolewski KJ, Wassermann D, Thirion B, Mensch A
+  (2020). Fine-grain atlases of functional modes for fMRI analysis. NeuroImage 221:117126.
+  https://doi.org/10.1016/j.neuroimage.2020.117126</li>
+<li>Mensch A, Mairal J, Thirion B, Varoquaux G (2018). Stochastic subsampling for factorizing huge
+  matrices. IEEE Trans Signal Process 66(1):113-128. https://doi.org/10.1109/TSP.2017.2752697</li>
+<li>Yeo BTT, Krienen FM, Sepulcre J, Sabuncu MR, Lashkari D, Hollinshead M, Roffman JL, Smoller JW,
+  Zöllei L, Polimeni JR, Fischl B, Liu H, Buckner RL (2011). The organization of the human cerebral
+  cortex estimated by intrinsic functional connectivity. J Neurophysiol 106(3):1125-1165.
+  https://doi.org/10.1152/jn.00338.2011</li>
+</ul></div>
+  <p class="tfg-muted">From <code>docs/atlases/DiFuMo.md</code> of MNI152NLin2009cAsym.</p>
 
   <h2>Files <small>10</small></h2>
   <p class="tfg-muted">Open a file in the viewer of <a href="../../">MNI152NLin2009cAsym</a>, where its Files panel also gives the Python snippet of each file.</p>
   <ul class="tfg-page__files">
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz</code> <span class="tfg-muted">27.3 MB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz</code> <span class="tfg-muted">4.1 MB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz</code> <span class="tfg-muted">7.7 MB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz</code> <span class="tfg-muted">14.4 MB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz</code> <span class="tfg-muted">2.2 MB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz</code> <span class="tfg-muted">24.9 MB</span><a href="../../#res=03&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz</code> <span class="tfg-muted">3.3 MB</span><a href="../../#res=03&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz</code> <span class="tfg-muted">6.5 MB</span><a href="../../#res=03&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz</code> <span class="tfg-muted">12.7 MB</span><a href="../../#res=03&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz</code> <span class="tfg-muted">1.7 MB</span><a href="../../#res=03&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-1024_res-5_probseg.nii.gz</code> <span class="tfg-muted">8.7 MB</span><a href="../../#res=5&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-1024_res-5_probseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-1024_res-6_probseg.nii.gz</code> <span class="tfg-muted">6.4 MB</span><a href="../../#res=6&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-1024_res-6_probseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-128_res-5_probseg.nii.gz</code> <span class="tfg-muted">1.8 MB</span><a href="../../#res=5&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-128_res-5_probseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-128_res-6_probseg.nii.gz</code> <span class="tfg-muted">1.0 MB</span><a href="../../#res=6&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-128_res-6_probseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-256_res-5_probseg.nii.gz</code> <span class="tfg-muted">3.0 MB</span><a href="../../#res=5&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-256_res-5_probseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-256_res-6_probseg.nii.gz</code> <span class="tfg-muted">1.9 MB</span><a href="../../#res=6&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-256_res-6_probseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-512_res-5_probseg.nii.gz</code> <span class="tfg-muted">5.0 MB</span><a href="../../#res=5&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-512_res-5_probseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-512_res-6_probseg.nii.gz</code> <span class="tfg-muted">3.4 MB</span><a href="../../#res=6&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-512_res-6_probseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-64_res-5_probseg.nii.gz</code> <span class="tfg-muted">1.1 MB</span><a href="../../#res=5&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-64_res-5_probseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-64_res-6_probseg.nii.gz</code> <span class="tfg-muted">556.3 kB</span><a href="../../#res=6&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-64_res-6_probseg.nii.gz">View</a></li>
   </ul>
 </div>
 <script type="module" src="../../../../tfgallery/pages.js"></script>

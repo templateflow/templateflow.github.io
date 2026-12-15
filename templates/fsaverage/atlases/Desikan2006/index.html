@@ -784,9 +784,16 @@
 <p class="tfg-head__name">Desikan-Killiany Atlas distributed by FreeSurfer 7</p>  <p class="tfg-muted">An atlas of the <a href="../../">fsaverage</a> template.</p>
 
   <dl class="tfg-dl">
-<dt>Authors</dt><dd>Desikan RS, Killiany RJ</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
+<dt>Description</dt><dd>Gyral-based parcellation of the cerebral cortex (FreeSurfer&#39;s aparc annotation).</dd><dt>Authors</dt><dd>Desikan RS, Ségonne F, Fischl B, Quinn BT, Dickerson BC, Blacker D, Buckner RL, Dale AM, Maguire RP, Hyman BT, Albert MS, Killiany RJ</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
     <dd>
-<p class="tfg-muted">Its files carry the <a href="../../#license">license of the template</a> (its metadata state &ldquo;See LICENSE file&rdquo;).</p>    </dd>
+<p><span class="tfg-lic tfg-lic--permissive" title="FreeSurfer license">FreeSurfer license</span> <code>LicenseRef-FreeSurfer</code></p>
+<ul class="tfg-perms" aria-label="What the license allows">
+  <li class="is-yes">✓ Modify &amp; share</li>
+  <li class="is-yes">✓ Commercial use</li>
+<li class="is-req">Attribution required</li></ul>
+
+<p>The FreeSurfer Software License Agreement: use, modify and redistribute, keeping its attributions and notices and marking modified versions as such.</p>
+    </dd>
   </dl>
 
   <h2>Publications</h2>
@@ -800,20 +807,147 @@ Desikan RS, Ségonne F, Fischl B, Quinn BT, Dickerson BC, Blacker D, et al. (200
 <li><a href="https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation" rel="noopener">https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation</a></li></ul>
 
 
+  <h2>About this atlas</h2>
+  <div class="tfg-md"><p>The Desikan-Killiany atlas (Desikan et al., 2006) divides each cerebral hemisphere into gyral-based
+regions of interest, drawn by hand on the MRI scans and cortical surfaces of 40 participants and
+built into a probabilistic atlas with which FreeSurfer labels the cortex of new brains: its <code>aparc</code>
+parcellation. TemplateFlow holds FreeSurfer's labelling of fsaverage at the four densities of the
+template, with 35 labels per hemisphere besides "unknown" (the 34 regions of the paper, the corpus
+callosum among them, and the insula), and a version of the 164k files corrected by Yasser
+Aleman-Gomez (<code>desc-curated</code>).</p>
+<h3>Methods</h3>
+<p>The 40 participants were enrolled by the Washington University Alzheimer's Disease Research Center,
+in four groups of 10: young adults (mean age 21.5 years, 19 to 24), middle-aged adults (49.8, 41 to
+57), elderly adults (74.3, 66 to 87) and patients with Alzheimer's disease (78.2, 71 to 86). Each
+was scanned twice with a T1-weighted MP-RAGE sequence on a 1.5 T Siemens Vision (1 x 1 x 1.25 mm,
+TR 9.7 ms, TE 4 ms, flip angle 10°), and the two scans were averaged. FreeSurfer reconstructed the
+white and pial surfaces of each brain.</p>
+<p>One operator, blind to the participants' age, gender and group, divided each hemisphere into 34
+regions, most of them by a "sulcal" approach, "manual tracing from the depth of one sulcus to
+another, thus incorporating the gyrus within", following neuroanatomical atlases and published
+definitions. The regions were first drawn on the T1-weighted volumes, then transposed onto the
+inflated surface of each brain and finished there, using the curvature of the cortex. The 34 regions
+include the corpus callosum, drawn only "to restrict the boundaries of other regions", and the
+frontal pole. FreeSurfer's wiki (https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation)
+sums up the convention: "a gyrus was defined as running between the bottoms of two adjacent sulci.
+That is, a gyrus includes the part visible on the pial view + adjacent banks of the sulci limiting
+this gyrus."</p>
+<p>From the 40 labelled brains, the authors built an atlas with FreeSurfer's surface registration,
+which aligns the cortical folding patterns of the brains on a sphere, and its probabilistic
+labelling (Fischl et al., 2004), which "models the labeling system as a first order anisotropic
+non-stationary Markov random field on the curvature of the cortical surface". FreeSurfer
+distributes the atlas as <code>average/?h.curvature.buckner40.filled.desikan_killiany.2010-03-25.gcs</code>
+(version 7.2.0). The colour table of FreeSurfer's annotations has 36 entries: "unknown", the 34
+regions of the paper and the insula, which the paper does not list among its regions.</p>
+<p>FreeSurfer labelled fsaverage with the atlas: the <code>recon-all.log</code> of fsaverage records
+<code>mris_ca_label</code> with <code>?h.curvature.buckner40.filled.desikan_killiany.2009-03-04.gcs</code> in April 2009,
+and the CVS history of FreeSurfer's <code>fsaverage.tar.gz</code>
+(<code>subjects/fsaverage/scripts/cvs_log_pre_31May2011.txt</code>) records on 2010-12-30: "ENH: .annot and
+.annot.a2009s parcellations updated using mri_ca_label which reconciles the ?h.cortex.label with the
+medial wall/unknown/corpus callosum parcellations".</p>
+<h3>Evaluation</h3>
+<p>Desikan et al. (2006) compared the volumes of the automatic and the manual regions in the 40 brains
+for 32 regions per hemisphere: the corpus callosum was excluded beforehand, and the frontal pole
+after preliminary analyses (average intraclass correlation 0.26). The average intraclass correlation
+was 0.835, from 0.623 (left banks of the superior temporal sulcus, right pericalcarine cortex) to
+0.977 (right superior frontal gyrus); the smaller regions had the lower values. Maps of the distance
+between automatic and manual boundaries showed a mismatch "almost entirely along the boundaries
+between the structures and on the magnitude of 1 mm". Atlases built from 39 brains labelled the
+40th, in turn, with the same average mismatch as the full atlas ("less than 0.01%" difference). The
+automatic regions of the same operator on two occasions, and of two operators, had an average
+intraclass correlation of 0.998.</p>
+<h3>Files</h3>
+<ul>
+<li><code>tpl-fsaverage_hemi-{L,R}_atlas-Desikan2006_seg-aparc_den-{3k,10k,41k}_dseg.label.gii</code> and
+  <code>tpl-fsaverage_hemi-{L,R}_atlas-Desikan2006_seg-aparc_den-164k_desc-original_dseg.label.gii</code>
+  (8 files): FreeSurfer's labelling, as GIFTI label files (int32, one data array) with 36 keys,
+  0 to 35. They are the <code>{lh,rh}.aparc.annot</code> of FreeSurfer's fsaverage4, fsaverage5, fsaverage6 and
+  fsaverage, the same in FreeSurfer 6.0.1 and 7.2.0, converted with <code>mris_convert</code> (the sidecar:
+  "Converted with <code>mris_convert</code> from
+  <code>$FREESURFER_HOME/subjects/fsaverage{,4,5,6}/label/{l,r}h.aparc.annot</code>"). Each vertex holds the
+  index of its label in the annotation's colour table, with the same names and colours, except key 0
+  "unknown": transparent black here, (25, 5, 25) in FreeSurfer.</li>
+<li><code>tpl-fsaverage_hemi-{L,R}_atlas-Desikan2006_seg-aparc_den-164k_desc-curated_dseg.label.gii</code>
+  (2 files): the 164k files "after manual correction of errors by Aleman-Gomez Y." (the sidecar),
+  with the same label table. 54 left and 103 right vertices change label; the largest changes are
+  22 left vertices from medialorbitofrontal to rostralanteriorcingulate, 15 left vertices from
+  entorhinal to parahippocampal, 41 right vertices from insula to temporalpole and 13 right vertices
+  from rostralanteriorcingulate to medialorbitofrontal. No record describes the corrections further.</li>
+<li><code>tpl-fsaverage_atlas-Desikan2006_dseg.tsv</code>: index, name and colour of the 36 keys, one table for
+  the ten files.</li>
+<li><code>tpl-fsaverage_atlas-Desikan2006_dseg.json</code> (the sidecar: the two values of <code>desc</code> and the
+  provenance above), <code>atlas-Desikan2006_description.json</code> and the row <code>atlas-Desikan2006</code> of
+  <code>tpl-fsaverage_atlases.tsv</code>: name, license, authors and references.</li>
+</ul>
+<p>TemplateFlow added the files in March 2024: the left 164k file on 2024-03-12 (commit 94e2054 of
+templateflow/tpl-fsaverage), the others on 2024-03-14 (c1234a4), the curated files on 2024-03-13
+(e184bb5, left) and 2024-03-14 (82b8a83, right).</p>
+<p>In the 164k files, the 13,887 left and 13,916 right vertices outside FreeSurfer's <code>?h.cortex.label</code>
+of fsaverage, the vertices of its <code>?h.Medial_wall.label</code>, hold -1, a value that the label table does
+not define: the annotation gives them the value 0, which its colour table lacks. TemplateFlow keeps
+these values. In <code>desc-original</code>, key 0 "unknown" labels 2 left vertices; in <code>desc-curated</code> they
+hold -1 too. Key 4, corpuscallosum, labels no vertex at 164k. The 3k, 10k and 41k files hold no -1:
+the medial wall there is mostly key 0 "unknown" and key 4 corpuscallosum (at 41k, 2,950 and 505 of
+the 3,486 left vertices outside fsaverage6's <code>lh.cortex.label</code>), and key 0 also labels some vertices
+inside it (429 left vertices at 41k). The 164k annotation, most likely, is the one that FreeSurfer
+updated in 2010 to agree with <code>?h.cortex.label</code> (quoted above).</p>
+<p>The table is new in TemplateFlow 2.0, rebuilt from the label tables of the GIFTI files (the
+migration's table source <code>fsaverage-GIFTI-FreeSurfer</code>). The label tables of the densities differ in
+one entry, key 33 temporalpole, and the table takes that of the 164k files (plan note M210):</p>
+<ul>
+<li>
+<h2>4614aa (70, 20, 170) in the 164k files, as in the <code>aparc.annot</code> of fsaverage and in FreeSurfer's</h2>
+<code>average/colortable_desikan_killiany.txt</code>;</li>
+<li>(70, 70, 70) in the 3k, 10k and 41k files, as in the <code>aparc.annot</code> of fsaverage4, fsaverage5 and
+  fsaverage6 and in FreeSurfer's <code>FreeSurferColorLUT.txt</code> (entry 1033, <code>ctx-lh-temporalpole</code>), in
+  both FreeSurfer 6.0.1 and 7.2.0.</li>
+</ul>
+<p>The GIFTI files keep the colour of their own annotation. The <code>recon-all.log</code> of fsaverage says that
+the colour table of its <code>aparc.annot</code> was "originally
+/autofs/space/amaebi_026/users/buckner_cortical_atlas/scripts/colortable_final.txt". The table of
+TemplateFlow 1.x had one row per hemisphere and label, its <code>index</code> was the annotation value (the
+colour coded as R + 256 G + 65536 B), and its <code>fs_index</code> and <code>fs_name</code> columns gave the label's
+entry in <code>FreeSurferColorLUT.txt</code> (e.g. 1033, <code>ctx-lh-temporalpole</code>); TemplateFlow 2.0 drops them.
+TemplateFlow 1.x also held <code>tpl-fsaverage_seg-aparc_dseg.tsv</code>, a FreeSurfer colour table of 1,374
+rows that matches neither FreeSurfer 6.0.1's nor 7.2.0's and labels no file of the template;
+TemplateFlow 2.0 removes it.</p>
+<p>FreeSurfer also distributes the annotation of fsaverage3 (642 vertices), which TemplateFlow does not
+hold, and the atlas (<code>.gcs</code> files), with which <code>recon-all</code> labels other brains.</p>
+<h3>License</h3>
+<p>FreeSurfer Software License Agreement (<code>LicenseRef-FreeSurfer</code>), version 1.0 (February 2011), whose
+Part B covers the atlas: "Part B of this Agreement applies to downloads of software and/or data from
+FreeSurfer."
+(https://github.com/freesurfer/freesurfer/blob/fe590b4f10da6e92901cadab013e745e8d065796/LICENSE.txt).
+Its text is the template's <code>LICENSE</code>, prefaced, as Part B (1)(b) asks, with "All or portions of this
+licensed product (such portions are the "Software") have been obtained under license from The
+General Hospital Corporation "MGH" and are subject to the following terms and conditions:". Part B
+(1)(d) asks that "modified versions of the Software must be clearly identified and marked as such":
+the sidecar marks <code>desc-curated</code> as corrected by Aleman-Gomez Y.</p>
+<h3>References</h3>
+<ul>
+<li>Desikan RS, Ségonne F, Fischl B, Quinn BT, Dickerson BC, Blacker D, Buckner RL, Dale AM, Maguire
+  RP, Hyman BT, Albert MS, Killiany RJ (2006). An automated labeling system for subdividing the
+  human cerebral cortex on MRI scans into gyral based regions of interest. NeuroImage 31(3):968-980.
+  https://doi.org/10.1016/j.neuroimage.2006.01.021</li>
+<li>Fischl B, van der Kouwe A, Destrieux C, Halgren E, Ségonne F, Salat DH, Busa E, Seidman LJ,
+  Goldstein J, Kennedy D, Caviness V, Makris N, Rosen B, Dale AM (2004). Automatically Parcellating
+  the Human Cerebral Cortex. Cereb Cortex 14(1):11-22. https://doi.org/10.1093/cercor/bhg087</li>
+</ul></div>
+  <p class="tfg-muted">From <code>docs/atlases/Desikan2006.md</code> of fsaverage.</p>
 
   <h2>Files <small>10</small></h2>
   <p class="tfg-muted">Open a file in the viewer of <a href="../../">fsaverage</a>, where its Files panel also gives the Python snippet of each file.</p>
   <ul class="tfg-page__files">
-    <li><code>tpl-fsaverage_hemi-L_den-10k_atlas-Desikan2006_seg-aparc_dseg.label.gii</code> <span class="tfg-muted">9.6 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-L_den-10k_atlas-Desikan2006_seg-aparc_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Desikan2006_seg-aparc_desc-curated_dseg.label.gii</code> <span class="tfg-muted">33.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Desikan2006_seg-aparc_desc-curated_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Desikan2006_seg-aparc_desc-original_dseg.label.gii</code> <span class="tfg-muted">33.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Desikan2006_seg-aparc_desc-original_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-3k_atlas-Desikan2006_seg-aparc_dseg.label.gii</code> <span class="tfg-muted">6.8 kB</span><a href="../../#den=3k&amp;layers=tpl-fsaverage_hemi-L_den-3k_atlas-Desikan2006_seg-aparc_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-41k_atlas-Desikan2006_seg-aparc_dseg.label.gii</code> <span class="tfg-muted">16.1 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-L_den-41k_atlas-Desikan2006_seg-aparc_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-10k_atlas-Desikan2006_seg-aparc_dseg.label.gii</code> <span class="tfg-muted">9.5 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-R_den-10k_atlas-Desikan2006_seg-aparc_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Desikan2006_seg-aparc_desc-curated_dseg.label.gii</code> <span class="tfg-muted">33.2 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Desikan2006_seg-aparc_desc-curated_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Desikan2006_seg-aparc_desc-original_dseg.label.gii</code> <span class="tfg-muted">33.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Desikan2006_seg-aparc_desc-original_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-3k_atlas-Desikan2006_seg-aparc_dseg.label.gii</code> <span class="tfg-muted">6.8 kB</span><a href="../../#den=3k&amp;layers=tpl-fsaverage_hemi-R_den-3k_atlas-Desikan2006_seg-aparc_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-41k_atlas-Desikan2006_seg-aparc_dseg.label.gii</code> <span class="tfg-muted">16.0 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-R_den-41k_atlas-Desikan2006_seg-aparc_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Desikan2006_seg-aparc_den-10k_dseg.label.gii</code> <span class="tfg-muted">9.6 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-L_atlas-Desikan2006_seg-aparc_den-10k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Desikan2006_seg-aparc_den-164k_desc-curated_dseg.label.gii</code> <span class="tfg-muted">33.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Desikan2006_seg-aparc_den-164k_desc-curated_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Desikan2006_seg-aparc_den-164k_desc-original_dseg.label.gii</code> <span class="tfg-muted">33.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Desikan2006_seg-aparc_den-164k_desc-original_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Desikan2006_seg-aparc_den-3k_dseg.label.gii</code> <span class="tfg-muted">6.8 kB</span><a href="../../#den=3k&amp;layers=tpl-fsaverage_hemi-L_atlas-Desikan2006_seg-aparc_den-3k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Desikan2006_seg-aparc_den-41k_dseg.label.gii</code> <span class="tfg-muted">16.1 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-L_atlas-Desikan2006_seg-aparc_den-41k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Desikan2006_seg-aparc_den-10k_dseg.label.gii</code> <span class="tfg-muted">9.5 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-R_atlas-Desikan2006_seg-aparc_den-10k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Desikan2006_seg-aparc_den-164k_desc-curated_dseg.label.gii</code> <span class="tfg-muted">33.2 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Desikan2006_seg-aparc_den-164k_desc-curated_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Desikan2006_seg-aparc_den-164k_desc-original_dseg.label.gii</code> <span class="tfg-muted">33.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Desikan2006_seg-aparc_den-164k_desc-original_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Desikan2006_seg-aparc_den-3k_dseg.label.gii</code> <span class="tfg-muted">6.8 kB</span><a href="../../#den=3k&amp;layers=tpl-fsaverage_hemi-R_atlas-Desikan2006_seg-aparc_den-3k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Desikan2006_seg-aparc_den-41k_dseg.label.gii</code> <span class="tfg-muted">16.0 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-R_atlas-Desikan2006_seg-aparc_den-41k_dseg.label.gii">View</a></li>
   </ul>
 </div>
 <script type="module" src="../../../../tfgallery/pages.js"></script>

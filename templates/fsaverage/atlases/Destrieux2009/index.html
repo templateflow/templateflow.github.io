@@ -784,9 +784,16 @@
 <p class="tfg-head__name">Destrieux Atlas (updated 2009) distributed by FreeSurfer 7</p>  <p class="tfg-muted">An atlas of the <a href="../../">fsaverage</a> template.</p>
 
   <dl class="tfg-dl">
-<dt>Authors</dt><dd>Destrieux C, Fischl B, Dale AM, Halgren E</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
+<dt>Description</dt><dd>Parcellation of cortical gyri and sulci with a standard anatomical nomenclature (FreeSurfer&#39;s aparc.a2009s annotation).</dd><dt>Authors</dt><dd>Destrieux C, Fischl B, Dale AM, Halgren E</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
     <dd>
-<p class="tfg-muted">Its files carry the <a href="../../#license">license of the template</a> (its metadata state &ldquo;See LICENSE file&rdquo;).</p>    </dd>
+<p><span class="tfg-lic tfg-lic--permissive" title="FreeSurfer license">FreeSurfer license</span> <code>LicenseRef-FreeSurfer</code></p>
+<ul class="tfg-perms" aria-label="What the license allows">
+  <li class="is-yes">✓ Modify &amp; share</li>
+  <li class="is-yes">✓ Commercial use</li>
+<li class="is-req">Attribution required</li></ul>
+
+<p>The FreeSurfer Software License Agreement: use, modify and redistribute, keeping its attributions and notices and marking modified versions as such.</p>
+    </dd>
   </dl>
 
   <h2>Publications</h2>
@@ -803,18 +810,119 @@ Destrieux C, Fischl B, Dale A, Halgren E (2009). A sulcal depth-based anatomical
 <li><a href="https://surfer.nmr.mgh.harvard.edu/fswiki/DestrieuxAtlasChanges" rel="noopener">https://surfer.nmr.mgh.harvard.edu/fswiki/DestrieuxAtlasChanges</a></li></ul>
 
 
+  <h2>About this atlas</h2>
+  <div class="tfg-md"><p>The Destrieux atlas (Destrieux et al., 2010) divides the cortex of each hemisphere into 74 gyral and
+sulcal units named in standard anatomical nomenclature. Its authors labelled 12 brains by hand and
+built from them the probabilistic atlas that FreeSurfer has distributed "since August 2009
+(Freesurfer v4.5, aparc.a2009s/Destrieux.simple.2009-07-29.gcs atlas)". TemplateFlow holds
+FreeSurfer's labelling of fsaverage with it, the <code>aparc.a2009s</code> parcellation, at the four densities
+of the template. It replaces the 2005 version of the atlas, <code>Destrieux2005</code>.</p>
+<h2>Methods</h2>
+<p>The authors scanned 24 healthy right-handed volunteers, 12 men (18 to 25 years) and 12 women (21 to
+33 years), twice with a T1-weighted MPRAGE sequence on a 1.5 T Siemens Sonata (TR 2730 ms, TE 3.39
+ms, flip angle 7°, 1.3 mm slices) and averaged the two scans. FreeSurfer reconstructed and inflated
+the cortical surface of each hemisphere. The participants formed two groups of 12, one (the Initial
+set) to develop and test the anatomical rules, the other (the Training set) to train the automatic
+labelling.</p>
+<p>The nomenclature "is mainly based on that of Duvernoy". Each vertex was first classified as sulcal
+or gyral by the average convexity of the surface (a threshold of 0 for most structures of the
+lateral and inferior aspects of the brain, 0.18 for most of the medial aspect) or, for smaller
+structures such as those of the insula, by the mean curvature: "This process resulted in about 55.5%
+of hidden cortex for both hemispheres". FreeSurfer's wiki
+(https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation) sums up the convention: "A gyrus
+only includes the cortex visible on the pial view, the hidden cortex (banks of sulci) are marked
+sulcus." The limits between contiguous gyri and sulci were then drawn by hand on the inflated
+surface, and each unit named; the cingulate gyrus was subdivided following the cytoarchitectonic and
+functional criteria of Vogt. A Medial_wall label grouped the structures "not involved by the
+inflation process, including the hippocampus, thalamus, ventricles, and corpus callosum". One of the
+authors labelled the Initial set, revised the rules and fixed the order of labelling; the rules and
+procedure were then used to label the 24 hemispheres of the Training set, which were checked for
+errors.</p>
+<p>The atlas models the labels as "a first order anisotropic non-stationary Markov random field"
+(Fischl et al., 2004): the probability of a label at a vertex depends on the curvature and average
+convexity of the surface, the prior probability of the label at that vertex, and the labels of the
+neighbouring vertices. Units with low concordance between automatic and manual labelling were
+grouped with larger neighbours (9 groups), which left 74 units per hemisphere. The units of the
+2009 atlas differ from those of 2005: FreeSurfer's wiki
+(https://surfer.nmr.mgh.harvard.edu/fswiki/DestrieuxAtlasChanges) lists a new parcellation of the
+cingulate gyrus and sulci, shortened names and grouped small labels, and links the "HBM 2009
+poster" of the authors, whose abstract is Destrieux et al. (2009).</p>
+<h2>Evaluation</h2>
+<p>In a leave-one-out test on the 12 brains of the Training set (each labelled by an atlas built from
+the other 11), the fraction of the cortex labelled the same by the automatic and the manual
+procedures, without the boundary vertices of the units, averaged 0.84 (standard deviation 0.024) in
+the right and 0.85 (0.017) in the left hemisphere. It was lower "for variable/inconstant structures
+(anterior occipital sulcus, sulcus intermedius primus, suborbital sulcus...), for structures without
+clear landmarks (subcallosal area), and for sulci not deep enough to be correctly and constantly
+recognized", and for small units: 27 of the 33 units below 0.75 were smaller than 11 cm². The
+abstract of Destrieux et al. (2010) describes this test as labelling "an additional 12 datasets".</p>
+<h2>Files</h2>
+<ul>
+<li><code>tpl-fsaverage_hemi-{L,R}_atlas-Destrieux2009_den-{3k,10k,41k,164k}_dseg.label.gii</code> (8 files):
+  FreeSurfer's labelling, as GIFTI label files (int32, one data array) with 76 keys, 0 to 75: 0
+  "Unknown", 42 "Medial_wall" and the 74 units. They are the <code>{lh,rh}.aparc.a2009s.annot</code> of
+  FreeSurfer's fsaverage4, fsaverage5, fsaverage6 and fsaverage, the same in FreeSurfer 6.0.1 and
+  7.2.0, converted with <code>mris_convert</code> (the sidecar: "Converted with <code>mris_convert</code> from
+  <code>$FREESURFER_HOME/subjects/fsaverage{,4,5,6}/label/{l,r}h.aparc.a2009s.annot</code>"). Each vertex
+  holds the index of its label in the annotation's colour table, with the same names and colours.</li>
+<li><code>tpl-fsaverage_atlas-Destrieux2009_dseg.tsv</code>: index, name and colour of the 76 keys, one table for
+  the eight files.</li>
+<li><code>tpl-fsaverage_atlas-Destrieux2009_dseg.json</code> (the sidecar),
+  <code>atlas-Destrieux2009_description.json</code> and the row <code>atlas-Destrieux2009</code> of
+  <code>tpl-fsaverage_atlases.tsv</code>: name, license, authors and references.</li>
+</ul>
+<p>TemplateFlow added the files in March 2024: the left 164k file on 2024-03-12 (commit 94e2054 of
+templateflow/tpl-fsaverage), the others on 2024-03-14 (c1234a4). FreeSurfer's CVS history of
+<code>fsaverage.tar.gz</code> records on 2009-12-10 "added ?h.aparc.a2009s.annot (Destrieux parcellations)",
+and on 2010-12-30 ".annot and .annot.a2009s parcellations updated using mri_ca_label which
+reconciles the ?h.cortex.label with the medial wall/unknown/corpus callosum parcellations".</p>
+<p>The medial wall differs between densities. In the 164k files, the 13,887 left and 13,916 right
+vertices outside FreeSurfer's <code>?h.cortex.label</code> of fsaverage hold key 0 "Unknown", and key 42
+"Medial_wall" labels no vertex. In the 3k, 10k and 41k files, the vertices outside the
+<code>?h.cortex.label</code> of fsaverage4, 5 and 6, and only those, hold key 42 "Medial_wall", and key 0
+labels no vertex. At 3k, three more keys label no vertex: 32, 40 and 52 on the left, 32, 56 and 71
+on the right (checked 2026-12-11).</p>
+<p>The table is new in TemplateFlow 2.0, rebuilt from the label tables of the GIFTI files (the
+migration's table source <code>fsaverage-GIFTI-FreeSurfer</code>), which are the same at every density and in
+both hemispheres. The table of TemplateFlow 1.x had one row per hemisphere and label, its <code>index</code>
+was the annotation value (the colour coded as R + 256 G + 65536 B), and its <code>fs_index</code> and <code>fs_name</code>
+columns gave the label's entry in FreeSurfer's colour table (e.g. 11101,
+<code>ctx_lh_G_and_S_frontomargin</code>); TemplateFlow 2.0 drops them.</p>
+<p>FreeSurfer also distributes the annotation of fsaverage3 (642 vertices), which TemplateFlow does not
+hold, and the atlas, <code>average/?h.destrieux.simple.2009-07-29.gcs</code>, with which <code>recon-all</code> labels
+other brains.</p>
+<h2>License</h2>
+<p>FreeSurfer Software License Agreement (<code>LicenseRef-FreeSurfer</code>), version 1.0 (February 2011), whose
+Part B covers the atlas: "Part B of this Agreement applies to downloads of software and/or data from
+FreeSurfer."
+(https://github.com/freesurfer/freesurfer/blob/fe590b4f10da6e92901cadab013e745e8d065796/LICENSE.txt).
+Its text is the template's <code>LICENSE</code>, prefaced, as Part B (1)(b) asks, with "All or portions of this
+licensed product (such portions are the "Software") have been obtained under license from The
+General Hospital Corporation "MGH" and are subject to the following terms and conditions:".</p>
+<h2>References</h2>
+<ul>
+<li>Destrieux C, Fischl B, Dale AM, Halgren E (2009). A sulcal depth-based anatomical parcellation of
+  the cerebral cortex. NeuroImage 47:S151. https://doi.org/10.1016/S1053-8119(09)71561-7</li>
+<li>Destrieux C, Fischl B, Dale AM, Halgren E (2010). Automatic parcellation of human cortical gyri
+  and sulci using standard anatomical nomenclature. NeuroImage 53(1):1-15.
+  https://doi.org/10.1016/j.neuroimage.2010.06.010</li>
+<li>Fischl B, van der Kouwe A, Destrieux C, Halgren E, Ségonne F, Salat DH, Busa E, Seidman LJ,
+  Goldstein J, Kennedy D, Caviness V, Makris N, Rosen B, Dale AM (2004). Automatically Parcellating
+  the Human Cerebral Cortex. Cereb Cortex 14(1):11-22. https://doi.org/10.1093/cercor/bhg087</li>
+</ul></div>
+  <p class="tfg-muted">From <code>docs/atlases/Destrieux2009.md</code> of fsaverage.</p>
 
   <h2>Files <small>8</small></h2>
   <p class="tfg-muted">Open a file in the viewer of <a href="../../">fsaverage</a>, where its Files panel also gives the Python snippet of each file.</p>
   <ul class="tfg-page__files">
-    <li><code>tpl-fsaverage_hemi-L_den-10k_atlas-Destrieux2009_dseg.label.gii</code> <span class="tfg-muted">16.2 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-L_den-10k_atlas-Destrieux2009_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Destrieux2009_dseg.label.gii</code> <span class="tfg-muted">50.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Destrieux2009_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-3k_atlas-Destrieux2009_dseg.label.gii</code> <span class="tfg-muted">12.3 kB</span><a href="../../#den=3k&amp;layers=tpl-fsaverage_hemi-L_den-3k_atlas-Destrieux2009_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-41k_atlas-Destrieux2009_dseg.label.gii</code> <span class="tfg-muted">26.4 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-L_den-41k_atlas-Destrieux2009_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-10k_atlas-Destrieux2009_dseg.label.gii</code> <span class="tfg-muted">16.3 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-R_den-10k_atlas-Destrieux2009_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Destrieux2009_dseg.label.gii</code> <span class="tfg-muted">50.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Destrieux2009_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-3k_atlas-Destrieux2009_dseg.label.gii</code> <span class="tfg-muted">12.2 kB</span><a href="../../#den=3k&amp;layers=tpl-fsaverage_hemi-R_den-3k_atlas-Destrieux2009_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-41k_atlas-Destrieux2009_dseg.label.gii</code> <span class="tfg-muted">26.6 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-R_den-41k_atlas-Destrieux2009_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Destrieux2009_den-10k_dseg.label.gii</code> <span class="tfg-muted">16.2 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-L_atlas-Destrieux2009_den-10k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Destrieux2009_den-164k_dseg.label.gii</code> <span class="tfg-muted">50.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Destrieux2009_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Destrieux2009_den-3k_dseg.label.gii</code> <span class="tfg-muted">12.3 kB</span><a href="../../#den=3k&amp;layers=tpl-fsaverage_hemi-L_atlas-Destrieux2009_den-3k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Destrieux2009_den-41k_dseg.label.gii</code> <span class="tfg-muted">26.4 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-L_atlas-Destrieux2009_den-41k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Destrieux2009_den-10k_dseg.label.gii</code> <span class="tfg-muted">16.3 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-R_atlas-Destrieux2009_den-10k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Destrieux2009_den-164k_dseg.label.gii</code> <span class="tfg-muted">50.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Destrieux2009_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Destrieux2009_den-3k_dseg.label.gii</code> <span class="tfg-muted">12.2 kB</span><a href="../../#den=3k&amp;layers=tpl-fsaverage_hemi-R_atlas-Destrieux2009_den-3k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Destrieux2009_den-41k_dseg.label.gii</code> <span class="tfg-muted">26.6 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-R_atlas-Destrieux2009_den-41k_dseg.label.gii">View</a></li>
   </ul>
 </div>
 <script type="module" src="../../../../tfgallery/pages.js"></script>

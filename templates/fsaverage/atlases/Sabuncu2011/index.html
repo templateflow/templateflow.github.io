@@ -784,9 +784,16 @@
 <p class="tfg-head__name">&#39;Cortical Hubs&#39; (CHubs) from the OASIS template, distributed by FreeSurfer 7</p>  <p class="tfg-muted">An atlas of the <a href="../../">fsaverage</a> template.</p>
 
   <dl class="tfg-dl">
-<dt>Authors</dt><dd>Sabuncu MR</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
+<dt>Description</dt><dd>Cortical hubs (CHubs) estimated from the OASIS data, as FreeSurfer distributes them.</dd><dt>Authors</dt><dd>Sabuncu MR, Desikan RS, Sepulcre J, Yeo BTT, Liu H, Schmansky NJ, Reuter M, Weiner MW, Buckner RL, Sperling RA, Fischl B</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
     <dd>
-<p class="tfg-muted">Its files carry the <a href="../../#license">license of the template</a> (its metadata state &ldquo;See LICENSE file&rdquo;).</p>    </dd>
+<p><span class="tfg-lic tfg-lic--permissive" title="FreeSurfer license">FreeSurfer license</span> <code>LicenseRef-FreeSurfer</code></p>
+<ul class="tfg-perms" aria-label="What the license allows">
+  <li class="is-yes">✓ Modify &amp; share</li>
+  <li class="is-yes">✓ Commercial use</li>
+<li class="is-req">Attribution required</li></ul>
+
+<p>The FreeSurfer Software License Agreement: use, modify and redistribute, keeping its attributions and notices and marking modified versions as such.</p>
+    </dd>
   </dl>
 
   <h2>Publications</h2>
@@ -800,12 +807,86 @@ Sabuncu MR (2011). The Dynamics of Cortical and Hippocampal Atrophy in Alzheimer
 <li><a href="https://surfer.nmr.mgh.harvard.edu/fswiki/Chubs" rel="noopener">https://surfer.nmr.mgh.harvard.edu/fswiki/Chubs</a></li></ul>
 
 
+  <h2>About this atlas</h2>
+  <div class="tfg-md"><p>The "Cortical Hubs" (CHubs) are regions of the cortex that thin in Alzheimer disease. Sabuncu et al.
+(2011) drew them on an average cortical surface from a map of thickness differences between older
+controls and individuals with incipient Alzheimer disease, and used them to follow cortical atrophy
+in the participants of the Alzheimer's Disease Neuroimaging Initiative.
+FreeSurfer distributes them as the <code>oasis.chubs</code> annotation of fsaverage, with eight regions per
+hemisphere, which TemplateFlow holds on the 164k mesh.</p>
+<h2>Methods</h2>
+<p>Sabuncu et al. (2011) used "the cross-sectional Open Access Series of Imaging Studies (OASIS) data
+set consisting of 94 participants": 47 older controls (mean age 78 years, standard deviation 5.6;
+57.4% women) and 47 individuals "with a Clinical Dementia Rating of 0.5 clinically classified as
+having incipient AD" (76.4 years, 4.7; 63.8% women). "A 2-class general linear model yielded a map
+of regions exhibiting AD-specific thinning (P&lt;.01, uncorrected) in each hemisphere", and the authors
+"delineated 7 regions of interest (ROIs) on the average cortical surface template that demonstrated
+the greatest magnitude of bilateral cortical thinning": the entorhinal, temporopolar, lateral
+temporal and inferior parietal cortices, the inferior parietal sulcus, the posterior cingulate
+cortex and the inferior frontal cortex. They also used "a primary motor and sensory cortex region to
+serve as a control ROI by averaging the thickness of the precentral and postcentral gyri", which
+FreeSurfer's annotation does not hold. With surface-based registration, they mapped these regions
+onto the FreeSurfer results of 317 participants of the Alzheimer's Disease Neuroimaging Initiative.</p>
+<p>FreeSurfer's wiki (https://surfer.nmr.mgh.harvard.edu/fswiki/Chubs) says that "Freesurfer v5.2 (and
+v5.1 local) contains these ROIs as labels" and gives the names of the eight labels with the names
+used in the paper: <code>ifc</code> inferior frontal cortex, <code>ipc</code> inferior parietal cortex, <code>ips</code> inferior
+parietal sulcus, <code>lateraltemporal</code> lateral temporal cortex, <code>mtl</code> "entorhinal cortex (medial
+temporal lobe)", <code>retrosplenial</code> posterior cingulate, <code>tp</code> temporalpolar cortex, and <code>medialpfc</code>,
+"not used in paper". The wiki disagrees with the paper on the data: "While the paper says these are
+from the OASIS data set, they are actually from an earlier data set created at Washington University
+whose subjects were later included in the OASIS data set."</p>
+<h2>Files</h2>
+<ul>
+<li><code>tpl-fsaverage_hemi-{L,R}_atlas-Sabuncu2011_den-164k_dseg.label.gii</code> (2 files): the regions on
+  the 163,842 vertices of each hemisphere of fsaverage, as GIFTI label files (int32, one data array)
+  with 9 keys: 0 "unknown" and 1 to 8, <code>oasis.chubs.ifc</code>, <code>ipc</code>, <code>ips</code>, <code>lateraltemporal</code>,
+  <code>medialpfc</code>, <code>mtl</code>, <code>retrosplenial</code> and <code>tp</code>. They are the <code>{lh,rh}.oasis.chubs.annot</code> of
+  FreeSurfer's fsaverage, the same in FreeSurfer 6.0.1 and 7.2.0, converted with <code>mris_convert</code> (the
+  sidecar: "Converted with <code>mris_convert</code> from
+  <code>$FREESURFER_HOME/subjects/fsaverage/label/{l,r}h.oasis.chubs.annot</code>"; only fsaverage holds this
+  annotation). Each vertex holds the index of its label in the annotation's colour table, with the
+  same names and colours, except key 0 "unknown": transparent black here, (25, 5, 25) in
+  FreeSurfer.</li>
+<li><code>tpl-fsaverage_atlas-Sabuncu2011_dseg.tsv</code>: index, name and colour of the 9 keys, one table for
+  both files.</li>
+<li><code>tpl-fsaverage_atlas-Sabuncu2011_dseg.json</code> (the sidecar), <code>atlas-Sabuncu2011_description.json</code>
+  and the row <code>atlas-Sabuncu2011</code> of <code>tpl-fsaverage_atlases.tsv</code>: name, license, authors and
+  references.</li>
+</ul>
+<p>TemplateFlow added the files in March 2024: the left one on 2024-03-12 (commit 94e2054 of
+templateflow/tpl-fsaverage), the right one on 2024-03-14 (c1234a4).</p>
+<p>The regions are small: from 184 (<code>ifc</code>) to 507 (<code>mtl</code>) vertices on the left, from 144 (<code>tp</code>) to 419
+(<code>lateraltemporal</code>) on the right. Key 0 "unknown" labels the other 161,424 left and 161,537 right
+vertices, the medial wall included; on the left, 6 vertices of <code>mtl</code> lie outside FreeSurfer's
+<code>lh.cortex.label</code> of fsaverage.</p>
+<p>The table is new in TemplateFlow 2.0, rebuilt from the label tables of the GIFTI files (the
+migration's table source <code>fsaverage-GIFTI</code>). The table of TemplateFlow 1.x had one row per
+hemisphere and label, its <code>index</code> was the annotation value (the colour coded as R + 256 G + 65536
+B), and it gave key 0 FreeSurfer's colour, #190519.</p>
+<p>FreeSurfer also distributes the regions as 16 label files, <code>{lh,rh}.oasis.chubs.&lt;name&gt;.label</code>, which
+TemplateFlow does not hold.</p>
+<h2>License</h2>
+<p>FreeSurfer Software License Agreement (<code>LicenseRef-FreeSurfer</code>), version 1.0 (February 2011), whose
+Part B covers the annotation: "Part B of this Agreement applies to downloads of software and/or data
+from FreeSurfer."
+(https://github.com/freesurfer/freesurfer/blob/fe590b4f10da6e92901cadab013e745e8d065796/LICENSE.txt).
+Its text is the template's <code>LICENSE</code>, prefaced, as Part B (1)(b) asks, with "All or portions of this
+licensed product (such portions are the "Software") have been obtained under license from The
+General Hospital Corporation "MGH" and are subject to the following terms and conditions:".</p>
+<h2>References</h2>
+<ul>
+<li>Sabuncu MR, Desikan RS, Sepulcre J, Yeo BT, Liu H, Schmansky NJ, Reuter M, Weiner MW, Buckner RL,
+  Sperling RA, Fischl B, Alzheimer's Disease Neuroimaging Initiative (2011). The Dynamics of
+  Cortical and Hippocampal Atrophy in Alzheimer Disease. Arch Neurol 68(8):1040-1048.
+  https://doi.org/10.1001/archneurol.2011.167</li>
+</ul></div>
+  <p class="tfg-muted">From <code>docs/atlases/Sabuncu2011.md</code> of fsaverage.</p>
 
   <h2>Files <small>2</small></h2>
   <p class="tfg-muted">Open a file in the viewer of <a href="../../">fsaverage</a>, where its Files panel also gives the Python snippet of each file.</p>
   <ul class="tfg-page__files">
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Sabuncu2011_dseg.label.gii</code> <span class="tfg-muted">4.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Sabuncu2011_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Sabuncu2011_dseg.label.gii</code> <span class="tfg-muted">4.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Sabuncu2011_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Sabuncu2011_den-164k_dseg.label.gii</code> <span class="tfg-muted">4.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Sabuncu2011_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Sabuncu2011_den-164k_dseg.label.gii</code> <span class="tfg-muted">4.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Sabuncu2011_den-164k_dseg.label.gii">View</a></li>
   </ul>
 </div>
 <script type="module" src="../../../../tfgallery/pages.js"></script>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A standardized archive and client of neuroimaging templates">
+        <meta name="description" content="Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI">
       
       
         <meta name="author" content="The NiPreps developers">
@@ -781,52 +781,147 @@
 <div class="tfg tfg-page" id="tfg-page">
   <p class="tfg-crumbs"><a href="../../../">Templates</a> / <a href="../../">MNI152NLin2009cAsym</a> / Atlases /</p>
   <h1 class="tfg-page__title">Schaefer2018</h1>
-  <p class="tfg-muted">An atlas of the <a href="../../">MNI152NLin2009cAsym</a> template, also described on <a href="../../../../atlases/Schaefer2018/">its page for every template that holds it</a>.</p>
+<p class="tfg-head__name">Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI</p>  <p class="tfg-muted">An atlas of the <a href="../../">MNI152NLin2009cAsym</a> template, also described on <a href="../../../../atlases/Schaefer2018/">its page for every template that holds it</a>.</p>
 
   <dl class="tfg-dl">
-    <dt>License</dt>
+<dt>Description</dt><dd>Multi-scale parcellation of the cerebral cortex, from 100 to 1000 parcels, matched with the 7 and 17 networks of Yeo et al. (2011).</dd><dt>Authors</dt><dd>Schaefer A, Kong R, Gordon EM, Laumann TO, Zuo XN, Holmes AJ, Eickhoff SB, Yeo BTT</dd><dt>Curators</dt><dd>Esteban O</dd>    <dt>License</dt>
     <dd>
-<p class="tfg-muted">TemplateFlow does not record a license for this atlas: check its publications before you use or share it.</p>
+<p><span class="tfg-lic tfg-lic--permissive" title="MIT">MIT</span> <a href="https://spdx.org/licenses/MIT.html" rel="noopener">MIT</a></p>
+<ul class="tfg-perms" aria-label="What the license allows">
+  <li class="is-yes">✓ Modify &amp; share</li>
+  <li class="is-yes">✓ Commercial use</li>
+<li class="is-req">Attribution required</li></ul>
+
+<p><a href="../../licenses/MIT/">Read the text of MIT</a></p>
     </dd>
   </dl>
 
+  <h2>Publications</h2>
+  <ol class="tfg-refs">
+  <li>
+Schaefer A, Kong R, Gordon EM, Laumann TO, Zuo XN, Holmes AJ, et al. (2017). Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI. Cerebral Cortex, 28(9), 3095-3114.    <a href="https://doi.org/10.1093/cercor/bhx179" rel="noopener">doi:10.1093/cercor/bhx179</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Schaefer_2017, title={Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI}, volume={28}, ISSN={1460-2199}, url={https://doi.org/10.1093/cercor/bhx179}, DOI={10.1093/cercor/bhx179}, number={9}, journal={Cerebral Cortex}, publisher={Oxford University Press (OUP)}, author={Schaefer, Alexander and Kong, Ru and Gordon, Evan M and Laumann, Timothy O and Zuo, Xi-Nian and Holmes, Avram J and Eickhoff, Simon B and Yeo, B T Thomas}, year={2017}, month=July, pages={3095–3114} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="https://github.com/ThomasYeoLab/CBIG/tree/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal" rel="noopener">https://github.com/ThomasYeoLab/CBIG/tree/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal</a></li></ul>
 
+
+  <h2>About this atlas</h2>
+  <div class="tfg-md"><p>The local-global parcellations of Schaefer et al. (2018) divide the cerebral cortex into 100 to 1000
+parcels, each named after the network of Yeo et al. (2011), out of 7 or 17, that it matches; its
+global description is <a href="../../../../atlases/Schaefer2018/"><code>tf::docs/atlases/Schaefer2018.md</code></a>.</p>
+<h2>Files</h2>
+<ul>
+<li><code>atlas-Schaefer2018_seg-{7n,17n}_scale-{100,200,300,400,500,600,800,1000}_res-{1,2}_dseg.nii.gz</code>:
+  the parcellations into 100, 200, 300, 400, 500, 600, 800 and 1000 parcels, matched with 7
+  (<code>seg-7n</code>) or 17 (<code>seg-17n</code>) networks, on the 1 mm grid (193 x 229 x 193) and the 2 mm grid (97 x
+  115 x 97) of the template: 32 images, stored as int16, with 0 for the background and 1 to N for
+  the parcels. Before TemplateFlow 2.0 they were named <code>desc-&lt;N&gt;Parcels&lt;K&gt;Networks</code>.</li>
+<li><code>atlas-Schaefer2018_seg-{7n,17n}_scale-&lt;N&gt;_dseg.tsv</code>: one table per parcellation (16), with one
+  row per parcel and the columns <code>index</code>, <code>name</code> and <code>color</code>. They are CBIG's FreeSurfer colour
+  tables of commit 634f676
+  (<code>stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/freeview_lut/Schaefer2018_&lt;N&gt;Parcels_&lt;K&gt;Networks_order.txt</code>
+  in https://github.com/ThomasYeoLab/CBIG, at 634f676630929a71297852d01dd92a287103e861), with the
+  colour written as <code>#rrggbb</code>.</li>
+<li><code>atlas-Schaefer2018_description.json</code> and the row <code>atlas-Schaefer2018</code> of
+  <code>tpl-MNI152NLin2009cAsym_atlases.tsv</code>: the name, license, authors and references of the atlas.</li>
+</ul>
+<p>CBIG distributes the volumetric parcellations in FSL's MNI152 space (MNI152NLin6Asym): the README of
+its MNI parcellations says that "<code>FSLMNI152_1mm</code> and <code>FSLMNI152_2mm</code> contain parcellations which are
+aligned with 2mm and 1mm MNI templates coming FSL." TemplateFlow added the 32 images to this
+template on 2019-05-12 (commit 67528aa, "Add Harvard-Oxford and Schaefer2018 in
+MNI152NLin2009cAsym"), with the Harvard-Oxford images and the transform
+<code>tpl-MNI152NLin2009cAsym_from-MNI152NLin6Asym_mode-image_xfm.h5</code>, which TemplateFlow 2.0 keeps, and
+the 16 tables on 2019-05-28 (commit 6e2eb1c), the same files as those of MNI152NLin6Asym. They came
+from CBIG's files of commit 698c6e3 (2019-05-07). No record of the commands that made the images has
+been found. The transform is an ITK composite transform (written by ITK 4.11.0): an affine transform
+and a displacement field on the 1 mm grid of this template. As ANTs applies it, it maps points of
+this template to points of MNI152NLin6Asym, so it resamples images of MNI152NLin6Asym onto this
+template. How it was computed is not recorded either (templateflow/tpl-MNI152NLin2009cAsym#18 asks
+for it).</p>
+<p>The images can be reproduced from CBIG's 1 mm images
+(<code>Schaefer2018_&lt;N&gt;Parcels_&lt;K&gt;Networks_order_FSLMNI152_1mm.nii.gz</code>). Resampling them onto each grid
+of this template with ANTs' <code>antsApplyTransforms</code>, this transform and <code>MultiLabel</code> interpolation
+gives images with the same parcels as TemplateFlow's, differing in 0 to 3 voxels of each image.
+CBIG's 2 mm images, resampled onto res-2 instead, leave 10,900 to 20,337 voxels different. Most
+likely, then, TemplateFlow made both resolutions from CBIG's 1 mm images with this transform and
+<code>MultiLabel</code> interpolation, as it did for the Harvard-Oxford atlases. Between each image and the
+MNI152NLin6Asym image of the same name, the centre of mass of a parcel moves by a median of
+1.5 to 1.7 mm and by at most 2.6 to 4.2 mm, in the millimetre coordinates of each template.</p>
+<p>In September 2019, CBIG's release v0.14.3 corrected the names of parcels: "some of the Schaefer
+parcels have the wrong label names, although the parcel boundaries are correct"
+(<code>Update_20190916_README.md</code>). CBIG's later files also renumber the parcels of the 17-network
+parcellations of 500, 600, 800 and 1000 parcels. In December 2026, with the data fixes of
+TemplateFlow 2.0 (<code>scripts/update_schaefer2018.py</code>), TemplateFlow brought this template's files to
+CBIG's commit 634f676 (2026-10-01). The 16 tables were written again from CBIG's colour tables of
+that commit, with the corrected names; for example, the 17-network tables now name <code>LimbicA</code> and
+<code>LimbicB</code> networks (13 and 11 parcels in the 400-parcel table) where they had 24 <code>Limbic</code> parcels.
+In the eight 17-network images of 500, 600, 800 and 1000 parcels (res-1 and res-2), the voxels take
+CBIG's current numbers, a one-to-one renumbering of the same parcels: no voxel changes parcel, and
+the header and grid stay as they were. The other 24 images are the same in both CBIG versions. The
+issues about the old names (templateflow/templateflow#119, templateflow/templateflow#172 and
+templateflow/tpl-MNI152NLin2009cAsym#14) concern the files before this update. After it, the 16
+tables are CBIG's colour tables, and the 32 images match the resampling of CBIG's 1 mm images of
+634f676 described above.</p>
+<p>CBIG also distributes parcellations into 700 and 900 parcels, the Kong2022 17-network version, its 2
+mm images, colour tables for FSLeyes and the parcels' centroid coordinates in FSL's MNI152 space,
+which TemplateFlow does not hold in this template.</p>
+<h2>License</h2>
+<p>MIT (<code>MIT</code>). The text is this template's own <code>docs/licenses/MIT.txt</code>: CBIG's <code>LICENSE.md</code>
+(https://github.com/ThomasYeoLab/CBIG/blob/634f676630929a71297852d01dd92a287103e861/LICENSE.md),
+with its copyright notice, "Copyright (c) 2016 Computational Brain Imaging Group (CBIG)", which the
+license asks to include "in all copies or substantial portions of the Software". CBIG's README
+(https://github.com/ThomasYeoLab/CBIG/blob/634f676630929a71297852d01dd92a287103e861/README.md)
+points to it: "See our LICENSE file for license rights and limitations (MIT)." The license covers
+CBIG's whole repository and is written for software; CBIG says nothing about the data.</p>
+<h2>References</h2>
+<ul>
+<li>Schaefer A, Kong R, Gordon EM, Laumann TO, Zuo XN, Holmes AJ, Eickhoff SB, Yeo BTT (2018).
+  Local-global parcellation of the human cerebral cortex from intrinsic functional connectivity MRI.
+  Cereb Cortex 28(9):3095-3114. https://doi.org/10.1093/cercor/bhx179</li>
+<li>Yeo BTT, Krienen FM, Sepulcre J, Sabuncu MR, Lashkari D, Hollinshead M, Roffman JL, Smoller JW,
+  Zöllei L, Polimeni JR, Fischl B, Liu H, Buckner RL (2011). The organization of the human cerebral
+  cortex estimated by intrinsic functional connectivity. J Neurophysiol 106(3):1125-1165.
+  https://doi.org/10.1152/jn.00338.2011</li>
+</ul></div>
+  <p class="tfg-muted">From <code>docs/atlases/Schaefer2018.md</code> of MNI152NLin2009cAsym.</p>
 
   <h2>Files <small>32</small></h2>
   <p class="tfg-muted">Open a file in the viewer of <a href="../../">MNI152NLin2009cAsym</a>, where its Files panel also gives the Python snippet of each file.</p>
 <details class="tfg-details"><summary>All 32 files</summary>  <ul class="tfg-page__files">
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-1000Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">542.7 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-1000Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-1000Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">542.4 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-1000Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-100Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">414.9 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-100Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-100Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">415.2 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-100Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-200Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">440.9 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-200Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-200Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">440.9 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-200Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-300Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">460.9 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-300Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-300Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">461.1 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-300Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-400Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">479.5 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-400Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-400Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">479.4 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-400Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-500Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">492.3 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-500Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-500Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">491.9 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-500Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-600Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">504.4 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-600Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-600Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">503.6 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-600Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-800Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">525.1 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-800Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-800Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">525.1 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-01_atlas-Schaefer2018_desc-800Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-1000Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">104.8 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-1000Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-1000Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">105.2 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-1000Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">77.8 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">77.9 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-200Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">83.2 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-200Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-200Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">83.1 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-200Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-300Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">88.0 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-300Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-300Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">87.6 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-300Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-400Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">91.7 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-400Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-400Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">91.9 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-400Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-500Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">94.4 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-500Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-500Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">94.4 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-500Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-600Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">96.9 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-600Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-600Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">96.8 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-600Parcels7Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-800Parcels17Networks_dseg.nii.gz</code> <span class="tfg-muted">100.9 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-800Parcels17Networks_dseg.nii.gz">View</a></li>
-    <li><code>tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-800Parcels7Networks_dseg.nii.gz</code> <span class="tfg-muted">101.1 kB</span><a href="../../#res=02&amp;layers=tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz,tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-800Parcels7Networks_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-1000_res-1_dseg.nii.gz</code> <span class="tfg-muted">313.8 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-1000_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-1000_res-2_dseg.nii.gz</code> <span class="tfg-muted">66.8 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-1000_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-100_res-1_dseg.nii.gz</code> <span class="tfg-muted">414.9 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-100_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-100_res-2_dseg.nii.gz</code> <span class="tfg-muted">77.8 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-100_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-200_res-1_dseg.nii.gz</code> <span class="tfg-muted">440.9 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-200_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-200_res-2_dseg.nii.gz</code> <span class="tfg-muted">83.2 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-200_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-300_res-1_dseg.nii.gz</code> <span class="tfg-muted">460.9 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-300_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-300_res-2_dseg.nii.gz</code> <span class="tfg-muted">88.0 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-300_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-400_res-1_dseg.nii.gz</code> <span class="tfg-muted">479.5 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-400_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-400_res-2_dseg.nii.gz</code> <span class="tfg-muted">91.7 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-400_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-500_res-1_dseg.nii.gz</code> <span class="tfg-muted">261.5 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-500_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-500_res-2_dseg.nii.gz</code> <span class="tfg-muted">56.5 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-500_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-600_res-1_dseg.nii.gz</code> <span class="tfg-muted">276.8 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-600_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-600_res-2_dseg.nii.gz</code> <span class="tfg-muted">59.5 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-600_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-800_res-1_dseg.nii.gz</code> <span class="tfg-muted">297.8 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-800_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-800_res-2_dseg.nii.gz</code> <span class="tfg-muted">63.2 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-800_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-1000_res-1_dseg.nii.gz</code> <span class="tfg-muted">542.4 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-1000_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-1000_res-2_dseg.nii.gz</code> <span class="tfg-muted">105.2 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-1000_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-100_res-1_dseg.nii.gz</code> <span class="tfg-muted">415.2 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-100_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-100_res-2_dseg.nii.gz</code> <span class="tfg-muted">77.9 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-100_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-200_res-1_dseg.nii.gz</code> <span class="tfg-muted">440.9 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-200_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-200_res-2_dseg.nii.gz</code> <span class="tfg-muted">83.1 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-200_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-300_res-1_dseg.nii.gz</code> <span class="tfg-muted">461.1 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-300_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-300_res-2_dseg.nii.gz</code> <span class="tfg-muted">87.6 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-300_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-400_res-1_dseg.nii.gz</code> <span class="tfg-muted">479.4 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-400_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-400_res-2_dseg.nii.gz</code> <span class="tfg-muted">91.9 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-400_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-500_res-1_dseg.nii.gz</code> <span class="tfg-muted">491.9 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-500_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-500_res-2_dseg.nii.gz</code> <span class="tfg-muted">94.4 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-500_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-600_res-1_dseg.nii.gz</code> <span class="tfg-muted">503.6 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-600_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-600_res-2_dseg.nii.gz</code> <span class="tfg-muted">96.8 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-600_res-2_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-800_res-1_dseg.nii.gz</code> <span class="tfg-muted">525.1 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-800_res-1_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-800_res-2_dseg.nii.gz</code> <span class="tfg-muted">101.1 kB</span><a href="../../#res=2&amp;layers=tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz,tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-800_res-2_dseg.nii.gz">View</a></li>
   </ul>
 </details></div>
 <script type="module" src="../../../../tfgallery/pages.js"></script>

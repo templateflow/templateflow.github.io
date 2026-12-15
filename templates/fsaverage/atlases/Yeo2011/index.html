@@ -784,9 +784,16 @@
 <p class="tfg-head__name">Cortical Parcellation Estimated by Intrinsic Functional Connectivity, distributed by FreeSurfer 7</p>  <p class="tfg-muted">An atlas of the <a href="../../">fsaverage</a> template.</p>
 
   <dl class="tfg-dl">
-<dt>Authors</dt><dd>Yeo BT, Buckner RL</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
+<dt>Description</dt><dd>Parcellations of the cerebral cortex into 7 and 17 networks, estimated by intrinsic functional connectivity in 1000 subjects.</dd><dt>Authors</dt><dd>Yeo BTT, Krienen FM, Sepulcre J, Sabuncu MR, Lashkari D, Hollinshead M, Roffman JL, Smoller JW, Zöllei L, Polimeni JR, Fischl B, Liu H, Buckner RL</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
     <dd>
-<p class="tfg-muted">Its files carry the <a href="../../#license">license of the template</a> (its metadata state &ldquo;See LICENSE file&rdquo;).</p>    </dd>
+<p><span class="tfg-lic tfg-lic--permissive" title="FreeSurfer license">FreeSurfer license</span> <code>LicenseRef-FreeSurfer</code></p>
+<ul class="tfg-perms" aria-label="What the license allows">
+  <li class="is-yes">✓ Modify &amp; share</li>
+  <li class="is-yes">✓ Commercial use</li>
+<li class="is-req">Attribution required</li></ul>
+
+<p>The FreeSurfer Software License Agreement: use, modify and redistribute, keeping its attributions and notices and marking modified versions as such.</p>
+    </dd>
   </dl>
 
   <h2>Publications</h2>
@@ -800,22 +807,114 @@ Thomas Yeo BT, Krienen FM, Sepulcre J, Sabuncu MR, Lashkari D, Hollinshead M, et
 <li><a href="https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation_Yeo2011" rel="noopener">https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation_Yeo2011</a></li></ul>
 
 
+  <h2>About this atlas</h2>
+  <div class="tfg-md"><p>Yeo et al. (2011) divided the cerebral cortex into networks of functionally coupled regions,
+clustering the resting-state functional connectivity of 1,000 young adults registered on
+FreeSurfer's surface, at two resolutions: 7 networks and 17 networks. FreeSurfer distributes the
+two parcellations as annotations of fsaverage5, fsaverage6 and fsaverage, which TemplateFlow holds
+at the 10k, 41k and 164k densities (<code>seg-7n</code> and <code>seg-17n</code>).</p>
+<h2>Methods</h2>
+<p>The participants were "clinically healthy, native English-speaking young adults" (ages 18 to 35
+years), split into a discovery and a replication sample of 500 each (mean age 21.3 years, 42.6% and
+42.8% men). They were scanned on matched 3T Siemens Tim Trio scanners with a 12-channel head coil,
+during eyes-open rest: one or two runs of 6.2 minutes (TR 3,000 ms, TE 30 ms, flip angle 85°,
+3 x 3 x 3 mm voxels) and a multi-echo MP-RAGE (1.2 mm isotropic). FreeSurfer (version 4.5.0)
+reconstructed the cortical surfaces and registered them on its spherical coordinate system. The
+preprocessed functional data were projected onto the surface, smoothed there (6 mm full-width at
+half-maximum) and "downsampled to a 4-mm mesh", the icosahedral mesh of 10,242 vertices per
+hemisphere (fsaverage5).</p>
+<p>The connectivity profile of each of 18,715 cortical vertices was its correlation with 1,175 vertices
+spaced about 16 mm apart over both hemispheres. Each participant's correlation matrix was binarized,
+keeping the top 10% of the correlations, and the binarized matrices were averaged over each sample.
+A clustering algorithm that "modeled the data with a von Mises-Fisher distribution" grouped vertices
+with similar profiles into networks. A stability analysis of the clustering on the 1,000
+participants guided the choice of "a relatively coarse solution (7 networks) and a fine-resolution
+solution (17 networks)"; the final parcellations were computed from the full sample of 1,000.</p>
+<h2>Evaluation</h2>
+<p>The parcellations computed separately from the discovery and the replication samples agreed on
+97.4% of the vertices for 7 networks and 97.0% for 17 networks. "Varying the particular choice of
+binarization threshold (ranging from 5% to 15%) and smoothing (ranging from no smoothing to 6-mm
+FWHM) minimally affected the results". The authors measured the confidence of each vertex in its
+network with the silhouette (from -1 to 1), lower near the boundaries between networks, and
+confirmed the networks with seed-based analyses in the replication sample.</p>
+<h2>Files</h2>
+<ul>
+<li><code>tpl-fsaverage_hemi-{L,R}_atlas-Yeo2011_seg-7n_den-{10k,41k,164k}_dseg.label.gii</code> (6 files): the
+  7 networks, as GIFTI label files (int32, one data array) with 8 keys: 0
+  "FreeSurfer_Defined_Medial_Wall" and 1 to 7, <code>7Networks_1</code> to <code>7Networks_7</code>.</li>
+<li><code>tpl-fsaverage_hemi-{L,R}_atlas-Yeo2011_seg-17n_den-{10k,41k,164k}_dseg.label.gii</code> (6 files): the
+  17 networks, with 18 keys: 0 "FreeSurfer_Defined_Medial_Wall" and 1 to 17, <code>17Networks_1</code> to
+  <code>17Networks_17</code>.</li>
+<li><code>tpl-fsaverage_atlas-Yeo2011_seg-{7n,17n}_dseg.tsv</code> (2 files): index, name and colour of the keys,
+  one table for each value of <code>seg</code>.</li>
+<li><code>tpl-fsaverage_atlas-Yeo2011_dseg.json</code> (the sidecar), <code>atlas-Yeo2011_description.json</code> and the
+  row <code>atlas-Yeo2011</code> of <code>tpl-fsaverage_atlases.tsv</code>: name ("Cortical Parcellation Estimated by
+  Intrinsic Functional Connectivity, distributed by FreeSurfer 7"), license, authors and references.</li>
+</ul>
+<p>The GIFTI files are the <code>{lh,rh}.Yeo2011_7Networks_N1000.annot</code> and
+<code>{lh,rh}.Yeo2011_17Networks_N1000.annot</code> of FreeSurfer's fsaverage5, fsaverage6 and fsaverage, the
+same in FreeSurfer 6.0.1 and 7.2.0, converted with <code>mris_convert</code> (the sidecar: "Converted with
+<code>mris_convert</code> from
+<code>$FREESURFER_HOME/subjects/fsaverage{,5,6}/label/{l,r}h.Yeo2011_{,1}7Networks_N1000.annot</code>").
+Each vertex holds the index of its label in the annotation's colour table, with the same names and
+colours. TemplateFlow added them in March 2024:
+the left 164k files on 2024-03-12 (commit 94e2054 of templateflow/tpl-fsaverage), the others on
+2024-03-14 (c1234a4). FreeSurfer's CVS history of <code>fsaverage.tar.gz</code> records on 2011-05-31 "ENH:
+y.thomas's new resting networks annotation and confidence files in fsaverage/label dir".</p>
+<p>FreeSurfer's wiki (https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation_Yeo2011) says that
+"The parcellations were computed in "fsaverage5" space and upsampled to "fsaverage6" and
+"fsaverage"", and the files agree. At 10k, key 0 labels exactly the 888 left and 881 right vertices
+outside FreeSurfer's <code>?h.cortex.label</code> of fsaverage5. At 41k and 164k, key 0 extends into the cortex
+of <code>?h.cortex.label</code> (114 left and 111 right vertices at 41k, 488 left and 428 right at 164k), and
+some vertices outside it hold networks (at 164k, 175 left and 234 right), as an upsampled medial
+wall would. The wiki also warns that its download, <code>Yeo_JNeurophysiol11_FreeSurfer.zip</code>,
+"corresponds exactly to that from the reference, while functional parcellations in the
+developmental and official release versions of FreeSurfer are subjected to
+modifications/improvements". TemplateFlow's files come from FreeSurfer's release; the zip file was
+not available from the wiki's link on 2026-12-11, and the two were not compared.</p>
+<p>The tables are new in TemplateFlow 2.0, rebuilt from the label tables of the GIFTI files (the
+migration's table source <code>fsaverage-GIFTI</code>), which agree between densities and hemispheres. The
+tables of TemplateFlow 1.x had one row per hemisphere and label, and their <code>index</code> was the
+annotation value (the colour coded as R + 256 G + 65536 B), not the key of the GIFTI files.</p>
+<p>FreeSurfer also distributes confidence maps (the silhouette of each vertex),
+<code>{lh,rh}.Yeo2011_{7,17}NetworksConfidence_N1000.mgz</code>, which TemplateFlow does not hold. The wiki
+also links the parcellations in the MNI152 space of FSL, and CBIG, the laboratory of the first
+author, distributes the parcellation in fsaverage5 and a version split into spatially connected
+components (https://github.com/ThomasYeoLab/CBIG/tree/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Yeo2011_fcMRI_clustering).</p>
+<h2>License</h2>
+<p>FreeSurfer Software License Agreement (<code>LicenseRef-FreeSurfer</code>), version 1.0 (February 2011), whose
+Part B covers the annotations: "Part B of this Agreement applies to downloads of software and/or
+data from FreeSurfer."
+(https://github.com/freesurfer/freesurfer/blob/fe590b4f10da6e92901cadab013e745e8d065796/LICENSE.txt).
+Its text is the template's <code>LICENSE</code>, prefaced, as Part B (1)(b) asks, with "All or portions of this
+licensed product (such portions are the "Software") have been obtained under license from The
+General Hospital Corporation "MGH" and are subject to the following terms and conditions:". The
+license is FreeSurfer's because TemplateFlow took the files from FreeSurfer's distribution, not from
+CBIG's repository.</p>
+<h2>References</h2>
+<ul>
+<li>Yeo BTT, Krienen FM, Sepulcre J, Sabuncu MR, Lashkari D, Hollinshead M, Roffman JL, Smoller JW,
+  Zöllei L, Polimeni JR, Fischl B, Liu H, Buckner RL (2011). The organization of the human cerebral
+  cortex estimated by intrinsic functional connectivity. J Neurophysiol 106(3):1125-1165.
+  https://doi.org/10.1152/jn.00338.2011</li>
+</ul></div>
+  <p class="tfg-muted">From <code>docs/atlases/Yeo2011.md</code> of fsaverage.</p>
 
   <h2>Files <small>12</small></h2>
   <p class="tfg-muted">Open a file in the viewer of <a href="../../">fsaverage</a>, where its Files panel also gives the Python snippet of each file.</p>
   <ul class="tfg-page__files">
-    <li><code>tpl-fsaverage_hemi-L_den-10k_atlas-Yeo2011_seg-17n_dseg.label.gii</code> <span class="tfg-muted">7.8 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-L_den-10k_atlas-Yeo2011_seg-17n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-10k_atlas-Yeo2011_seg-7n_dseg.label.gii</code> <span class="tfg-muted">5.4 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-L_den-10k_atlas-Yeo2011_seg-7n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Yeo2011_seg-17n_dseg.label.gii</code> <span class="tfg-muted">34.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Yeo2011_seg-17n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Yeo2011_seg-7n_dseg.label.gii</code> <span class="tfg-muted">25.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Yeo2011_seg-7n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-41k_atlas-Yeo2011_seg-17n_dseg.label.gii</code> <span class="tfg-muted">15.8 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-L_den-41k_atlas-Yeo2011_seg-17n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-41k_atlas-Yeo2011_seg-7n_dseg.label.gii</code> <span class="tfg-muted">11.4 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-L_den-41k_atlas-Yeo2011_seg-7n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-10k_atlas-Yeo2011_seg-17n_dseg.label.gii</code> <span class="tfg-muted">7.7 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-R_den-10k_atlas-Yeo2011_seg-17n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-10k_atlas-Yeo2011_seg-7n_dseg.label.gii</code> <span class="tfg-muted">5.5 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-R_den-10k_atlas-Yeo2011_seg-7n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Yeo2011_seg-17n_dseg.label.gii</code> <span class="tfg-muted">35.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Yeo2011_seg-17n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Yeo2011_seg-7n_dseg.label.gii</code> <span class="tfg-muted">26.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Yeo2011_seg-7n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-41k_atlas-Yeo2011_seg-17n_dseg.label.gii</code> <span class="tfg-muted">15.9 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-R_den-41k_atlas-Yeo2011_seg-17n_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-41k_atlas-Yeo2011_seg-7n_dseg.label.gii</code> <span class="tfg-muted">11.5 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-R_den-41k_atlas-Yeo2011_seg-7n_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-17n_den-10k_dseg.label.gii</code> <span class="tfg-muted">7.8 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-17n_den-10k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-17n_den-164k_dseg.label.gii</code> <span class="tfg-muted">34.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-17n_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-17n_den-41k_dseg.label.gii</code> <span class="tfg-muted">15.8 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-17n_den-41k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-7n_den-10k_dseg.label.gii</code> <span class="tfg-muted">5.4 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-7n_den-10k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-7n_den-164k_dseg.label.gii</code> <span class="tfg-muted">25.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-7n_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-7n_den-41k_dseg.label.gii</code> <span class="tfg-muted">11.4 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-L_atlas-Yeo2011_seg-7n_den-41k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-17n_den-10k_dseg.label.gii</code> <span class="tfg-muted">7.7 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-17n_den-10k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-17n_den-164k_dseg.label.gii</code> <span class="tfg-muted">35.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-17n_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-17n_den-41k_dseg.label.gii</code> <span class="tfg-muted">15.9 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-17n_den-41k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-7n_den-10k_dseg.label.gii</code> <span class="tfg-muted">5.5 kB</span><a href="../../#den=10k&amp;layers=tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-7n_den-10k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-7n_den-164k_dseg.label.gii</code> <span class="tfg-muted">26.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-7n_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-7n_den-41k_dseg.label.gii</code> <span class="tfg-muted">11.5 kB</span><a href="../../#den=41k&amp;layers=tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-7n_den-41k_dseg.label.gii">View</a></li>
   </ul>
 </div>
 <script type="module" src="../../../../tfgallery/pages.js"></script>

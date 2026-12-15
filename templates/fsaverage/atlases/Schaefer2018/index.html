@@ -784,83 +784,187 @@
 <p class="tfg-head__name">Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI</p>  <p class="tfg-muted">An atlas of the <a href="../../">fsaverage</a> template, also described on <a href="../../../../atlases/Schaefer2018/">its page for every template that holds it</a>.</p>
 
   <dl class="tfg-dl">
-<dt>Description</dt><dd>Multi-scale cortical parcellation — ten scales going from 100 to 1000 parcels that are matched with Yeo2011&#39;s networks.</dd><dt>Authors</dt><dd>Schaefer A, Yeo BT</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
+<dt>Description</dt><dd>Multi-scale parcellation of the cerebral cortex, from 100 to 1000 parcels, matched with the 7 and 17 networks of Yeo et al. (2011).</dd><dt>Authors</dt><dd>Schaefer A, Kong R, Gordon EM, Laumann TO, Zuo XN, Holmes AJ, Eickhoff SB, Yeo BTT</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
     <dd>
-<p class="tfg-muted">Its files carry the <a href="../../#license">license of the template</a> (its metadata state &ldquo;See LICENSE file&rdquo;).</p>    </dd>
-  </dl>
+<p><span class="tfg-lic tfg-lic--permissive" title="MIT">MIT</span> <a href="https://spdx.org/licenses/MIT.html" rel="noopener">MIT</a></p>
+<ul class="tfg-perms" aria-label="What the license allows">
+  <li class="is-yes">✓ Modify &amp; share</li>
+  <li class="is-yes">✓ Commercial use</li>
+<li class="is-req">Attribution required</li></ul>
+
+<p><a href="../../licenses/MIT/">Read the text of MIT</a></p>
+    </dd>
+<dt>Derived from</dt><dd><a href="../Yeo2011/">Yeo2011</a></dd>  </dl>
 
   <h2>Publications</h2>
   <ol class="tfg-refs">
   <li>
 Schaefer A, Kong R, Gordon EM, Laumann TO, Zuo XN, Holmes AJ, et al. (2017). Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI. Cerebral Cortex, 28(9), 3095-3114.    <a href="https://doi.org/10.1093/cercor/bhx179" rel="noopener">doi:10.1093/cercor/bhx179</a>
 <button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Schaefer_2017, title={Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI}, volume={28}, ISSN={1460-2199}, url={https://doi.org/10.1093/cercor/bhx179}, DOI={10.1093/cercor/bhx179}, number={9}, journal={Cerebral Cortex}, publisher={Oxford University Press (OUP)}, author={Schaefer, Alexander and Kong, Ru and Gordon, Evan M and Laumann, Timothy O and Zuo, Xi-Nian and Holmes, Avram J and Eickhoff, Simon B and Yeo, B T Thomas}, year={2017}, month=July, pages={3095–3114} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Kong R, Yang Q, Gordon E, Xue A, Yan X, Orban C, et al. (2021). Individual-Specific Areal-Level Parcellations Improve Functional Connectivity Prediction of Behavior. Cerebral Cortex, 31(10), 4477-4500.    <a href="https://doi.org/10.1093/cercor/bhab101" rel="noopener">doi:10.1093/cercor/bhab101</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Kong_2021, title={Individual-Specific Areal-Level Parcellations Improve Functional Connectivity Prediction of Behavior}, volume={31}, ISSN={1460-2199}, url={https://doi.org/10.1093/cercor/bhab101}, DOI={10.1093/cercor/bhab101}, number={10}, journal={Cerebral Cortex}, publisher={Oxford University Press (OUP)}, author={Kong, Ru and Yang, Qing and Gordon, Evan and Xue, Aihuiping and Yan, Xiaoxuan and Orban, Csaba and Zuo, Xi-Nian and Spreng, Nathan and Ge, Tian and Holmes, Avram and Eickhoff, Simon and Yeo, B T Thomas}, year={2021}, month=May, pages={4477–4500} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
 </ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="https://github.com/ThomasYeoLab/CBIG/tree/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal" rel="noopener">https://github.com/ThomasYeoLab/CBIG/tree/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal</a></li></ul>
 
 
+  <h2>About this atlas</h2>
+  <div class="tfg-md"><p>Schaefer et al. (2018) divided the cerebral cortex into 100 to 1000 parcels from resting-state
+functional connectivity and matched each parcel to one of the 7 or 17 networks of Yeo et al. (2011).
+The atlas is described in <a href="../../../../atlases/Schaefer2018/"><code>tf::docs/atlases/Schaefer2018.md</code></a>.</p>
+<h2>Files</h2>
+<ul>
+<li><code>tpl-fsaverage_hemi-{L,R}_atlas-Schaefer2018_seg-{7n,17n,kong17n}_scale-{100,200,300,400,500,600,700,800,900,1000}_den-164k_dseg.label.gii</code>
+  (60 files): the parcellations on the 163,842 vertices of each hemisphere of fsaverage, as GIFTI
+  label files (int32, one data array). A file of scale N holds N/2 parcels (keys 1 to N/2) and key
+  0, the medial wall, named "Background+FreeSurfer_Defined_Medial_Wall" in <code>seg-7n</code> and <code>seg-17n</code>
+  and "Background" in <code>seg-kong17n</code>; key 0 labels the same 13,966 left and 13,957 right vertices in
+  every file.</li>
+<li><code>tpl-fsaverage_hemi-{L,R}_atlas-Schaefer2018_seg-{7n,17n,kong17n}_scale-{100,200,300,400,500,600,700,800,900,1000}_dseg.tsv</code>
+  (60 files): index, name and colour of the keys of each GIFTI file, one table per hemisphere, since
+  the parcel names of the two hemispheres differ (e.g. <code>7Networks_LH_Vis_1</code>).</li>
+<li><code>tpl-fsaverage_atlas-Schaefer2018_dseg.json</code>, <code>atlas-Schaefer2018_description.json</code> and the row
+  <code>atlas-Schaefer2018</code> of <code>tpl-fsaverage_atlases.tsv</code>: description, name, license, authors,
+  references, and the atlas it derives from (<code>Yeo2011</code>).</li>
+</ul>
+<p>The three values of <code>seg</code> are the three versions that CBIG, the authors' laboratory, distributes in
+its repository (https://github.com/ThomasYeoLab/CBIG, folder
+<code>stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/FreeSurfer5.3/fsaverage/label/</code>):
+<code>seg-7n</code> and <code>seg-17n</code> are <code>{lh,rh}.Schaefer2018_&lt;N&gt;Parcels_7Networks_order.annot</code> and
+<code>17Networks_order.annot</code>, matched to the networks of Yeo et al. (2011), and <code>seg-kong17n</code> is
+<code>Kong2022_17Networks_order.annot</code>, the version for which, CBIG's README says, "the Schaefer ROIs
+were matched with individual-specific 17-network parcellations from HCP subjects" (Kong et al.,
+2021). CBIG's README says that the three versions "have the same ROIs just with different ROI name
+and different ROI orderrings"; in TemplateFlow's files too, the three versions of each scale and
+hemisphere divide the vertices into the same parcels (checked 2026-12-11). CBIG computed the
+parcellations on fsaverage6 and sampled them to fsaverage, and notes that "all labels were created
+in freesurfer version 5.3".</p>
+<p>TemplateFlow added the files in March 2024 (commits 42d355d, left hemisphere, and 82b8a83, right
+hemisphere, of templateflow/tpl-fsaverage); the commit messages credit Yasser Aleman-Gomez's
+annotations, and no record says how they were converted. Converting CBIG's annotation of that time
+for <code>seg-kong17n</code> <code>scale-1000</code> of the right hemisphere with <code>mris_convert --annot</code> of FreeSurfer
+7.2.0, on the <code>rh.white</code> surface of fsaverage, gives TemplateFlow's 2024 file but for the date in
+its metadata (checked 2026-12-11), so the files were most likely converted that way. Each vertex
+holds the index of its label in the annotation's colour table, and 59 of the 60 files equal CBIG's
+annotations at commit 634f676 (2026-10-01) in every vertex, name, colour and opacity.</p>
+<p>The 60th file,
+<code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-1000_den-164k_dseg.label.gii</code>, was
+converted again in December 2026 (<code>scripts/schaefer_kong2022_rh1000.py</code>, same conversion) from
+CBIG's current <code>rh.Schaefer2018_1000Parcels_Kong2022_17Networks_order.annot</code> (git blob
+4ca1784b463fbedb91576958fef67b66a55f61e1, sha256
+de8f1ed47c69cf6c6e5e292c62909acc0c9171ce9eb6037c1a7ec5866844be9d). The 2024 file came from the
+earlier annotation, as of CBIG's commit eca7bc9 (2022-01-17,
+"v0.20.1-Reorganize_Schaefer2018_Parcellation"; sha256
+46db879248f77f62cd7a6d1442da6894b3ec64687b9f9ae4bd8fa6d090231ce7), which CBIG replaced on 2023-02-23
+in commit c874d05, "v0.26.0-Yan2023_homotopic", a release whose message announces the "Initial
+release of Yan2023 parcellations"; the same commit replaced this annotation in fsaverage5 and
+fsaverage6, and CBIG's README of Schaefer2018 lists no update for it. The two annotations have the
+same parcels: 15 parcels of the right hemisphere (4,560 vertices) changed name, two of them to
+another network (<code>17networks_RH_DefaultA_PCC_1</code> became <code>17networks_RH_ContC_Cingp_1</code>, and
+<code>17networks_RH_DefaultA_IPL_1</code> became <code>17networks_RH_VisualB_ExStrInf_9</code>); in the label tables, the
+names of 455 of the 501 keys and the colours of 456 differ. The new file matches the current
+annotation in every vertex, name and colour.</p>
+<p>The tables are new in TemplateFlow 2.0, rebuilt from the label tables of the GIFTI files (the
+migration's table source <code>fsaverage-GIFTI</code>), the table of the right <code>seg-kong17n</code> <code>scale-1000</code> file
+from the refreshed file. They replace the 30 tables of TemplateFlow 1.x,
+<code>tpl-fsaverage_atlas-Schaefer2018_seg-{7n,17n,kong17n}_scale-{100,...,1000}_dseg.tsv</code>, whose rows
+held both hemispheres and whose <code>index</code> was the colour coded as an annotation value (R + 256 G +
+65536 B), not the key of the GIFTI files. Released clients keep reading those tables under their old
+names; in December 2026, before TemplateFlow 2.0, the right-hemisphere rows of the <code>seg-kong17n</code>
+<code>scale-1000</code> table were written again from the current annotation, so that they match the refreshed
+file.</p>
+<p>CBIG also distributes the parcellations on fsaverage5 and fsaverage6, which TemplateFlow does not
+hold for this template, on the fs_LR 32k surfaces and in the MNI152 space of FSL. Other TemplateFlow
+templates hold Schaefer2018 too, and each describes its files in its own
+<code>docs/atlases/Schaefer2018.md</code>.</p>
+<h2>License</h2>
+<p>MIT (<code>MIT</code>): CBIG's README (https://github.com/ThomasYeoLab/CBIG/blob/634f676630929a71297852d01dd92a287103e861/README.md)
+says: "See our LICENSE file for license rights and limitations (MIT)." The license
+(https://github.com/ThomasYeoLab/CBIG/blob/634f676630929a71297852d01dd92a287103e861/LICENSE.md),
+"Copyright (c) 2016 Computational Brain Imaging Group (CBIG)", covers the whole repository and
+speaks of "this software and associated documentation files"; CBIG states no separate terms for
+the parcellations. The text, with CBIG's copyright line, is in the template's
+<code>docs/licenses/MIT.txt</code>.</p>
+<h2>References</h2>
+<ul>
+<li>Kong R, Yang Q, Gordon E, Xue A, Yan X, Orban C, Zuo XN, Spreng N, Ge T, Holmes A, Eickhoff S,
+  Yeo BTT (2021). Individual-Specific Areal-Level Parcellations Improve Functional Connectivity
+  Prediction of Behavior. Cereb Cortex 31(10):4477-4500. https://doi.org/10.1093/cercor/bhab101</li>
+<li>Schaefer A, Kong R, Gordon EM, Laumann TO, Zuo XN, Holmes AJ, Eickhoff SB, Yeo BTT (2018).
+  Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI.
+  Cereb Cortex 28(9):3095-3114. https://doi.org/10.1093/cercor/bhx179</li>
+<li>Yeo BTT, Krienen FM, Sepulcre J, Sabuncu MR, Lashkari D, Hollinshead M, Roffman JL, Smoller JW,
+  Zöllei L, Polimeni JR, Fischl B, Liu H, Buckner RL (2011). The organization of the human cerebral
+  cortex estimated by intrinsic functional connectivity. J Neurophysiol 106(3):1125-1165.
+  https://doi.org/10.1152/jn.00338.2011</li>
+</ul></div>
+  <p class="tfg-muted">From <code>docs/atlases/Schaefer2018.md</code> of fsaverage.</p>
 
   <h2>Files <small>60</small></h2>
   <p class="tfg-muted">Open a file in the viewer of <a href="../../">fsaverage</a>, where its Files panel also gives the Python snippet of each file.</p>
 <details class="tfg-details"><summary>All 60 files</summary>  <ul class="tfg-page__files">
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-1000_dseg.label.gii</code> <span class="tfg-muted">142.4 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-1000_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-100_dseg.label.gii</code> <span class="tfg-muted">42.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-100_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-200_dseg.label.gii</code> <span class="tfg-muted">58.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-200_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-300_dseg.label.gii</code> <span class="tfg-muted">72.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-300_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-400_dseg.label.gii</code> <span class="tfg-muted">83.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-400_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-500_dseg.label.gii</code> <span class="tfg-muted">93.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-500_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-600_dseg.label.gii</code> <span class="tfg-muted">105.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-600_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-700_dseg.label.gii</code> <span class="tfg-muted">115.4 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-700_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-800_dseg.label.gii</code> <span class="tfg-muted">124.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-800_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-900_dseg.label.gii</code> <span class="tfg-muted">133.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-17n_scale-900_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-1000_dseg.label.gii</code> <span class="tfg-muted">141.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-1000_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-100_dseg.label.gii</code> <span class="tfg-muted">42.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-100_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-200_dseg.label.gii</code> <span class="tfg-muted">57.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-200_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-300_dseg.label.gii</code> <span class="tfg-muted">71.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-300_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-400_dseg.label.gii</code> <span class="tfg-muted">83.4 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-400_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-500_dseg.label.gii</code> <span class="tfg-muted">93.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-500_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-600_dseg.label.gii</code> <span class="tfg-muted">104.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-600_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-700_dseg.label.gii</code> <span class="tfg-muted">114.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-700_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-800_dseg.label.gii</code> <span class="tfg-muted">123.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-800_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-900_dseg.label.gii</code> <span class="tfg-muted">132.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-7n_scale-900_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-1000_dseg.label.gii</code> <span class="tfg-muted">142.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-1000_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-100_dseg.label.gii</code> <span class="tfg-muted">42.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-100_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-200_dseg.label.gii</code> <span class="tfg-muted">57.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-200_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-300_dseg.label.gii</code> <span class="tfg-muted">71.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-300_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-400_dseg.label.gii</code> <span class="tfg-muted">83.4 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-400_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-500_dseg.label.gii</code> <span class="tfg-muted">93.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-500_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-600_dseg.label.gii</code> <span class="tfg-muted">104.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-600_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-700_dseg.label.gii</code> <span class="tfg-muted">114.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-700_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-800_dseg.label.gii</code> <span class="tfg-muted">124.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-800_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-900_dseg.label.gii</code> <span class="tfg-muted">133.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Schaefer2018_seg-kong17n_scale-900_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-1000_dseg.label.gii</code> <span class="tfg-muted">143.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-1000_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-100_dseg.label.gii</code> <span class="tfg-muted">42.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-100_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-200_dseg.label.gii</code> <span class="tfg-muted">59.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-200_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-300_dseg.label.gii</code> <span class="tfg-muted">72.4 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-300_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-400_dseg.label.gii</code> <span class="tfg-muted">84.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-400_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-500_dseg.label.gii</code> <span class="tfg-muted">94.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-500_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-600_dseg.label.gii</code> <span class="tfg-muted">105.2 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-600_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-700_dseg.label.gii</code> <span class="tfg-muted">115.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-700_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-800_dseg.label.gii</code> <span class="tfg-muted">125.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-800_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-900_dseg.label.gii</code> <span class="tfg-muted">134.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-17n_scale-900_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-1000_dseg.label.gii</code> <span class="tfg-muted">142.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-1000_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-100_dseg.label.gii</code> <span class="tfg-muted">42.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-100_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-200_dseg.label.gii</code> <span class="tfg-muted">58.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-200_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-300_dseg.label.gii</code> <span class="tfg-muted">72.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-300_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-400_dseg.label.gii</code> <span class="tfg-muted">83.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-400_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-500_dseg.label.gii</code> <span class="tfg-muted">93.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-500_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-600_dseg.label.gii</code> <span class="tfg-muted">104.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-600_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-700_dseg.label.gii</code> <span class="tfg-muted">114.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-700_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-800_dseg.label.gii</code> <span class="tfg-muted">125.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-800_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-900_dseg.label.gii</code> <span class="tfg-muted">132.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-7n_scale-900_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-1000_dseg.label.gii</code> <span class="tfg-muted">142.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-1000_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-100_dseg.label.gii</code> <span class="tfg-muted">42.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-100_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-200_dseg.label.gii</code> <span class="tfg-muted">58.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-200_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-300_dseg.label.gii</code> <span class="tfg-muted">71.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-300_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-400_dseg.label.gii</code> <span class="tfg-muted">83.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-400_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-500_dseg.label.gii</code> <span class="tfg-muted">93.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-500_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-600_dseg.label.gii</code> <span class="tfg-muted">103.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-600_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-700_dseg.label.gii</code> <span class="tfg-muted">114.2 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-700_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-800_dseg.label.gii</code> <span class="tfg-muted">124.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-800_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-900_dseg.label.gii</code> <span class="tfg-muted">132.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Schaefer2018_seg-kong17n_scale-900_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-1000_den-164k_dseg.label.gii</code> <span class="tfg-muted">142.4 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-1000_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-100_den-164k_dseg.label.gii</code> <span class="tfg-muted">42.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-100_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-200_den-164k_dseg.label.gii</code> <span class="tfg-muted">58.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-200_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-300_den-164k_dseg.label.gii</code> <span class="tfg-muted">72.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-300_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-400_den-164k_dseg.label.gii</code> <span class="tfg-muted">83.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-400_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-500_den-164k_dseg.label.gii</code> <span class="tfg-muted">93.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-500_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-600_den-164k_dseg.label.gii</code> <span class="tfg-muted">105.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-600_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-700_den-164k_dseg.label.gii</code> <span class="tfg-muted">115.4 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-700_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-800_den-164k_dseg.label.gii</code> <span class="tfg-muted">124.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-800_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-900_den-164k_dseg.label.gii</code> <span class="tfg-muted">133.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-17n_scale-900_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-1000_den-164k_dseg.label.gii</code> <span class="tfg-muted">141.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-1000_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-100_den-164k_dseg.label.gii</code> <span class="tfg-muted">42.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-100_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-200_den-164k_dseg.label.gii</code> <span class="tfg-muted">57.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-200_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-300_den-164k_dseg.label.gii</code> <span class="tfg-muted">71.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-300_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-400_den-164k_dseg.label.gii</code> <span class="tfg-muted">83.4 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-400_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-500_den-164k_dseg.label.gii</code> <span class="tfg-muted">93.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-500_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-600_den-164k_dseg.label.gii</code> <span class="tfg-muted">104.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-600_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-700_den-164k_dseg.label.gii</code> <span class="tfg-muted">114.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-700_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-800_den-164k_dseg.label.gii</code> <span class="tfg-muted">123.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-800_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-900_den-164k_dseg.label.gii</code> <span class="tfg-muted">132.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-7n_scale-900_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-1000_den-164k_dseg.label.gii</code> <span class="tfg-muted">142.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-1000_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-100_den-164k_dseg.label.gii</code> <span class="tfg-muted">42.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-100_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-200_den-164k_dseg.label.gii</code> <span class="tfg-muted">57.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-200_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-300_den-164k_dseg.label.gii</code> <span class="tfg-muted">71.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-300_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-400_den-164k_dseg.label.gii</code> <span class="tfg-muted">83.4 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-400_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-500_den-164k_dseg.label.gii</code> <span class="tfg-muted">93.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-500_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-600_den-164k_dseg.label.gii</code> <span class="tfg-muted">104.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-600_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-700_den-164k_dseg.label.gii</code> <span class="tfg-muted">114.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-700_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-800_den-164k_dseg.label.gii</code> <span class="tfg-muted">124.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-800_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-900_den-164k_dseg.label.gii</code> <span class="tfg-muted">133.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Schaefer2018_seg-kong17n_scale-900_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-1000_den-164k_dseg.label.gii</code> <span class="tfg-muted">143.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-1000_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-100_den-164k_dseg.label.gii</code> <span class="tfg-muted">42.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-100_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-200_den-164k_dseg.label.gii</code> <span class="tfg-muted">59.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-200_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-300_den-164k_dseg.label.gii</code> <span class="tfg-muted">72.4 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-300_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-400_den-164k_dseg.label.gii</code> <span class="tfg-muted">84.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-400_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-500_den-164k_dseg.label.gii</code> <span class="tfg-muted">94.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-500_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-600_den-164k_dseg.label.gii</code> <span class="tfg-muted">105.2 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-600_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-700_den-164k_dseg.label.gii</code> <span class="tfg-muted">115.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-700_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-800_den-164k_dseg.label.gii</code> <span class="tfg-muted">125.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-800_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-900_den-164k_dseg.label.gii</code> <span class="tfg-muted">134.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-17n_scale-900_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-1000_den-164k_dseg.label.gii</code> <span class="tfg-muted">142.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-1000_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-100_den-164k_dseg.label.gii</code> <span class="tfg-muted">42.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-100_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-200_den-164k_dseg.label.gii</code> <span class="tfg-muted">58.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-200_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-300_den-164k_dseg.label.gii</code> <span class="tfg-muted">72.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-300_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-400_den-164k_dseg.label.gii</code> <span class="tfg-muted">83.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-400_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-500_den-164k_dseg.label.gii</code> <span class="tfg-muted">93.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-500_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-600_den-164k_dseg.label.gii</code> <span class="tfg-muted">104.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-600_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-700_den-164k_dseg.label.gii</code> <span class="tfg-muted">114.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-700_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-800_den-164k_dseg.label.gii</code> <span class="tfg-muted">125.1 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-800_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-900_den-164k_dseg.label.gii</code> <span class="tfg-muted">132.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-7n_scale-900_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-1000_den-164k_dseg.label.gii</code> <span class="tfg-muted">142.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-1000_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-100_den-164k_dseg.label.gii</code> <span class="tfg-muted">42.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-100_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-200_den-164k_dseg.label.gii</code> <span class="tfg-muted">58.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-200_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-300_den-164k_dseg.label.gii</code> <span class="tfg-muted">71.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-300_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-400_den-164k_dseg.label.gii</code> <span class="tfg-muted">83.7 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-400_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-500_den-164k_dseg.label.gii</code> <span class="tfg-muted">93.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-500_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-600_den-164k_dseg.label.gii</code> <span class="tfg-muted">103.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-600_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-700_den-164k_dseg.label.gii</code> <span class="tfg-muted">114.2 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-700_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-800_den-164k_dseg.label.gii</code> <span class="tfg-muted">124.3 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-800_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-900_den-164k_dseg.label.gii</code> <span class="tfg-muted">132.9 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Schaefer2018_seg-kong17n_scale-900_den-164k_dseg.label.gii">View</a></li>
   </ul>
 </details></div>
 <script type="module" src="../../../../tfgallery/pages.js"></script>

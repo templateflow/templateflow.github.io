@@ -784,7 +784,7 @@
 <p class="tfg-head__name">Lausanne multi-scale cortical parcellation</p>  <p class="tfg-muted">An atlas of the <a href="../../">fsaverage</a> template.</p>
 
   <dl class="tfg-dl">
-<dt>Description</dt><dd>Symmetric version of the original parcellation by (Cammoun et al., 2012)</dd><dt>Authors</dt><dd>Aleman-Gomez Y, Cammoun L, Hagmann P</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
+<dt>Description</dt><dd>The Connectome Mapper&#39;s symmetric version of the multi-scale cortical parcellation of Cammoun et al. (2012), as CMTKLIB-data v1.1 distributes it, with the medial wall of this template&#39;s Desikan2006 desc-curated; given to TemplateFlow by Yasser Aleman-Gomez in 2024.</dd><dt>Authors</dt><dd>Aleman-Gomez Y, Cammoun L, Hagmann P</dd><dt>Curators</dt><dd>Aleman-Gomez Y, Esteban O</dd>    <dt>License</dt>
     <dd>
 <p><span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a></p>
 <ul class="tfg-perms" aria-label="What the license allows">
@@ -801,23 +801,131 @@
   <li>
 Cammoun L, Gigandet X, Meskaldji D, Thiran JP, Sporns O, Do KQ, et al. (2012). Mapping the human connectome at multiple scales with diffusion spectrum MRI. Journal of Neuroscience Methods, 203(2), 386-397.    <a href="https://doi.org/10.1016/j.jneumeth.2011.09.031" rel="noopener">doi:10.1016/j.jneumeth.2011.09.031</a>
 <button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Cammoun_2012, title={Mapping the human connectome at multiple scales with diffusion spectrum MRI}, volume={203}, ISSN={0165-0270}, url={https://doi.org/10.1016/j.jneumeth.2011.09.031}, DOI={10.1016/j.jneumeth.2011.09.031}, number={2}, journal={Journal of Neuroscience Methods}, publisher={Elsevier BV}, author={Cammoun, Leila and Gigandet, Xavier and Meskaldji, Djalel and Thiran, Jean Philippe and Sporns, Olaf and Do, Kim Q. and Maeder, Philippe and Meuli, Reto and Hagmann, Patric}, year={2012}, month=Jan, pages={386–397} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Tourbier S, Aleman-Gomez Y, Mullier E, Griffa A, Bach Cuadra M, Hagmann P (2021). connectomicslab/CMTKLIB-data: CMTKLIB-data v1.1 [Data set]. Zenodo.    <a href="https://doi.org/10.5281/zenodo.4593058" rel="noopener">doi:10.5281/zenodo.4593058</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@misc{https://doi.org/10.5281/zenodo.4593058,
+  doi = {10.5281/ZENODO.4593058},
+  url = {https://zenodo.org/record/4593058},
+  author = {Tourbier, Sebastien and Aleman-Gomez, Yasser and Mullier, Emeline and Griffa, Alessandra and Bach Cuadra, Meritxell and Hagmann, Patric},
+  keywords = {neuroimaging, dataset, atlas, parcellation, MRI, Connectome Mapper 3},
+  title = {connectomicslab/CMTKLIB-data: CMTKLIB-data v1.1},
+  publisher = {Zenodo},
+  year = {2021},
+  copyright = {Creative Commons Attribution 4.0 International}
+}" title="Copy to the clipboard">Copy BibTeX</button>  </li>
 </ol>
 
 
+  <h2>About this atlas</h2>
+  <div class="tfg-md"><p>The Lausanne parcellation (Cammoun et al., 2012) divides the cortex into regions at five scales, for
+the mapping of structural connectivity at several resolutions. TemplateFlow holds, on the 164k mesh
+of fsaverage, most likely the Connectome Mapper's symmetric version with the medial wall of this
+template's <code>Desikan2006</code> <code>desc-curated</code> (see Files), which Yasser Aleman-Gomez, a co-author of the
+Connectome Mapper's data record, gave to TemplateFlow in 2024: 34, 57, 108, 223 and 501 regions per
+hemisphere at scales 1 to 5, the regions of scale 1 being those of the Desikan-Killiany atlas
+(<code>Desikan2006</code>) and those of the finer scales subdivisions of them.</p>
+<h2>Methods</h2>
+<p>Cammoun et al. (2012) "describe an approach to map the connectome by constructing normalized
+whole-brain structural connection matrices derived from diffusion MRI tractography at 5 different
+scales. Using a template-based approach to match cortical landmarks of different subjects", their
+method allows "the selection of identical cortical regions of interest of desired size and location
+in different subjects". The Connectome Mapper (https://github.com/connectomicslab/connectomemapper3)
+"Generates the Native Freesurfer or Lausanne2018 parcellation from Freesurfer data" of each subject.</p>
+<p>The Connectome Mapper's changelog
+(https://github.com/connectomicslab/connectomemapper3/blob/2fde4227c63396e6c5889503dabe30b4c8a3bea1/docs/changes.rst)
+describes the symmetric version, on 2020-01-24:</p>
+<blockquote>
+<ol>
+<li>The right hemisphere labels were projected in the left hemisphere to create a symmetric version
+   of the multiscale cortical parcellation proposed by Cammoun2012.</li>
+<li>For scale 1, the boundaries of the projected regions over the left hemisphere were matched to
+   the boundaries of the original parcellation for the left hemisphere.</li>
+<li>This transformation was applied for the rest of the scales.</li>
+</ol>
+</blockquote>
+<p>In version 3.0.0 (2021-12-24), "Lausanne2018 parcellation has completely replaced the old
+Lausanne2008 parcellation", introduced "to provide (1) symmetry of labels between hemispheres, and
+(2) a more optimal generation of the volumetric parcellation images".</p>
+<h2>Files</h2>
+<ul>
+<li><code>tpl-fsaverage_hemi-{L,R}_atlas-Lausanne2018_scale-{1,2,3,4,5}_den-164k_dseg.label.gii</code> (10
+  files): the five scales on the 163,842 vertices of each hemisphere of fsaverage, as GIFTI label
+  files (int32, one data array) with 35, 58, 109, 224 and 502 keys: key 0 "unknown" and the regions.
+  Every region of scales 2 to 5 lies within one region of scale 1 and carries its name with a
+  number (<code>lateralorbitofrontal</code> at scale 1; <code>lateralorbitofrontal_1</code>, <code>lateralorbitofrontal_2</code> and
+  so on at the finer scales; checked 2026-12-11).</li>
+<li><code>tpl-fsaverage_atlas-Lausanne2018_scale-{1,2,3,4,5}_dseg.tsv</code> (5 files): index, name and colour of
+  the keys, one table per scale for both hemispheres.</li>
+<li><code>tpl-fsaverage_atlas-Lausanne2018_dseg.json</code> (the sidecar: "Symmetric version of the original
+  parcellation by (Cammoun et al., 2012)"), <code>atlas-Lausanne2018_description.json</code> and the row
+  <code>atlas-Lausanne2018</code> of <code>tpl-fsaverage_atlases.tsv</code>: name, license, authors (Aleman-Gomez Y,
+  Cammoun L, Hagmann P) and references.</li>
+</ul>
+<p>TemplateFlow added the files in March 2024: the left hemisphere on 2024-03-13 (commit 42d355d of
+templateflow/tpl-fsaverage), the right hemisphere on 2024-03-14 (82b8a83); the commit messages
+credit Yasser Aleman-Gomez's annotations. No record says how they were made. Key 0 labels no
+vertex; the 13,889 left and 13,916 right vertices of the medial wall hold -1, a value that the label
+table does not define, at every scale, as in <code>desc-curated</code> of <code>Desikan2006</code>.</p>
+<p>The Connectome Mapper distributes its own annotations of fsaverage for the five scales,
+<code>cmtklib/data/parcellation/lausanne2018/{lh,rh}.lausanne2018.scale{1,2,3,4,5}.annot</code> (at commit
+2fde422; until 2022-01-24 named <code>lausanne2008</code>), equal to those of its data record CMTKLIB-data
+v1.1 (Tourbier et al., 2021; https://doi.org/10.5281/zenodo.4593058; <code>parcellation/lausanne2018/</code>,
+content hosted at https://osf.io/5hy42/). Compared by label name on 2026-12-11, TemplateFlow's files
+differ from them at 14,845 to 14,913 vertices per hemisphere and scale:</p>
+<ul>
+<li>at the medial wall, the Connectome Mapper labels "unknown" 14,705 to 14,714 left and 14,580 to
+  14,588 right vertices, depending on the scale; of these, TemplateFlow gives cortical labels to 909
+  to 918 left and 810 to 818 right vertices and -1 to the others, and it also holds -1 at 93 left
+  and 146 right vertices that the Connectome Mapper gives cortical labels (most of them in the
+  insula);</li>
+<li>in the cortex, 106 left and 119 right vertices have other labels, the same vertices at every
+  scale.</li>
+</ul>
+<p>TemplateFlow's scale 1 equals <code>Desikan2006</code> <code>desc-curated</code> at every vertex by label name. The label
+names of the two versions agree but for a trailing space in the Connectome Mapper's. The colours
+agree except at scale 1: key 0 is transparent black in TemplateFlow and (250, 250, 250) in the
+Connectome Mapper, and temporalpole is (70, 20, 170) in TemplateFlow, as in the 164k <code>Desikan2006</code>
+files, and (70, 70, 70) in the Connectome Mapper. The files are therefore most likely the Connectome
+Mapper's symmetric parcellation with the boundaries of scale 1 and the medial wall taken from
+<code>Desikan2006</code> <code>desc-curated</code>, carried to the finer scales; the atlas description
+(<code>atlas-Lausanne2018_description.json</code>) names the Connectome Mapper's version and that medial wall.</p>
+<p>The tables are new in TemplateFlow 2.0, rebuilt from the label tables of the GIFTI files (the
+migration's table source <code>fsaverage-GIFTI</code>), which agree between hemispheres. The tables of
+TemplateFlow 1.x had one row per hemisphere and label, their <code>index</code> was the annotation value (the
+colour coded as R + 256 G + 65536 B), the names of scales 2 to 5 kept the trailing space, and key 0
+of scale 1 was #fafafa.</p>
+<p>The Connectome Mapper also distributes GraphML and FreeSurfer colour tables for each scale, and
+generates, in each subject, a volumetric version extended "with 7 thalamic nuclei, 12 hippocampal
+subfields, and 4 brainstem sub-structure per hemisphere"; TemplateFlow holds none of these.</p>
+<h2>License</h2>
+<p>Creative Commons Attribution 4.0 International (<code>CC-BY-4.0</code>), which is TemplateFlow's assertion: the
+sidecar of TemplateFlow 1.x said "CC-BY-4", not an SPDX identifier, and CMTKLIB-data, which
+distributes the Connectome Mapper's version, says "This dataset is licensed under CC BY 4.0."
+(https://doi.org/10.5281/zenodo.4593058). The sidecar's "CC-BY-4" is the only license statement
+attached to TemplateFlow's version. The text is in <a href="../../../../licenses/CC-BY-4.0/"><code>tf::docs/licenses/CC-BY-4.0.txt</code></a>.</p>
+<h2>References</h2>
+<ul>
+<li>Cammoun L, Gigandet X, Meskaldji D, Thiran JP, Sporns O, Do KQ, Maeder P, Meuli R, Hagmann P
+  (2012). Mapping the human connectome at multiple scales with diffusion spectrum MRI. J Neurosci
+  Methods 203(2):386-397. https://doi.org/10.1016/j.jneumeth.2011.09.031</li>
+<li>Tourbier S, Aleman-Gomez Y, Mullier E, Griffa A, Bach Cuadra M, Hagmann P (2021).
+  connectomicslab/CMTKLIB-data: CMTKLIB-data v1.1. Zenodo. https://doi.org/10.5281/zenodo.4593058</li>
+</ul></div>
+  <p class="tfg-muted">From <code>docs/atlases/Lausanne2018.md</code> of fsaverage.</p>
 
   <h2>Files <small>10</small></h2>
   <p class="tfg-muted">Open a file in the viewer of <a href="../../">fsaverage</a>, where its Files panel also gives the Python snippet of each file.</p>
   <ul class="tfg-page__files">
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Lausanne2018_scale-1_dseg.label.gii</code> <span class="tfg-muted">33.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Lausanne2018_scale-1_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Lausanne2018_scale-2_dseg.label.gii</code> <span class="tfg-muted">43.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Lausanne2018_scale-2_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Lausanne2018_scale-3_dseg.label.gii</code> <span class="tfg-muted">60.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Lausanne2018_scale-3_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Lausanne2018_scale-4_dseg.label.gii</code> <span class="tfg-muted">88.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Lausanne2018_scale-4_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-L_den-164k_atlas-Lausanne2018_scale-5_dseg.label.gii</code> <span class="tfg-muted">140.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_den-164k_atlas-Lausanne2018_scale-5_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Lausanne2018_scale-1_dseg.label.gii</code> <span class="tfg-muted">33.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Lausanne2018_scale-1_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Lausanne2018_scale-2_dseg.label.gii</code> <span class="tfg-muted">43.2 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Lausanne2018_scale-2_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Lausanne2018_scale-3_dseg.label.gii</code> <span class="tfg-muted">60.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Lausanne2018_scale-3_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Lausanne2018_scale-4_dseg.label.gii</code> <span class="tfg-muted">87.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Lausanne2018_scale-4_dseg.label.gii">View</a></li>
-    <li><code>tpl-fsaverage_hemi-R_den-164k_atlas-Lausanne2018_scale-5_dseg.label.gii</code> <span class="tfg-muted">139.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_den-164k_atlas-Lausanne2018_scale-5_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Lausanne2018_scale-1_den-164k_dseg.label.gii</code> <span class="tfg-muted">33.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Lausanne2018_scale-1_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Lausanne2018_scale-2_den-164k_dseg.label.gii</code> <span class="tfg-muted">43.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Lausanne2018_scale-2_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Lausanne2018_scale-3_den-164k_dseg.label.gii</code> <span class="tfg-muted">60.8 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Lausanne2018_scale-3_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Lausanne2018_scale-4_den-164k_dseg.label.gii</code> <span class="tfg-muted">88.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Lausanne2018_scale-4_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-L_atlas-Lausanne2018_scale-5_den-164k_dseg.label.gii</code> <span class="tfg-muted">140.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-L_atlas-Lausanne2018_scale-5_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Lausanne2018_scale-1_den-164k_dseg.label.gii</code> <span class="tfg-muted">33.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Lausanne2018_scale-1_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Lausanne2018_scale-2_den-164k_dseg.label.gii</code> <span class="tfg-muted">43.2 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Lausanne2018_scale-2_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Lausanne2018_scale-3_den-164k_dseg.label.gii</code> <span class="tfg-muted">60.5 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Lausanne2018_scale-3_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Lausanne2018_scale-4_den-164k_dseg.label.gii</code> <span class="tfg-muted">87.6 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Lausanne2018_scale-4_den-164k_dseg.label.gii">View</a></li>
+    <li><code>tpl-fsaverage_hemi-R_atlas-Lausanne2018_scale-5_den-164k_dseg.label.gii</code> <span class="tfg-muted">139.0 kB</span><a href="../../#den=164k&amp;layers=tpl-fsaverage_hemi-R_atlas-Lausanne2018_scale-5_den-164k_dseg.label.gii">View</a></li>
   </ul>
 </div>
 <script type="module" src="../../../../tfgallery/pages.js"></script>
