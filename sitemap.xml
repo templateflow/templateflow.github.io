@@ -9,7 +9,7 @@
          <lastmod>2026-12-15</lastmod>
     </url>
     <url>
-         <loc>https://www.templateflow.org/contributing/naming/</loc>
+         <loc>https://www.templateflow.org/contributing/previews/</loc>
          <lastmod>2026-12-15</lastmod>
     </url>
     <url>
@@ -17,7 +17,31 @@
          <lastmod>2026-12-15</lastmod>
     </url>
     <url>
+         <loc>https://www.templateflow.org/contributing/updating/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
          <loc>https://www.templateflow.org/contributing/validation/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/reference/archive/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/reference/atlases/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/reference/licenses/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/reference/metadata/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/reference/naming/</loc>
          <lastmod>2026-12-15</lastmod>
     </url>
     <url>
@@ -30,6 +54,10 @@
     </url>
     <url>
          <loc>https://www.templateflow.org/usage/client/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/usage/templateflow-2/</loc>
          <lastmod>2026-12-15</lastmod>
     </url>
     <url>

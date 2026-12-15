@@ -1,0 +1,1746 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A standardized archive and client of neuroimaging templates">
+      
+      
+        <meta name="author" content="The NiPreps developers">
+      
+      
+        <link rel="canonical" href="https://www.templateflow.org/reference/metadata/">
+      
+      
+        <link rel="prev" href="../naming/">
+      
+      
+        <link rel="next" href="../atlases/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Metadata - TemplateFlow</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../custom.css">
+    
+      <link rel="stylesheet" href="../../tfgallery/tfgallery.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#metadata" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="TemplateFlow" class="md-header__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TemplateFlow
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Metadata
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Follow the system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Follow the system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/templateflow/templateflow" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    templateflow/templateflow
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../templates/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Templates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usage/templateflow-2/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../naming/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/guidelines/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="TemplateFlow" class="md-nav__button md-logo" aria-label="TemplateFlow" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    TemplateFlow
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/templateflow/templateflow" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    templateflow/templateflow
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/templateflow-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TemplateFlow 2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TemplateFlow Archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Earlier Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cite TemplateFlow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../naming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#layout-of-a-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout of a template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template_descriptionjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        template_description.json
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#readmemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        README.md
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LICENSE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CHANGES
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-sidecars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON sidecars
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        docs/
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generated-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generated files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atlases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atlases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licenses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive root
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submitting a new template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/updating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updating a template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/previews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intake previews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#layout-of-a-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout of a template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template_descriptionjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        template_description.json
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#readmemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        README.md
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LICENSE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CHANGES
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-sidecars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON sidecars
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        docs/
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generated-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generated files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="metadata">Metadata<a class="headerlink" href="#metadata" title="Permanent link">&para;</a></h1>
+<p>Besides its images, a template directory (<code>tpl-&lt;label&gt;/</code>) holds files that describe it: who built it and how, under which license, with which atlases and cohorts.
+This page lists them, as TemplateFlow 2.0.0, as checked by tfmanager 26.0.0rc16 (BIDS 1.11.0) defines them.
+<a href="../naming/">Naming</a> gives the rules of file names, and <code>tfmgr validate</code> checks both (see <a href="../../contributing/validation/">Validation rules</a>).</p>
+<h2 id="layout-of-a-template">Layout of a template<a class="headerlink" href="#layout-of-a-template" title="Permanent link">&para;</a></h2>
+<p><strong>Files at the top of <code>tpl-&lt;label&gt;/</code></strong>, besides the BIDS-like <code>tpl-&lt;label&gt;_*</code> files</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template_description.json</code></td>
+<td>REQUIRED. Metadata of the template.</td>
+</tr>
+<tr>
+<td><code>LICENSE</code></td>
+<td>REQUIRED. License text; its first line is <code>SPDX-License-Identifier: &lt;License&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>REQUIRED. Methods summary of the template (how it was built, from whom).</td>
+</tr>
+<tr>
+<td><code>CHANGES</code></td>
+<td>Changelog of the template.</td>
+</tr>
+<tr>
+<td><code>^atlas-[0-9a-zA-Z+]+_description\.json$</code></td>
+<td>Atlas description (BIDS 1.11), generated from the atlases table.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Directories</strong> (by the regular expression of their path)</p>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Contents</th>
+<th>File names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^cohort-[0-9]+$</code></td>
+<td>Files of one cohort (<code>cohort-&lt;index&gt;/</code>)</td>
+<td><code>^tpl-</code></td>
+</tr>
+<tr>
+<td><code>^docs/atlases$</code></td>
+<td>Methods summary of each atlas (<code>&lt;atlas label&gt;.md</code>)</td>
+<td><code>^[0-9a-zA-Z+]+\.md$</code></td>
+</tr>
+<tr>
+<td><code>^docs/licenses$</code></td>
+<td>Texts of licenses other than the template's (<code>&lt;id&gt;.txt</code>), except those the Archive holds (<code>tf::docs/licenses/&lt;id&gt;.txt</code>)</td>
+<td><code>^[A-Za-z0-9.+-]+\.txt$</code></td>
+</tr>
+<tr>
+<td><code>^docs$</code></td>
+<td>Other documentation pages (<code>&lt;name&gt;.md</code>), such as the authors' own README</td>
+<td><code>^[0-9A-Za-z][0-9A-Za-z._+-]*\.md$</code></td>
+</tr>
+<tr>
+<td><code>^scripts(/.*)?$</code></td>
+<td>Scripts used to build or curate the template</td>
+<td><code>.*</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Required entities:</strong> Images (<code>.nii.gz</code>, <code>.nii</code>) need <code>res-</code>; Transforms (<code>xfm</code>) need <code>mode-</code>.</p>
+<p>Other files and directories fail validation (rules <a href="../../contributing/validation/#tf201">TF201</a> and <a href="../../contributing/validation/#tf203">TF203</a>).</p>
+<h2 id="template_descriptionjson"><code>template_description.json</code><a class="headerlink" href="#template_descriptionjson" title="Permanent link">&para;</a></h2>
+<p>The metadata of the template, checked against a <a href="../../schema/template_description.schema.json">JSON Schema</a> (rule <a href="../../contributing/validation/#tf301">TF301</a>).
+Its fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Identifier</code></td>
+<td>required</td>
+<td>string</td>
+<td>The template's identifier: the <code>&lt;label&gt;</code> of <code>tpl-&lt;label&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>Name</code></td>
+<td>required</td>
+<td>string</td>
+<td>Full name of the template.</td>
+</tr>
+<tr>
+<td><code>Description</code></td>
+<td></td>
+<td>string</td>
+<td>One-sentence description; the methods summary goes in README.md.</td>
+</tr>
+<tr>
+<td><code>Authors</code></td>
+<td>required</td>
+<td>array of name (<code>Family I</code>)</td>
+<td>Authors of the template, as "Family I" (family name, then initials).</td>
+</tr>
+<tr>
+<td><code>Curators</code></td>
+<td></td>
+<td>array of name (<code>Family I</code>)</td>
+<td>People who prepared the template for TemplateFlow, as "Family I".</td>
+</tr>
+<tr>
+<td><code>License</code></td>
+<td>required</td>
+<td>string</td>
+<td>SPDX license expression of the template (custom terms: <code>LicenseRef-&lt;Name&gt;</code>). The LICENSE file starts with <code>SPDX-License-Identifier: &lt;License&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>ReferencesAndLinks</code></td>
+<td>required</td>
+<td>array of string</td>
+<td>Publications (as <code>https://doi.org/</code> URLs) and web pages about the template.</td>
+</tr>
+<tr>
+<td><code>HowToAcknowledge</code></td>
+<td></td>
+<td>string</td>
+<td>How users should acknowledge the template, beyond citing ReferencesAndLinks.</td>
+</tr>
+<tr>
+<td><code>Acknowledgements</code></td>
+<td></td>
+<td>string</td>
+<td>Text acknowledging contributions of individuals or institutions beyond those listed in Authors or Funding.</td>
+</tr>
+<tr>
+<td><code>Funding</code></td>
+<td></td>
+<td>array of string</td>
+<td>Sources of funding (grant numbers).</td>
+</tr>
+<tr>
+<td><code>RRID</code></td>
+<td></td>
+<td>string</td>
+<td>Research Resource Identifier, with its prefix (<code>RRID:SCR_008796</code>).</td>
+</tr>
+<tr>
+<td><code>Species</code></td>
+<td>required</td>
+<td>species name or array of species name</td>
+<td>NCBI Taxonomy scientific name, or a list of them when the template was built from several species.</td>
+</tr>
+<tr>
+<td><code>Version</code></td>
+<td></td>
+<td>string</td>
+<td>Version of the template given by its authors.</td>
+</tr>
+<tr>
+<td><code>BIDSVersion</code></td>
+<td>required</td>
+<td>string</td>
+<td>Version of BIDS the template follows: <code>1.11.0</code>.</td>
+</tr>
+<tr>
+<td><code>TemplateFlowVersion</code></td>
+<td>required</td>
+<td>string</td>
+<td>Version of the TemplateFlow rules the template follows: <code>2.0.0</code>.</td>
+</tr>
+<tr>
+<td><code>res</code></td>
+<td></td>
+<td>object of grid</td>
+<td>Image grids, keyed by the <code>res-&lt;index&gt;</code> of file names.</td>
+</tr>
+<tr>
+<td><code>cohort</code></td>
+<td></td>
+<td>object of cohort</td>
+<td>Cohorts, keyed by the <code>cohort-&lt;index&gt;</code> of file names.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Each grid of <code>res</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zooms</code></td>
+<td>required</td>
+<td>3 numbers</td>
+<td>Voxel size (mm).</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td>required</td>
+<td>3 integers</td>
+<td>Number of voxels along each axis.</td>
+</tr>
+<tr>
+<td><code>origin</code></td>
+<td>required</td>
+<td>3 numbers</td>
+<td>Coordinates (mm) of the first voxel: the translation of the affine.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Each cohort of <code>cohort</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+<td>string</td>
+<td>Readable name of the cohort.</td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td>required</td>
+<td>2 numbers</td>
+<td>Age range [min, max] of the cohort (min == max for a single age).</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>required</td>
+<td>one of <code>weeks</code>, <code>months</code>, <code>years</code></td>
+<td>Units of <code>age</code>.</td>
+</tr>
+<tr>
+<td><code>age_reference</code></td>
+<td></td>
+<td>one of <code>postnatal</code>, <code>postmenstrual</code></td>
+<td>What <code>age</code> counts from: birth (<code>postnatal</code>, the default), or the first day of the mother's last menstrual period (<code>postmenstrual</code>: gestational age at birth plus time since birth).</td>
+</tr>
+<tr>
+<td><code>samplesize</code></td>
+<td></td>
+<td>integer</td>
+<td>Number of participants.</td>
+</tr>
+<tr>
+<td><code>sex</code></td>
+<td></td>
+<td>string</td>
+<td>Sex of the participants (e.g. <code>56M/39F</code>, <code>female</code>).</td>
+</tr>
+<tr>
+<td><code>res</code></td>
+<td></td>
+<td>object of grid fields</td>
+<td>Grids of this cohort that differ from the template-level <code>res</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>For example, the start of <code>tpl-MNI152NLin2009cSym/template_description.json</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Authors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Fonov V"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Evans AC"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Botteron K"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Almli CR"</span><span class="p">,</span><span class="w"> </span><span class="s2">"McKinstry RC"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Collins DL"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"BIDSVersion"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.11.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"Curators"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Fonov V"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Esteban O"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"Identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MNI152NLin2009cSym"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"License"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LicenseRef-HPND-MNI"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ICBM 152 Nonlinear Symmetrical template version 2009c"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"RRID"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RRID:SCR_008796"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ReferencesAndLinks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"https://doi.org/10.1016/j.neuroimage.2010.07.033"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"https://doi.org/10.1016/S1053-8119(09)70884-5"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"http://nist.mni.mcgill.ca/?p=904"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"https://doi.org/10.1007/3-540-48714-X_16"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"Species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Homo sapiens"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"TemplateFlowVersion"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"res"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"origin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-96.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-132.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-78.0</span><span class="p">],</span><span class="w"> </span><span class="err">...</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The <code>res</code> keys match the <code>res-&lt;index&gt;</code> of file names, and each grid matches the headers of the images that use it (rules <a href="../../contributing/validation/#tf330">TF330</a> and <a href="../../contributing/validation/#tf701">TF701</a>).
+A cohort's own <code>res</code> lists only what differs from the template-level grid.</p>
+<h2 id="readmemd"><code>README.md</code><a class="headerlink" href="#readmemd" title="Permanent link">&para;</a></h2>
+<p>The methods summary of the template: who was averaged, how the images were acquired, how they were registered and averaged, and the references to cite.
+TemplateFlow 2.0 requires it (rule <a href="../../contributing/validation/#tf340">TF340</a>).
+The template's page on this website shows it under <em>About this template</em>.</p>
+<p>Links in it may point to other files of the template (<code>docs/atlases/CerebrA.md</code>) or of the Archive, through TemplateFlow URIs (see <a href="../archive/#templateflow-uris">Archive root</a>).</p>
+<h2 id="license"><code>LICENSE</code><a class="headerlink" href="#license" title="Permanent link">&para;</a></h2>
+<p>The text of the template's license.
+Its first line is <code>SPDX-License-Identifier:</code> followed by the <code>License</code> of <code>template_description.json</code> (rule <a href="../../contributing/validation/#tf505">TF505</a>):</p>
+<div class="codehilite"><pre><span></span><code>SPDX-License-Identifier: LicenseRef-HPND-MNI
+
+Copyright (C) 1993-2004 Louis Collins, McConnell Brain ...
+</code></pre></div>
+
+<p><a href="../licenses/">Licenses</a> explains how parts of a template take other licenses.</p>
+<h2 id="changes"><code>CHANGES</code><a class="headerlink" href="#changes" title="Permanent link">&para;</a></h2>
+<p>The changelog of the template: each entry gives a version or a date, and what changed.
+When a template moves to TemplateFlow 2.0, an entry <code>2.0.0 &lt;date&gt;</code> lists the renamed files, the metadata that changed and the new files.</p>
+<h2 id="tables">Tables<a class="headerlink" href="#tables" title="Permanent link">&para;</a></h2>
+<p>All tables are tab-separated (<code>.tsv</code>), with a header row and <code>n/a</code> in empty cells (rule <a href="../../contributing/validation/#tf406">TF406</a>).
+A JSON sidecar of the same name describes their columns.</p>
+<p><code>tpl-&lt;label&gt;_atlases.tsv</code>
+:   One row per atlas of the template: see <a href="../atlases/">Atlases</a>.</p>
+<p><code>tpl-&lt;label&gt;_cohorts.tsv</code>
+:   One row per cohort, generated from the <code>cohort</code> block of <code>template_description.json</code> (<code>tfmgr generate cohorts</code>; rule <a href="../../contributing/validation/#tf410">TF410</a>):</p>
+<div class="codehilite"><pre><span></span><code>| Column | Description |
+</code></pre></div>
+
+<p>|---|---|
+| <code>cohort_id</code> | Cohort identifier (cohort-&lt;index&gt; in file names). |
+| <code>description</code> | Readable name of the cohort. |
+| <code>age_min</code> | Lowest age of the cohort. |
+| <code>age_max</code> | Highest age of the cohort. |
+| <code>age_units</code> | Units of age_min and age_max. |
+| <code>age_reference</code> | What age_min and age_max count from. |
+| <code>sample_size</code> | Number of participants averaged into the cohort. |
+| <code>sex</code> | Sex of the participants. |</p>
+<p><code>tpl-&lt;label&gt;_participants.tsv</code>
+:   The participants averaged into the template, when the authors list them: <code>participant_id</code> (<code>sub-&lt;label&gt;</code>) and, where known, <code>age</code> and <code>sex</code>, with a <code>tpl-&lt;label&gt;_participants.json</code> describing the columns.</p>
+<p>Lookup tables (<code>_dseg.tsv</code>, <code>_probseg.tsv</code>)
+:   The labels of segmentations: see <a href="../atlases/#lookup-tables">Atlases</a>.</p>
+<h2 id="json-sidecars">JSON sidecars<a class="headerlink" href="#json-sidecars" title="Permanent link">&para;</a></h2>
+<p>A JSON file named like an image, without its extension, describes that image, for example what its <code>desc</code> means.
+As in BIDS, a sidecar with fewer entities applies to every file whose name has them all.
+Its keys must not be names of entities, such as <code>hemi</code> or <code>label</code>: the Python client would index them as entities of the files (rule <a href="../../contributing/validation/#tf321">TF321</a>).
+Atlas-level fields (name, authors, license) belong in the atlases table, not in sidecars (rule <a href="../../contributing/validation/#tf608">TF608</a>).</p>
+<h2 id="docs"><code>docs/</code><a class="headerlink" href="#docs" title="Permanent link">&para;</a></h2>
+<p><code>docs/atlases/&lt;label&gt;.md</code>
+:   The methods summary of each atlas, pointed to by the <code>readme</code> column of the atlases table.</p>
+<p><code>docs/licenses/&lt;id&gt;.txt</code>
+:   The texts of licenses that parts of the template use, besides the template's own (in <code>LICENSE</code>).</p>
+<p><code>docs/&lt;name&gt;.md</code>
+:   Other pages, such as the authors' own README.</p>
+<h2 id="generated-files">Generated files<a class="headerlink" href="#generated-files" title="Permanent link">&para;</a></h2>
+<p><code>tfmgr generate</code> writes the files that follow from others, and <code>tfmgr validate</code> reports them when they are missing or out of date:</p>
+<ul>
+<li><code>atlas-&lt;label&gt;_description.json</code>, one per row of the atlases table (<code>tfmgr generate atlases</code>);</li>
+<li><code>tpl-&lt;label&gt;_cohorts.tsv</code> and its sidecar, from the <code>cohort</code> block (<code>tfmgr generate cohorts</code>).</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>tfmgr<span class="w"> </span>generate<span class="w"> </span>all<span class="w"> </span>tpl-MyTemplate<span class="w">          </span><span class="c1"># write them</span>
+tfmgr<span class="w"> </span>generate<span class="w"> </span>all<span class="w"> </span>tpl-MyTemplate<span class="w"> </span>--check<span class="w">  </span><span class="c1"># list what would change, and change nothing</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 - The NiPreps developers
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
