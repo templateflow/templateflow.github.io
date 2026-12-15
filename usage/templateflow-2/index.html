@@ -1368,9 +1368,14 @@ On S3, old names are kept.</p>
 <td>work</td>
 </tr>
 <tr>
+<td>Queries that also match old names of other files (<code>resolution=2, suffix='T1w'</code> in MNI152Lin, whose SPM12 T1w was <code>res-02</code> and is <code>res-3</code> now)</td>
+<td>find both files</td>
+<td>find the current file only, with a warning that names the other and the query for it</td>
+</tr>
+<tr>
 <td>Files removed from the Archive (<code>n/a</code>)</td>
 <td>still served</td>
-<td>still served, with a warning</td>
+<td>still served to queries that match no current name, with a warning</td>
 </tr>
 <tr>
 <td>Files new in 2.0 (atlases and cohorts tables, atlas descriptions, <code>docs/</code>)</td>

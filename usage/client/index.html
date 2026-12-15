@@ -1332,7 +1332,7 @@ It downloads each file the first time a query asks for it, and keeps it in a loc
 This page is an overview; the <a href="https://www.templateflow.org/python-client/" title="TemplateFlow Python client documentation">client's documentation</a> describes every function and setting.</p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <p>The client 26.0 needs Python 3.13 or newer:</p>
-<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>templateflow
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>templateflow
 </code></pre></div>
 
 <p>A new home folder starts with the file names the Archive had when the client was released.
@@ -1399,7 +1399,8 @@ set <code>TEMPLATEFLOW_HOME</code> to a folder you can write, and make it availa
 <ul>
 <li><strong>New home folders</strong> list the current names.
   <strong>Folders created by earlier clients</strong> keep the old names until you migrate them, once: <code>templateflow update --migrate</code>.</li>
-<li><strong>Old names keep working</strong>: a query that finds files by names TemplateFlow no longer uses returns the renamed files, with a <code>TemplateFlowAliasWarning</code> (a <code>FutureWarning</code>) that gives the query to use instead.
+<li><strong>Old names keep working</strong>: a query that matches no current name finds files by the names TemplateFlow no longer uses, with a <code>TemplateFlowAliasWarning</code> (a <code>FutureWarning</code>) that gives the query to use instead.
+  A query that matches current names returns only those files; when old names of other files match it too, the warning lists them with the query that finds each one now.
   Old names stop working in templateflow 27.0.</li>
 <li><strong>New entities</strong>: <code>inversion</code> (<code>inv-</code>) and <code>stat</code> (<code>stat-</code>); <code>label</code> accepts <code>+</code>, and <code>scale</code> accepts letters.</li>
 <li><strong>New <code>get_atlas_metadata()</code></strong>.</li>
