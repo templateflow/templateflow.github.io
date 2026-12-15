@@ -3397,7 +3397,7 @@
 
 <h1 id="validation-rules">Validation rules<a class="headerlink" href="#validation-rules" title="Permanent link">&para;</a></h1>
 <p><code>tfmgr validate</code>, a command of the <a href="https://github.com/templateflow/python-manager">TemplateFlow Archive manager</a> (tfmanager), checks templates against the rules of TemplateFlow.
-This page describes each rule, as TemplateFlow 2.0.0, as checked by tfmanager 26.0.0rc16 (BIDS 1.11.0) applies it.
+This page describes each rule, as TemplateFlow 2.0.0, as checked by tfmanager 26.0.0rc17 (BIDS 1.11.0) applies it.
 Every problem the validator reports has a code, such as <code>TF504</code>, and its reports link each code to its description below.</p>
 <h2 id="running-the-validator">Running the validator<a class="headerlink" href="#running-the-validator" title="Permanent link">&para;</a></h2>
 <p>tfmanager needs Python 3.13 or newer, and is installed from its repository:</p>
@@ -3706,7 +3706,7 @@ tfmgr<span class="w"> </span>validate<span class="w"> </span>--format<span class
 <tr>
 <td><a href="#tf508">TF508</a></td>
 <td><code>license-not-for-data</code></td>
-<td>error; warning in legacy mode</td>
+<td>warning</td>
 </tr>
 <tr>
 <td><a href="#tf601">TF601</a></td>
@@ -4045,7 +4045,7 @@ tfmgr<span class="w"> </span>validate<span class="w"> </span>--format<span class
 <p><strong>Warning.</strong> A license text in <code>docs/licenses/</code> is not used by any file, or the Archive holds it (<code>tf::docs/licenses/&lt;id&gt;.txt</code>; SPDX-listed licenses whose text names no copyright holder).</p>
 <p><em>How to fix it:</em> Remove it.</p>
 <h3 id="tf508">TF508 <code>license-not-for-data</code><a class="headerlink" href="#tf508" title="Permanent link">&para;</a></h3>
-<p><strong>Error; warning in legacy mode.</strong> Software licenses (GPL, LGPL, AGPL) don't fit image data; TemplateFlow does not redistribute data under them.</p>
+<p><strong>Warning.</strong> Software licenses (GPL, MIT, BSD, Apache and the like) don't fit image data.</p>
 <p><em>How to fix it:</em> Ask the authors to release the data under an open data license (e.g. CC-BY-4.0, CC0-1.0).</p>
 <h2 id="atlases-tf6xx">Atlases (TF6xx)<a class="headerlink" href="#atlases-tf6xx" title="Permanent link">&para;</a></h2>
 <h3 id="tf601">TF601 <code>missing-atlases-table</code><a class="headerlink" href="#tf601" title="Permanent link">&para;</a></h3>
