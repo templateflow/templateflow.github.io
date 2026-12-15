@@ -1084,7 +1084,7 @@
     <li><span class="tfg-k">Species</span> <em>Homo sapiens</em> (Human)</li>
     <li><span class="tfg-k">Data</span>
 T1w, T2w, PD<span class="tfg-sep">&middot;</span>1 mm, 2 mm, 3 mm, 4 mm, 2 mm, 3 mm    </li>
-<li><a href="https://scicrunch.org/resolver/RRID:SCR_008796" rel="noopener">RRID:SCR_008796</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-15T06:23:45+01:00">2026-12-15</time></li>  </ul>
+<li><a href="https://scicrunch.org/resolver/RRID:SCR_008796" rel="noopener">RRID:SCR_008796</a></li><li><span class="tfg-k">Updated</span> <time datetime="2026-12-15T08:46:42+01:00">2026-12-15</time></li>  </ul>
 
   <div class="tfg-workspace">
     <section class="tfg-viewer" aria-label="Viewer">
@@ -1205,7 +1205,15 @@ TemplateFlow records
 
     <details class="tfg-details">
       <summary>Changes</summary>
-      <pre class="tfg-pre" tabindex="0">2.0.0 2026-12-15
+      <pre class="tfg-pre" tabindex="0">2.0.1 2026-12-15
+  - The former names of the Schaefer2018 17-network parcellations of 500, 600, 800 and
+    1000 parcels (the res-01 and res-02 images and their tables) serve again the files
+    they had before 2.0.0, with their former parcel numbers, and .renames.tsv lists them
+    as removed (n/a) instead of renamed. Released clients keep the former tables in their
+    home folders and download the images by name: with 2.0.0, they got the renumbered
+    images. The new names keep CBIG&#39;s current numbering.
+
+2.0.0 2026-12-15
   - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 126 files renamed and 5 removed.
     .renames.tsv lists the former names, which the TemplateFlow client serves, with a
     warning, until its version 27.0.
@@ -1805,7 +1813,7 @@ tflow.get_metadata(&#39;MNI152NLin2009cAsym&#39;)</code></pre></div>
       </div>
       <div class="tfg-client__pane" role="tabpanel" id="tfg-client-pane-25" aria-labelledby="tfg-client-25" hidden>
         <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="pip install &#34;templateflow&lt;26&#34;" title="Copy to the clipboard">Copy</button><pre><code>pip install &#34;templateflow&lt;26&#34;</code></pre></div>
-        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (121 files of MNI152NLin2009cAsym had another name): their snippets use those names. 18 files are new in TemplateFlow 2.0 and need the client 26.0.</p>
+        <p class="tfg-note">Clients 25.x see the names files had before TemplateFlow 2.0 (109 files of MNI152NLin2009cAsym had another name): their snippets use those names. 18 files are new in TemplateFlow 2.0 and need the client 26.0.</p>
         <div class="tfg-code"><button type="button" class="tfg-btn tfg-btn--small" data-copy="from templateflow import api as tflow
 
 # List the files of MNI152NLin2009cAsym
