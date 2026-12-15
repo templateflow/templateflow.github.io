@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A standardized archive and client of neuroimaging templates">
+        <meta name="description" content="Probabilistic atlas of cerebellar lobules">
       
       
         <meta name="author" content="The NiPreps developers">
@@ -781,21 +781,102 @@
 <div class="tfg tfg-page" id="tfg-page">
   <p class="tfg-crumbs"><a href="../../../">Templates</a> / <a href="../../">MNI152NLin6Asym</a> / Atlases /</p>
   <h1 class="tfg-page__title">Diedrichsen2009</h1>
-  <p class="tfg-muted">An atlas of the <a href="../../">MNI152NLin6Asym</a> template, also described on <a href="../../../../atlases/Diedrichsen2009/">its page for every template that holds it</a>.</p>
+<p class="tfg-head__name">Probabilistic atlas of cerebellar lobules</p>  <p class="tfg-muted">An atlas of the <a href="../../">MNI152NLin6Asym</a> template, also described on <a href="../../../../atlases/Diedrichsen2009/">its page for every template that holds it</a>.</p>
 
   <dl class="tfg-dl">
-<dt>Description</dt><dd>Local regridding of the existing MNI-space Diedrichsen anatomical atlas onto the full TemplateFlow MNI152NLin6Asym 1 mm grid.</dd>    <dt>License</dt>
+<dt>Description</dt><dd>The anatomical definitions are based on the MRI atlas of an individual cerebellum by Schmahmann et al. (2000). We manually identified the main lobules on MRI scans of 20 healthy young participants (ROIs 1-28). Using a different set of 23 participants, we also identified the deep cerebellar nuclei (ROIs 29-34).</dd><dt>Authors</dt><dd>Diedrichsen J, Balsters JH, Flavell J, Cussans E, Ramnani N</dd><dt>Curators</dt><dd>Esteban O</dd>    <dt>License</dt>
     <dd>
-<p class="tfg-muted">TemplateFlow does not record a license for this atlas: check its publications before you use or share it.</p>
+<p><span class="tfg-lic tfg-lic--attribution" title="CC BY 4.0">CC BY 4.0</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a></p>
+<ul class="tfg-perms" aria-label="What the license allows">
+  <li class="is-yes">✓ Modify &amp; share</li>
+  <li class="is-yes">✓ Commercial use</li>
+<li class="is-req">Attribution required</li></ul>
+
+<p><a href="../../../../licenses/CC-BY-4.0/">Read the text of CC-BY-4.0</a></p>
     </dd>
   </dl>
 
+  <h2>Publications</h2>
+  <ol class="tfg-refs">
+  <li>
+Diedrichsen J, Balsters JH, Flavell J, Cussans E, Ramnani N (2009). A probabilistic MR atlas of the human cerebellum. NeuroImage, 46(1), 39-46.    <a href="https://doi.org/10.1016/j.neuroimage.2009.01.045" rel="noopener">doi:10.1016/j.neuroimage.2009.01.045</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Diedrichsen_2009, title={A probabilistic MR atlas of the human cerebellum}, volume={46}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2009.01.045}, DOI={10.1016/j.neuroimage.2009.01.045}, number={1}, journal={NeuroImage}, publisher={Elsevier BV}, author={Diedrichsen, Jörn and Balsters, Joshua H. and Flavell, Jonathan and Cussans, Emma and Ramnani, Narender}, year={2009}, month=May, pages={39–46} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+  <li>
+Diedrichsen J, Maderwald S, Küper M, Thürling M, Rabe K, Gizewski ER, et al. (2011). Imaging the deep cerebellar nuclei: A probabilistic atlas and normalization procedure. NeuroImage, 54(3), 1786-1794.    <a href="https://doi.org/10.1016/j.neuroimage.2010.10.035" rel="noopener">doi:10.1016/j.neuroimage.2010.10.035</a>
+<button type="button" class="tfg-btn tfg-btn--small" data-copy="@article{Diedrichsen_2011, title={Imaging the deep cerebellar nuclei: A probabilistic atlas and normalization procedure}, volume={54}, ISSN={1053-8119}, url={https://doi.org/10.1016/j.neuroimage.2010.10.035}, DOI={10.1016/j.neuroimage.2010.10.035}, number={3}, journal={NeuroImage}, publisher={Elsevier BV}, author={Diedrichsen, J. and Maderwald, S. and Küper, M. and Thürling, M. and Rabe, K. and Gizewski, E.R. and Ladd, M.E. and Timmann, D.}, year={2011}, month=Feb, pages={1786–1794} }" title="Copy to the clipboard">Copy BibTeX</button>  </li>
+</ol>
+<h3>Links</h3>
+<ul class="tfg-links">
+<li><a href="https://www.diedrichsenlab.org/imaging/propatlas.htm" rel="noopener">https://www.diedrichsenlab.org/imaging/propatlas.htm</a></li></ul>
 
+
+  <h2>About this atlas</h2>
+  <div class="tfg-md"><p>The Diedrichsen2009 atlas labels the lobules of the cerebellum, identified on MRI scans of 20
+healthy young participants (labels 1 to 28), and its deep nuclei, identified in 23 other
+participants (labels 29 to 34) (Diedrichsen et al., 2009; Diedrichsen et al., 2011). This template
+holds the map of the most probable label that the Diedrichsen lab distributes on it; see
+<a href="../../../../atlases/Diedrichsen2009/"><code>tf::docs/atlases/Diedrichsen2009.md</code></a>.</p>
+<h2>Files</h2>
+<ul>
+<li><code>atlas-Diedrichsen2009_res-1_dseg.nii.gz</code>: the most probable label of each voxel, on the 1 mm
+  grid of the template (182 x 218 x 182), with values 0 to 34, every label present, on 164,802
+  voxels. It comes from the lab's GitHub repository
+  (https://github.com/DiedrichsenLab/cerebellar_atlases/tree/1b62fdc0954d34ed768ec36e81ce6a007dbe9e3c/Diedrichsen_2009,
+  commit 1b62fdc): <code>atl-Anatom_space-MNI_dseg.nii</code> (sha256
+  434471d89ff329e6e14cdecb66998018fe0dcadbbe47781429148d0017598b72), which the lab's README
+  describes as "aligned to MNI152NLin6AsymC", "The non-linear asymmetric MNI template used for
+  example in FSL (short MNI)". The lab's image covers a box of 153 x 103 x 84 voxels of 1 mm around
+  the cerebellum, in LAS voxel order. The JSON sidecar, <code>atlas-Diedrichsen2009_res-1_dseg.json</code>,
+  records how the copy was made: "Local regridding of the existing MNI-space Diedrichsen anatomical
+  atlas onto the full TemplateFlow MNI152NLin6Asym 1 mm grid", with "Interpolation":
+  "NearestNeighbor" and "Registration": "Identity in world coordinates; source is already aligned
+  to the target template space." Its <code>SourceVoxelToTargetVoxel</code> matrix maps voxel (i, j, k) of the
+  lab's image to voxel (167 - i, j + 18, k) of this grid; its <code>Validation</code> reports that every label
+  keeps its voxel count, 164,802 voxels in all. Martin Norgaard proposed the image in
+  templateflow/tpl-MNI152NLin6Asym#12, and TemplateFlow committed it, with its table and sidecar,
+  on 2026-11-30 (commits a72ae0f and 6cde818; the image and the table are those of the pull
+  request, with the same git-annex key and git blob). Applying the sidecar's matrix to the lab's
+  image gives this image with 0 differing voxels (checked in December 2026). The sidecar gives the
+  lab's file and the reference image (this template's <code>res-1</code> T1w, with its sha256) by path;
+  TemplateFlow 2.0 replaced the two paths, which pointed to files on the contributor's computer,
+  with <code>Diedrichsen_2009/atl-Anatom_space-MNI_dseg.nii</code> and
+  <code>bids::tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-1_T1w.nii.gz</code>. The image is stored as int16
+  without scaling since December 2026 (uint8 before; <code>scripts/set_storage.py</code>), with the same
+  labels.</li>
+<li><code>atlas-Diedrichsen2009_dseg.tsv</code>: the columns <code>index</code>, <code>name</code> and <code>color</code>, one row per label
+  (34 rows, from <code>Left_I_IV</code> to <code>Right_Fastigial</code>). It is the lab's <code>atl-Anatom.tsv</code> of the same
+  commit, byte for byte (sha256 dc682c847972bd37badaa979526cf22a25bc79cdf50f4f49c107391c517fe7ad).</li>
+</ul>
+<p>The lab's folder also holds the probability maps of the 34 labels in this space
+(<code>atl-Anatom_space-MNI_probseg.nii</code>), both maps on MNI152NLin2009cSymC (<code>space-MNISym</code>), a colour
+table for FSLeyes (<code>atl-Anatom.lut</code>) and the labels projected to the lab's surface representation
+of the cerebellum (<code>atl-Anatom_dseg.label.gii</code>); TemplateFlow holds none of them in this template.</p>
+<h2>License</h2>
+<p>CC BY 4.0 (<code>CC-BY-4.0</code>; text at <a href="../../../../licenses/CC-BY-4.0/"><code>tf::docs/licenses/CC-BY-4.0.txt</code></a>). The lab's README
+(https://github.com/DiedrichsenLab/cerebellar_atlases/blob/6857dfa732de6dd60c94da2f84d0b15ccf316618/README.md)
+says: "If not otherwise noted in the contributing paper, the atlases are distributed under a
+Creative Commons CC BY (Attribution) license". The README names no version of CC BY; TemplateFlow
+reads it as CC BY 4.0. The lab adopted this license with version 1.2 of its collection
+(2026-09-12, commit message "Version 1.2 released under more permissive licence (CC BY)"),
+which changed no data. Before, at commit 1b62fdc, from which the image was taken, the README said
+"CC BY-ND (Attribution - No derivatives)". The lab's <code>Diedrichsen_2009/atlas_description.json</code>
+says "License": "See LICENSE file"; the repository's only license file, <code>tpl-SUIT/LICENSE</code>, puts
+"The SUIT template, associated files and atlases" under "a Creative Commons
+Attribution-NonCommercial 3.0 Unported License", the license TemplateFlow applies to tpl-SUIT.</p>
+<h2>References</h2>
+<ul>
+<li>Diedrichsen J, Balsters JH, Flavell J, Cussans E, Ramnani N (2009). A probabilistic MR atlas of
+  the human cerebellum. NeuroImage 46(1):39-46. https://doi.org/10.1016/j.neuroimage.2009.01.045</li>
+<li>Diedrichsen J, Maderwald S, Küper M, Thürling M, Rabe K, Gizewski ER, Ladd ME, Timmann D (2011).
+  Imaging the deep cerebellar nuclei: A probabilistic atlas and normalization procedure. NeuroImage
+  54(3):1786-1794. https://doi.org/10.1016/j.neuroimage.2010.10.035</li>
+</ul></div>
+  <p class="tfg-muted">From <code>docs/atlases/Diedrichsen2009.md</code> of MNI152NLin6Asym.</p>
 
   <h2>Files <small>1</small></h2>
   <p class="tfg-muted">Open a file in the viewer of <a href="../../">MNI152NLin6Asym</a>, where its Files panel also gives the Python snippet of each file.</p>
   <ul class="tfg-page__files">
-    <li><code>tpl-MNI152NLin6Asym_res-01_atlas-Diedrichsen2009_dseg.nii.gz</code> <span class="tfg-muted">70.4 kB</span><a href="../../#res=01&amp;layers=tpl-MNI152NLin6Asym_res-01_T1w.nii.gz,tpl-MNI152NLin6Asym_res-01_atlas-Diedrichsen2009_dseg.nii.gz">View</a></li>
+    <li><code>tpl-MNI152NLin6Asym_atlas-Diedrichsen2009_res-1_dseg.nii.gz</code> <span class="tfg-muted">40.6 kB</span><a href="../../#res=1&amp;layers=tpl-MNI152NLin6Asym_res-1_T1w.nii.gz,tpl-MNI152NLin6Asym_atlas-Diedrichsen2009_res-1_dseg.nii.gz">View</a></li>
   </ul>
 </div>
 <script type="module" src="../../../../tfgallery/pages.js"></script>

@@ -193,10 +193,6 @@
          <lastmod>2026-12-15</lastmod>
     </url>
     <url>
-         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/DiFuMo/</loc>
-         <lastmod>2026-12-15</lastmod>
-    </url>
-    <url>
          <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/HCP/</loc>
          <lastmod>2026-12-15</lastmod>
     </url>
@@ -214,6 +210,14 @@
     </url>
     <url>
          <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/atlases/Schaefer2018/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/licenses/LicenseRef-HCPpipelines/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://www.templateflow.org/templates/MNI152NLin6Asym/licenses/MIT/</loc>
          <lastmod>2026-12-15</lastmod>
     </url>
     <url>
